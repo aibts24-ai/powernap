@@ -13,7 +13,7 @@
 #skinHeaderSection #gnbUtilArea #GnbMenu > li:nth-child(1) > a::after { content: "ABOUT COMPANY"; }
 #skinHeaderSection #gnbUtilArea #GnbMenu > li:nth-child(2) > a::after { content: "POWER NAP"; }
 #skinHeaderSection #gnbUtilArea #GnbMenu > li:nth-child(3) > a::after { content: "POWER NAP BRAIN HEALTH CENTER"; }
-#skinHeaderSection #gnbUtilArea #GnbMenu > li:nth-child(4) > a::after { content: "NEUROFEEDBACK EDUCATION"; }
+#skinHeaderSection #gnbUtilArea #GnbMenu > li:nth-child(4) > a::after { content: "PROFESSIONAL CERTIFICATION"; }
 #skinHeaderSection #gnbUtilArea #GnbMenu > li:nth-child(5) > a::after { content: "BRAIN SCIENCE RESEARCH"; }
 #skinHeaderSection #gnbUtilArea #GnbMenu > li:nth-child(6) > a::after { content: "BRAIN SCIENCE MAGAZINE"; }
 #skinHeaderSection #gnbUtilArea #GnbMenu > li:nth-child(7) > a::after { content: "BUSINESS PARTNERSHIP"; }
