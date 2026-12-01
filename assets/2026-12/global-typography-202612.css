@@ -177,7 +177,7 @@ footer .fnb{display:flex !important; flex-wrap:wrap !important; justify-content:
 footer .fnb>li{width:auto !important}
 
 /* ---------- 13. Weight + overflow hygiene ---------- */
-html{overflow-x:hidden}
+html,body{overflow-x:hidden}
 .pn-badge,.eb,.brand{font-weight:500 !important}
 svg text{font-weight:600 !important}
 .pw4-fhead{font-weight:600 !important; font-size:var(--pn-sub) !important}
