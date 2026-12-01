@@ -20,6 +20,21 @@
   }
 }
 
+:host{
+  --pn-navy:#071432; --pn-body:#475569; --pn-gold:#B8964C; --pn-white:#FFFFFF;
+  --pn-line:#E4E8EF; --pn-mist:#F7F8FA;
+  --pn-main:28px; --pn-page:26px; --pn-mid:20px; --pn-sub:18px; --pn-fs:16px;
+  --pn-label:15px; --pn-note:14px; --pn-btn:16px; --pn-eye:12px;
+  --pn-lh-h:1.34; --pn-lh-b:1.65; --pn-side:20px;
+}
+@media (min-width:1024px){
+  :host{
+    --pn-main:44px; --pn-page:32px; --pn-mid:24px; --pn-sub:20px; --pn-fs:17px;
+    --pn-label:15px; --pn-note:15px; --pn-btn:17px; --pn-eye:13px;
+    --pn-lh-h:1.3; --pn-lh-b:1.7; --pn-side:28px;
+  }
+}
+
 /* ---------- 1. One typeface ---------- */
 body{
   font-family:Pretendard,"Pretendard Variable","Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif !important;
