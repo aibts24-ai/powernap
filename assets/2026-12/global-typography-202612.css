@@ -211,3 +211,11 @@ svg text{font-weight:600 !important}
 .b1,.b2{font-size:var(--pn-btn) !important}
 ul.fnb a,ul.fnb span{font-size:13px !important}
 .pw5-pc,.pw5-mo{border-radius:0 !important}
+
+/* ---------- 16. Final role fixes (papers / history) ---------- */
+.card b,.pn-pp .card b{font-size:var(--pn-sub) !important}
+.card em,.pn-pp .card em{font-size:var(--pn-note) !important; font-weight:600 !important}
+li strong,li b{font-size:var(--pn-fs) !important; font-weight:600 !important}
+.pn-hist .year{font-size:var(--pn-page) !important; font-weight:600 !important; line-height:1.2 !important}
+.pn-hist .index{font-size:var(--pn-note) !important; font-weight:500 !important; color:var(--pn-gold) !important; letter-spacing:.12em !important}
+.pn-hist .hero p,.pn-hist .hero .eyebrow{color:rgba(255,255,255,.72) !important}
