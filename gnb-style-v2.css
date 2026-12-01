@@ -161,3 +161,35 @@
     display: none !important;
   }
 }
+
+/* 좁은 PC: 헤더가 화면을 넘지 않도록 단계별 축소 (2026-12-02) */
+@media (min-width: 1025px) and (max-width: 1359px) {
+  #skinHeaderSection #gnbUtilArea #GnbMenu > li > a {
+    font-size: 13.5px !important;
+    padding: 8px 3px !important;
+    letter-spacing: -0.03em !important;
+  }
+  #skinHeaderSection #gnbUtilArea #GnbMenu > li > a::after {
+    font-size: 9px !important;
+    letter-spacing: 0 !important;
+  }
+  #skinHeaderSection #gnbUtilArea #GnbMenu > li:last-child > a {
+    padding: 8px 9px !important;
+    font-size: 13.5px !important;
+  }
+  #skinHeaderSection #gnbUtilArea #GnbMenu > li:last-child > a::after { font-size: 8.5px !important; }
+}
+@media (min-width: 1360px) and (max-width: 1659px) {
+  #skinHeaderSection #gnbUtilArea #GnbMenu > li > a {
+    font-size: 14px !important;
+    padding: 8px 4px !important;
+  }
+  #skinHeaderSection #gnbUtilArea #GnbMenu > li > a::after {
+    font-size: 9.5px !important;
+  }
+  #skinHeaderSection #gnbUtilArea #GnbMenu > li:last-child > a {
+    padding: 8px 10px !important;
+    font-size: 13.5px !important;
+  }
+  #skinHeaderSection #gnbUtilArea #GnbMenu > li:last-child > a::after { font-size: 9px !important; }
+}

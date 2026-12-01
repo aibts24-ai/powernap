@@ -1,0 +1,187 @@
+/* ==========================================================================
+   powernap.kr — GLOBAL TYPOGRAPHY & UI SYSTEM (2026-12)
+   Deep Navy #071432 · Champagne Gold #B8964C · Charcoal #475569 · White #FFFFFF
+   Mobile: 28 / 26 / 20 / 18 / 16 / 15 / 14 / 16   PC: 44 / 32 / 24 / 20 / 17
+   ========================================================================== */
+
+:root{
+  --pn-navy:#071432; --pn-body:#475569; --pn-gold:#B8964C; --pn-white:#FFFFFF;
+  --pn-line:#E4E8EF; --pn-mist:#F7F8FA;
+  --pn-main:28px; --pn-page:26px; --pn-mid:20px; --pn-sub:18px; --pn-fs:16px;
+  --pn-label:15px; --pn-note:14px; --pn-btn:16px; --pn-eye:12px;
+  --pn-lh-h:1.34; --pn-lh-b:1.65;
+  --pn-side:20px;
+}
+@media (min-width:1024px){
+  :root{
+    --pn-main:44px; --pn-page:32px; --pn-mid:24px; --pn-sub:20px; --pn-fs:17px;
+    --pn-label:15px; --pn-note:15px; --pn-btn:17px; --pn-eye:13px;
+    --pn-lh-h:1.3; --pn-lh-b:1.7; --pn-side:28px;
+  }
+}
+
+/* ---------- 1. One typeface ---------- */
+body{
+  font-family:Pretendard,"Pretendard Variable","Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif !important;
+  color:var(--pn-body);
+  background:var(--pn-white);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+}
+*:where(:not(i,.fa,[class*="fa-"],[class^="fa"],[class*="material-icons"],[class*="zmdi"],[class*="xi-"],[class*="icon-"],[class*="FontAwesome"])){
+  font-family:inherit !important;
+}
+:host{font-family:Pretendard,"Pretendard Variable","Noto Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif !important}
+p,li,dt,dd,td,th,figcaption,blockquote,address,h1,h2,h3,h4,h5,h6{word-break:keep-all;overflow-wrap:break-word}
+
+/* ---------- 2. Headings ---------- */
+h1{font-size:var(--pn-main) !important; font-weight:600 !important; line-height:var(--pn-lh-h) !important; letter-spacing:-.03em !important; color:var(--pn-navy)}
+h2{font-size:var(--pn-mid) !important;  font-weight:600 !important; line-height:var(--pn-lh-h) !important; letter-spacing:-.02em !important; color:var(--pn-navy)}
+h3{font-size:var(--pn-sub) !important;  font-weight:600 !important; line-height:1.4 !important; letter-spacing:-.015em !important; color:var(--pn-navy)}
+h4{font-size:var(--pn-fs) !important;   font-weight:600 !important; line-height:1.45 !important; color:var(--pn-navy)}
+h5,h6{font-size:var(--pn-fs) !important; font-weight:600 !important; line-height:1.45 !important; color:var(--pn-navy)}
+b,strong{font-weight:600 !important}
+[style*="font-weight:800"],[style*="font-weight: 800"],[style*="font-weight:900"],[style*="font-weight: 900"],[style*="font-weight:850"]{font-weight:600 !important}
+[style*="font-weight:700"],[style*="font-weight: 700"]{font-weight:600 !important}
+
+/* ---------- 3. Body copy ---------- */
+p,li,dd,dt,address{
+  font-size:var(--pn-fs) !important; line-height:var(--pn-lh-b) !important; color:var(--pn-body);
+}
+td{font-size:calc(var(--pn-fs) - 1px) !important; line-height:1.6 !important; color:var(--pn-body)}
+th{font-size:var(--pn-note) !important; line-height:1.5 !important; font-weight:600 !important; color:var(--pn-navy)}
+
+/* ---------- 4. Roles: eyebrow / caption / label / button ---------- */
+[class*="eyebrow"]{font-size:var(--pn-eye) !important; line-height:1.4 !important; letter-spacing:.26em !important; font-weight:500 !important}
+figcaption,small,[class*="caption"],[class*="note"],[class*="notice"],[class*="cap"]:not([class*="capture"]),[class*="src"],[class*="source"],[class*="meta"],[class*="foot"]{
+  font-size:var(--pn-note) !important; line-height:1.6 !important; font-weight:400 !important;
+}
+label,[class*="label"]{font-size:var(--pn-label) !important; line-height:1.5 !important}
+[class*="btn"],[class*="button"]:not([class*="button-area"]),[class*="cta"] a{
+  font-size:var(--pn-btn) !important; font-weight:600 !important; letter-spacing:-.01em;
+}
+[class*="tel"]{font-weight:600 !important}
+
+/* ---------- 5. Forms ---------- */
+form label,.form_section dt,.form_section dd{font-size:var(--pn-label) !important}
+input:not([type="hidden"]):not([type="radio"]):not([type="checkbox"]):not([type="submit"]):not([type="button"]):not([type="image"]):not([class*="search"]):not([class*="board_category"]),select:not([class*="search"]):not([class*="board_category"]),textarea{
+  height:48px !important; min-height:48px !important;
+  padding:0 14px !important; box-sizing:border-box !important;
+  font-family:inherit !important; font-size:16px !important; font-weight:400 !important; color:#243044 !important;
+  background:#FFFFFF !important;
+  border:1px solid #DCE0E7 !important; border-radius:8px !important;
+  box-shadow:none !important; outline:0;
+}
+textarea{height:auto !important; min-height:160px !important; padding:12px 14px !important; line-height:1.6 !important}
+select{appearance:none; -webkit-appearance:none; padding-right:34px !important}
+input[type="submit"],input[type="button"],[class*="form"] button{
+  height:48px !important; min-height:48px !important; border-radius:8px !important; font-size:var(--pn-btn) !important;
+}
+input::placeholder,textarea::placeholder{color:#9AA4B2 !important; font-size:16px !important}
+.form_section{margin:0 0 14px}
+
+/* ---------- 6. Images never distort ---------- */
+img,picture,video{max-width:100%;height:auto}
+img{object-fit:cover}
+
+/* ---------- 7. Dark surfaces: keep light text readable ---------- */
+#pnDarkScope,.pn-badge,.pn-badge *,.pn-navy,.pn-navy *,.pn-c-card,.pn-c-card *,.pn-c-btn:hover,.pn-c-btn:focus,.h,.w .h,.w .h *,.pn-vm .closing,.pn-vm .closing *,.pn-tc,.pn-tc *,.pn-head2,.etabs,.etabs *,.bap-main,.bap-main *,.bap,.bap *,.bsp-tabbar,.bsp-tabbar *,.bsp-panel,.bsp-panel *,.nb-cta,.nb-cta *,.nb-btn,.nb-no,.pn-pp .hb,.pn-pp .hb *,.pg-video-play,.pg3-band,.pg3-band *,.pg-btn:hover,.stb,.tv-sec,.tv-sec *,.tv-screen,.ct,.ct *,.shb,.shb *,.pn-step,.pn-step *,.c3,.c3 *,.sl-cta,.sl-cta *,.bk,.bk *,.mp,.mp *,.mb,.mb *,.lc,.lc *,.pn-hist .hero,.pn-hist .hero *,.pnv-btn-kakao,.pnv-btn-kakao *,.pn-c-btn.pn-gold,.pn-bizbtn,.pw1-gold,.pw5-btn,.pw6-gold{
+  color:#FFFFFF !important;
+}
+.pn-navy .pn-sol-d,.pn-c-card .pn-c-note,.pn-vm .closing p,.tv-sec p,.shb p,.ct p,.pn-hist .hero p{color:rgba(255,255,255,.82) !important}
+.pn-sol-sub,.pn-badge{color:#E5C77B !important}
+.pn-c-label,.pn-c-eyebrow,[class*="eyebrow"]{letter-spacing:.26em}
+
+/* ---------- 8. Page titles (hero) ---------- */
+.pn-hero h1,.pn-hero .pn-copy h1{font-size:var(--pn-main) !important; font-weight:600 !important}
+.bsp-hero-title,.bsp-hero-title *,.pnv-title,.pnv-title *,.bsg-title,.bap-title,.pn-curri-title,.pg-h2,.pg3-band h2,.pw1-h1,.pw3-head h2,.pw4-head h2,.pw2-head h2,.nb-hero h1,.nbx-sub,.nbx-rsum dt,.sl-title,.sl-h2,.sh-h2,.cq-bn h2,.cq-h3,.vm-h1,.h h1,.pn-tc h2,.pn-hist .hero h1,.pn-pp h1,.pn-head h2,.k h3,.c3 b,.sp-h2,.pn-c-title,.mh2,.lh2,.ch2,.bkt,.pn-hist h2{
+  font-size:var(--pn-page) !important; font-weight:600 !important; line-height:var(--pn-lh-h) !important;
+}
+.h h1,.vm-h1,.nb-hero h1,.pw1-h1,.sl-title,.bsp-hero-title,.pn-copy h1,.pn-hist .hero h1,.pn-pp h1,.pnv-title{letter-spacing:-.03em !important}
+
+/* ---------- 9. Gold accents stay gold ---------- */
+.pn-eyebrow,.pn-c-eyebrow,.pn-c-label,.pn-num,.pn-sol-sub,.pnv-eyebrow,.pnv-col-t,.pnv-label,.sh-ey,.sl-eyebrow,.pg-eyebrow,.sp-eyebrow,.nb-eye,.nbx-eye,.pw1-eyebrow,.pw2-eyebrow,.pw3-eyebrow,.pw4-eyebrow,.pw5-eyebrow,.pw6-eyebrow,.bsg-eyebrow,.bap-eyebrow,.pg3-eyebrow{color:var(--pn-gold)}
+
+/* ---------- 10. Footer / header skin ---------- */
+.footer_section,.footer_section a,.footer_section span,.footer_section p,.footer_section li{font-size:13px !important; line-height:1.7 !important; color:#6B7686 !important}
+.footer_section .b{font-weight:600 !important; color:#4B5563 !important}
+.header_module .gnb_area a,.header_module .btn_util,.header_module .util_area a{font-size:13.5px !important}
+
+/* ---------- 11. Mobile rhythm ---------- */
+@media (max-width:1023px){
+.pn-wrap,.pn-hist .wrap,.pn-pp .i,.pw1-wrap,.pw2-wrap,.pw3-wrap,.pw4-wrap,.pw5-wrap,.pw6-wrap,.nb-in,.nbx-in,.pg-in,.pgt-in,.bsg-inner,.bap-inner,.sp-head,.sh-in,.sl-in,.pnv-in,.cq-in{
+    padding-left:var(--pn-side) !important; padding-right:var(--pn-side) !important;
+  }
+h1{margin-top:.2em}
+}
+
+/* ==========================================================================
+   FULL-BLEED BANNERS  — 100vw · side margin 0 · no radius / border / shadow
+   ========================================================================== */
+.pn-hero,.pn-hero .pn-sl,.pn-hero .pn-stage,.pn-hero .pn-slide,.pn-hero .pn-pic,.pn-hero .pn-pic img,.pn-hero .pn-pic source,.pn-hero .pn-slide video,.pn-hero-pic,.pn-hero-pic img,.pn-hero-vid,.pn-hero-vid img,.pg-hero,.pg-hero img,.pn-pp .hb,.pn-pp .hb img,.pn-hist .hero,.w .h,.stb,.stb img,.pnwf,.pnwf img,.bsp-hero-banner,.sl-banner,.sl-banner img,.cq-bn,.cq-bn img,.sh-hi,.sh-hi img,.sh-show,.sh-show img,.nb-hero-img,.nb-hero-img img,.pn-first,.pn-first img,.mw,.mw img,.mi,.mi img,.hero-img,.hero-img img{
+  width:100vw !important; max-width:100vw !important; min-width:100vw !important;
+  margin-left:calc(50% - 50vw) !important; margin-right:calc(50% - 50vw) !important;
+  border-radius:0 !important; border:0 !important; box-shadow:none !important;
+  box-sizing:border-box !important;
+}
+.pn-hero img,.pn-hero video,.pn-hero-vid img,.pg-hero img,.pn-pp .hb img,.stb img,.pnwf img,.bsp-hero-banner,.sl-banner img,.cq-bn img,.sh-hi img,.sh-show img,.nb-hero-img img,.pn-first img,.mw img,.mi img{
+  display:block !important; width:100% !important; height:auto !important; max-width:none !important;
+  object-fit:cover !important; object-position:center center !important;
+}
+/* stacked banners: no gap */
+.pn-hero + *,.pn-hero-vid + *,.pn-first + *{margin-top:0}
+.pn-hero-vid,.pg-hero,.pn-first{padding:0 !important; background:transparent !important}
+
+/* inline-styled intro banners (home module-77 / module-78) */
+section[style*="4.4vw,66px"]{padding-left:0 !important; padding-right:0 !important}
+section[style*="4.4vw,66px"] img{
+  width:100vw !important; max-width:none !important;
+  margin-left:calc(50% - 50vw) !important; margin-top:0 !important;
+  border-radius:0 !important; box-shadow:none !important;
+}
+div[style*="max-width:1100px"]{max-width:none !important}
+div[style*="max-width:1100px"] img{width:100vw !important; margin-left:calc(50% - 50vw) !important}
+
+/* ---------- 12. Role clean-up (measured 2026-12-02) ---------- */
+.pn-biz4 b{font-size:var(--pn-fs) !important}
+.pn-biz4 span,.pn-num,.pn-c-no,.pn-c-label{font-size:var(--pn-eye) !important; letter-spacing:.2em !important}
+.pn-tbl-h span,.pn-tbl-h b{font-size:var(--pn-note) !important; letter-spacing:.02em !important; font-weight:600 !important}
+.pn-c-info,.pn-c-info span{font-size:var(--pn-note) !important}
+.pn-badge{font-size:13px !important}
+.w .tk b,.w .so b{font-size:var(--pn-sub) !important; font-weight:600 !important}
+.w .tk span,.w .so span,.w .so em{font-size:var(--pn-note) !important}
+.w .tk em{font-size:var(--pn-note) !important}
+.pw1-keys b{font-size:var(--pn-fs) !important}
+.pw1-keys span{font-size:var(--pn-note) !important}
+.fnb a,.fnb span{font-size:13px !important}
+.fm_name{font-size:13px !important}
+/* skin footer fits the viewport */
+footer .fnb,footer .fnb_container,footer .footer_section{width:100% !important; max-width:100% !important; box-sizing:border-box !important}
+footer .fnb{display:flex !important; flex-wrap:wrap !important; justify-content:center !important; gap:2px 14px !important; padding:0 16px !important}
+footer .fnb>li{width:auto !important}
+
+/* ---------- 13. Weight + overflow hygiene ---------- */
+html{overflow-x:hidden}
+.pn-badge,.eb,.brand{font-weight:500 !important}
+svg text{font-weight:600 !important}
+.pw4-fhead{font-weight:600 !important; font-size:var(--pn-sub) !important}
+.pw5-btn{max-width:100% !important; box-sizing:border-box !important; white-space:normal !important}
+.footer_section,.footer_section *{max-width:100vw}
+.footer_section.fnb_area{width:100% !important; left:0 !important; right:0 !important; margin:0 !important; padding:0 !important}
+.footer_section.fnb_area .fnb_container{width:100% !important; margin:0 !important}
+
+/* ---------- 14. Hero / intro banners not covered above ---------- */
+.pn-hist > div > img,
+.pn-ci img,
+.pn-ci{
+  width:100vw !important; max-width:100vw !important;
+  margin-left:calc(50% - 50vw) !important; margin-right:calc(50% - 50vw) !important;
+  border-radius:0 !important; border:0 !important; box-shadow:none !important;
+  display:block !important; height:auto !important;
+}
+.pn-ci{padding:0 !important}
+/* 히어로 이미지 위 텍스트가 잘리지 않도록 */
+.pn-hero img,.nb-hero-img img,.pn-first img{object-fit:cover !important}
+/* 골드 포인트: 인라인 파란 강조색을 브랜드 골드로 */
+.pn-eyebrow[style*="color:#1D4ED8"],.pn-eyebrow[style*="#1D4ED8"]{color:var(--pn-gold) !important}

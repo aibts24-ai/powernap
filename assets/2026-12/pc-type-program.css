@@ -1,24 +1,2 @@
-/* powernap.kr PC typography 2026-12 — pages_program */
-@media (min-width:1024px){
-.pg-eyebrow{font-size:14.5px!important}
-.pg-lead{font-size:17px!important}
-.pg-why-num{font-size:14.5px!important}
-.pg-why-item h3{font-size:18.5px!important}
-.pg-why-item p{font-size:16.5px!important}
-.pg-video-tx b{font-size:17px!important}
-.pg-video-tx em{font-size:16px!important}
-.pg-video-go{font-size:16px!important}
-.pg-num{font-size:15.5px!important}
-.pg-card h3{font-size:20.5px!important}
-.pg-sub{font-size:15.5px!important}
-.pg-desc{font-size:16.5px!important}
-.pg-btn{font-size:15.5px!important}
-.pg3-eyebrow{font-size:14.5px!important}
-.pg3-item b{font-size:16.5px!important}
-.pg3-item span{font-size:18.5px!important}
-.pg3-item em{font-size:15.5px!important}
-.pg3-addr{font-size:16.5px!important}
-.pg3-tel{font-size:16.5px!important}
-.pg3-cta{font-size:16.5px!important}
-.pg3-cta2{font-size:16.5px!important}
-}
+/* powernap.kr — program : global typography system (2026-12-02) */
+@import url("https://aibts24-ai.github.io/powernap/assets/2026-12/global-typography-202612.css?v=20261202a");

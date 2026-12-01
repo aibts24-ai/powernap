@@ -1,15 +1,2 @@
-/* powernap.kr PC typography 2026-12 — pages_cert */
-@media (min-width:1024px){
-.cq-cap{font-size:15.5px!important}
-.cq-spec dt{font-size:14.5px!important}
-.cq-spec dd{font-size:16.5px!important}
-.cq-course{font-size:16px!important}
-.cq-issuer{font-size:16px!important}
-.cq-link b{font-size:17px!important}
-.cq-link p{font-size:16px!important}
-.cq-btn{font-size:16px!important}
-.cq-notice b{font-size:15.5px!important}
-.cq-notice p{font-size:15.5px!important}
-.cq-cta b{font-size:19.5px!important}
-.cq-act a{font-size:16px!important}
-}
+/* powernap.kr — cert : global typography system (2026-12-02) */
+@import url("https://aibts24-ai.github.io/powernap/assets/2026-12/global-typography-202612.css?v=20261202a");

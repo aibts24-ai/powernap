@@ -1,16 +1,2 @@
-/* powernap.kr PC typography 2026-12 — pages_sleep */
-@media (min-width:1024px){
-.sl-eyebrow{font-size:14.5px!important}
-.sl-reg{font-size:15.5px!important}
-.sl-lead{font-size:17px!important}
-.sl-chips li{font-size:16px!important}
-.sl-chips li span{font-size:14.5px!important}
-.sl-sub{font-size:16px!important}
-.sl-time{font-size:15.5px!important}
-.sl-c .sl-desc{font-size:16px!important}
-.sl-tbl{font-size:16.5px!important}
-.sl-notice b{font-size:16px!important}
-.sl-notice p{font-size:15.5px!important}
-.sl-cta p{font-size:16px!important}
-.sl-act a{font-size:16px!important}
-}
+/* powernap.kr — sleep : global typography system (2026-12-02) */
+@import url("https://aibts24-ai.github.io/powernap/assets/2026-12/global-typography-202612.css?v=20261202a");
