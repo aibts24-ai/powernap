@@ -117,3 +117,63 @@
   .form_area .form_items input[type=password]{height:48px !important;font-size:16px !important}
   .form_area .form_contents > li{padding-top:16px !important}
 }
+
+/* ---------- 상담 분야 선택(select) ---------- */
+.form_area .form_items select{
+  display:block !important;
+  width:100% !important;
+  height:48px !important;
+  padding:0 42px 0 14px !important;
+  border:1px solid #CBD5E1 !important;
+  border-radius:8px !important;
+  background-color:#FFFFFF !important;
+  background-image:url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%2364748B' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") !important;
+  background-repeat:no-repeat !important;
+  background-position:right 15px center !important;
+  background-size:14px 8px !important;
+  color:#334155 !important;
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Noto Sans KR',sans-serif !important;
+  font-size:16px !important;
+  font-weight:400 !important;
+  line-height:1.5 !important;
+  box-shadow:none !important;
+  -webkit-appearance:none !important;
+  -moz-appearance:none !important;
+  appearance:none !important;
+}
+.form_area .form_items select:focus{outline:none !important;border-color:#B8964C !important;box-shadow:0 0 0 3px rgba(184,150,76,.12) !important}
+
+/* ---------- 개인정보 수집·이용 동의 ---------- */
+.form_area .form_items .term_contents{
+  height:auto !important;
+  min-height:0 !important;
+  margin:0 !important;
+  padding:14px 16px !important;
+  border:1px solid #E2E8F0 !important;
+  border-radius:8px !important;
+  background:#F8FAFC !important;
+  line-height:1.7 !important;
+}
+.form_area .term_contents pre{
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  background:none !important;
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Noto Sans KR',sans-serif !important;
+  font-size:14px !important;
+  font-weight:400 !important;
+  line-height:1.7 !important;
+  color:#475569 !important;
+  white-space:pre-wrap !important;
+  word-break:keep-all !important;
+  overflow-wrap:break-word !important;
+}
+.form_area .radio_checkbox_type2{margin-top:12px !important}
+.form_area .radio_checkbox_type2 label,
+.form_area .radio_checkbox_type2 label em{
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Noto Sans KR',sans-serif !important;
+  font-size:15px !important;
+  font-weight:400 !important;
+  color:#334155 !important;
+  line-height:1.5 !important;
+}
