@@ -21,4 +21,8 @@
 
 /* 인라인 15px 버튼(PC 전용) */
 .ct-l a{font-size:16.5px!important}
+
+/* 파워냅 힐링 공간 섹션(인라인 스타일 !important 제거분, PC 전용) */
+section[style*="56px 20px 64px"]>div>p{font-size:16.5px!important}
+section[style*="56px 20px 64px"]>div>p:first-child{font-size:13.5px!important}
 }
