@@ -1,0 +1,13 @@
+/* powernap.kr PC typography 2026-12 — pages_history */
+@media (min-width:1024px){
+.pn-hist .hero p{font-size:18.5px!important}
+.pn-hist .eyebrow{font-size:14.5px!important}
+.pn-hist .hnav a{font-size:16px!important}
+.pn-hist .meta{font-size:16px!important}
+.pn-hist .entry{font-size:17px!important}
+.pn-hist .stats span{font-size:16px!important}
+.pn-hist .tiles .entry{font-size:19.5px!important}
+
+/* 인라인 14px 보조 설명(PC 전용) */
+#awards .timeline .entry span{font-size:15.5px!important}
+}

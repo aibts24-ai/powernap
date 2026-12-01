@@ -1,4 +1,4 @@
-/* powernap.kr GNB & Brand Header Style v2 (2026-11-29) */
+/* powernap.kr GNB & Brand Header Style v2 (2026-11-29, PC type scale 2026-12-02) */
 #skinHeaderSection #gnbUtilArea #GnbMenu,
 #skinHeaderSection #gnbUtilArea #GnbMenu a {
   font-family: 'Pretendard', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif !important;
@@ -34,12 +34,13 @@
     position: relative !important;
     float: none !important;
     width: auto !important;
+    margin-left: 0 !important;
   }
   #skinHeaderSection #gnbUtilArea #GnbMenu > li + li::before {
     content: "";
     display: block;
     width: 1px;
-    height: 22px;
+    height: 24px;
     background: #E5E8EE;
     flex-shrink: 0;
   }
@@ -52,34 +53,38 @@
     align-items: center !important;
     justify-content: center !important;
     padding: 8px 7px !important;
-    font-size: 13px !important;
+    font-size: 15.5px !important;
     font-weight: 700 !important;
     color: #071432 !important;
     text-align: center !important;
     white-space: nowrap !important;
     letter-spacing: -0.02em !important;
-    line-height: 1.2 !important;
+    line-height: 1.22 !important;
   }
   #skinHeaderSection #gnbUtilArea #GnbMenu > li > a:hover {
     color: #B8964C !important;
   }
   #skinHeaderSection #gnbUtilArea #GnbMenu > li > a::after {
-    font-size: 7.5px !important;
-    margin-top: 3px !important;
+    font-size: 10.5px !important;
+    margin-top: 4px !important;
     white-space: nowrap !important;
   }
   #skinHeaderSection #gnbUtilArea #GnbMenu > li:nth-child(3) > a::after {
     content: "BRAIN HEALTH CENTER";
   }
   #skinHeaderSection #gnbUtilArea #GnbMenu > li:last-child {
-    margin-left: 8px !important;
+    margin-left: 10px !important;
   }
   #skinHeaderSection #gnbUtilArea #GnbMenu > li:last-child > a {
     background: #071432 !important;
     color: #FFFFFF !important;
     border: 1px solid #071432 !important;
     border-radius: 6px !important;
-    padding: 7px 12px !important;
+    padding: 8px 13px !important;
+    font-size: 15px !important;
+  }
+  #skinHeaderSection #gnbUtilArea #GnbMenu > li:last-child > a::after {
+    font-size: 9.5px !important;
   }
   #skinHeaderSection #gnbUtilArea #GnbMenu > li:last-child > a:hover {
     background: #FFFFFF !important;
@@ -94,12 +99,28 @@
   #skinHeaderSection #gnbUtilArea #GnbMenu .navi_depth2 a,
   #skinHeaderSection #gnbUtilArea #GnbMenu .navi_depth3 a {
     color: #071432 !important;
-    font-size: 13px !important;
+    font-size: 14px !important;
     font-weight: 500 !important;
   }
   #skinHeaderSection #gnbUtilArea #GnbMenu .navi_depth2 a:hover,
   #skinHeaderSection #gnbUtilArea #GnbMenu .navi_depth3 a:hover {
     color: #B8964C !important;
+  }
+}
+
+/* 좁은 PC(1025~1499px)에서는 한 줄 유지를 위해 간격만 조금 줄인다 */
+@media (min-width: 1025px) and (max-width: 1499px) {
+  #skinHeaderSection #gnbUtilArea #GnbMenu > li > a {
+    font-size: 15px !important;
+    padding: 8px 4px !important;
+  }
+  #skinHeaderSection #gnbUtilArea #GnbMenu > li > a::after {
+    font-size: 10px !important;
+    margin-top: 3px !important;
+  }
+  #skinHeaderSection #gnbUtilArea #GnbMenu > li:last-child > a {
+    padding: 8px 10px !important;
+    font-size: 14.5px !important;
   }
 }
 

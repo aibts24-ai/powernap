@@ -1,0 +1,24 @@
+/* powernap.kr PC typography 2026-12 — pages_startup */
+@media (min-width:1024px){
+.sp-eyebrow{font-size:14.5px!important}
+.sp-lead{font-size:17px!important}
+.sp-no{font-size:14.5px!important}
+.sp-body h3{font-size:19px!important}
+.sp-body p{font-size:16.5px!important}
+.tv-eyebrow{font-size:14.5px!important}
+.tv-tag{font-size:13.5px!important}
+.tv-badge{font-size:15.5px!important}
+.tv-hl-k{font-size:15.5px!important}
+.tv-hl p{font-size:18.5px!important}
+.tv-sub{font-size:16px!important}
+.tv-companies b{font-size:17px!important}
+.tv-companies span{font-size:15.5px!important}
+.tv-source p{font-size:15.5px!important}
+.tv-source a{font-size:16px!important}
+.ct-e{font-size:14.5px!important}
+.ct-addr{font-size:16.5px!important}
+.ct-note{font-size:15.5px!important}
+
+/* 인라인 15px 버튼(PC 전용) */
+.ct-l a{font-size:16.5px!important}
+}

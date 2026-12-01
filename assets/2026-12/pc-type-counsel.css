@@ -1,0 +1,35 @@
+/* powernap.kr PC typography 2026-12 — pages_counsel */
+@media (min-width:1024px){
+.pn-eyebrow{font-size:13.5px!important}
+.pn-sub{font-size:16px!important}
+.pn-step span{font-size:13.5px!important}
+.pn-step b{font-size:20.5px!important}
+.pn-step p{font-size:15.5px!important}
+.pn-trust b{font-size:16px!important}
+.pn-trust i{font-size:14.5px!important}
+.pn-inst{font-size:14.5px!important}
+.eb,.hd{font-size:14.5px!important}
+.tg label{font-size:15.5px!important}
+.ch span{font-size:14.5px!important}
+.b1,.b2{font-size:16.5px!important}
+.cap{font-size:15.5px!important}
+.cap span{font-size:15.5px!important}
+.t4 b{font-size:16px!important}
+.t4 span{font-size:15.5px!important}
+.sb{font-size:16.5px!important}
+.k em,.c3 em{font-size:14.5px!important}
+.k h3,.c3 b{font-size:19.5px!important}
+.k p,.c3 p{font-size:16px!important}
+.nt p{font-size:16px!important}
+.st span{font-size:15.5px!important}
+.st h3{font-size:18.5px!important}
+.st p{font-size:16px!important}
+.pc{font-size:14.5px!important}
+.cb p{font-size:18.5px!important}
+.cb p span{font-size:15.5px!important}
+.cb a{font-size:16.5px!important}
+.hd{font-size:14.5px!important}
+.c3 em{font-size:14.5px!important}
+.c3 b{font-size:19.5px!important}
+.c3 p{font-size:16px!important}
+}

@@ -1,0 +1,39 @@
+/* powernap.kr PC typography 2026-12 — home */
+@media (min-width:1024px){
+.pn-eyebrow{font-size:14.5px!important}
+.pn-lead{font-size:19.5px!important}
+.pn-desc{font-size:17px!important}
+.pn-btn{font-size:16.5px!important}
+.pn-badges{font-size:15.5px!important}
+.pn-caption{font-size:14.5px!important}
+.pn-sub{font-size:16.5px!important}
+.pn-badge{font-size:15.5px!important}
+.pn-sub2{font-size:16px!important}
+.pn-num{font-size:13.5px!important}
+.pn-card h3{font-size:20.5px!important}
+.pn-t{font-size:16px!important}
+.pn-k{font-size:15.5px!important}
+.pn-tbl li{font-size:15.5px!important}
+.pn-tbl-h span,.pn-tbl-h b{font-size:13.5px!important}
+.pn-sol-box h4{font-size:18.5px!important}
+.pn-sol-sub{font-size:15.5px!important}
+.pn-sol-d{font-size:15.5px!important}
+.pn-model .pn-caption{font-size:14.5px!important}
+.pn-lead3{font-size:16.5px!important}
+.pn-biz4 span{font-size:13.5px!important}
+.pn-biz4 b{font-size:16px!important}
+.pn-bizbtn{font-size:15.5px!important}
+.pn-biztel{font-size:16px!important}
+.pn-c-eyebrow{font-size:13.5px!important}
+.pn-c-sub{font-size:16px!important}
+.pn-c-label{font-size:13.5px!important}
+.pn-c-note{font-size:15.5px!important}
+.pn-c-btn .pn-c-no{font-size:13.5px!important}
+.pn-c-btn b{font-size:16.5px!important}
+.pn-c-info{font-size:14.5px!important}
+
+/* module-77 인라인 스타일(PC 전용 보정) */
+section[style*="4.4vw,66px"]>div>p{font-size:16.5px!important}
+section[style*="4.4vw,66px"]>div>p:first-child{font-size:14px!important}
+section[style*="4.4vw,66px"]>div>div>a{font-size:16.5px!important}
+}

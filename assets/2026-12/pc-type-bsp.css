@@ -1,0 +1,31 @@
+/* powernap.kr PC typography 2026-12 — pages_bsp */
+@media (min-width:1024px){
+.bsp-hero-org{font-size:18.5px!important}
+.bsp-hero-desc{font-size:17px!important}
+.bsp-tab-s{font-size:15.5px!important}
+.bsp-panel-eye{font-size:14.5px!important}
+.pn-curri-eye{font-size:15.5px!important}
+.pn-curri-lead{font-size:17px!important}
+.pn-curri-grade{font-size:15.5px!important}
+.pn-curri-card li{font-size:16.5px!important}
+.pn-cert figcaption{font-size:16px!important}
+.bsg-eyebrow{font-size:14.5px!important}
+.bsg-lead{font-size:17px!important}
+.bsg-row dt{font-size:15.5px!important}
+.bsg-row dd{font-size:17px!important}
+.bsg-sub{font-size:16px!important}
+.bsg-link{font-size:16px!important}
+.bsg-sub-title{font-size:15.5px!important}
+.bsg-step-num{font-size:14.5px!important}
+.bsg-step-name{font-size:17px!important}
+.bsg-step-desc{font-size:16px!important}
+.bsg-note{font-size:15.5px!important}
+.bsg-account-label{font-size:15.5px!important}
+.bsg-account-num span{font-size:16px!important}
+.bsg-account-holder{font-size:16px!important}
+.bap-eyebrow{font-size:14.5px!important}
+.bap-lead{font-size:17px!important}
+.bap-main{font-size:18.5px!important}
+.bap-kakao{font-size:16px!important}
+.bap-tel{font-size:20.5px!important}
+}
