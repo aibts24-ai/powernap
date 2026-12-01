@@ -191,3 +191,13 @@
 /* ---------- 상단 설명이 비어 있을 때 공백 제거 ---------- */
 .form_area .form_top_info{margin-bottom:20px !important}
 .form_area .form_info_desc p:has(> br:only-child){display:none !important}
+
+/* ---------- 모바일 좌우 여백 20px ---------- */
+@media only screen and (max-width:767px){
+  [data-module-name="form_A014"] .module_container{
+    padding-left:20px !important;
+    padding-right:20px !important;
+    box-sizing:border-box !important;
+  }
+  [data-module-name="form_A014"] .module_container > ul{max-width:100% !important;width:100% !important}
+}
