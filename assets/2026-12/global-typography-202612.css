@@ -200,3 +200,14 @@ svg text{font-weight:600 !important}
 .pn-hero img,.nb-hero-img img,.pn-first img{object-fit:cover !important}
 /* 골드 포인트: 인라인 파란 강조색을 브랜드 골드로 */
 .pn-eyebrow[style*="color:#1D4ED8"],.pn-eyebrow[style*="#1D4ED8"]{color:var(--pn-gold) !important}
+
+/* ---------- 15. Remaining role clean-up (measured on live, 2026-12-02) ---------- */
+.boardTitle,.board_title span{font-size:var(--pn-page) !important; font-weight:600 !important; line-height:var(--pn-lh-h) !important}
+.lt,.mtt,.lms,.bkn{font-size:var(--pn-sub) !important}
+.ma,.pa,.ca,.lcb,.mx,.lmx{font-size:var(--pn-note) !important}
+.mgg,.le,.lmi{font-size:var(--pn-eye) !important; letter-spacing:.18em !important}
+.pw3-note b,.pw4-list b,.pw4-step b{font-size:var(--pn-fs) !important; font-weight:600 !important}
+.pw4-step span{font-size:var(--pn-note) !important}
+.b1,.b2{font-size:var(--pn-btn) !important}
+ul.fnb a,ul.fnb span{font-size:13px !important}
+.pw5-pc,.pw5-mo{border-radius:0 !important}
