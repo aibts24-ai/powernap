@@ -1,0 +1,119 @@
+/* powernap.kr /pages/pscounsel — 고객센터 · 심리상담 신청 (2026-12-02)
+   기준: Pretendard / 제목 #071432 SemiBold(600) / 본문 #475569 Regular(400) / 강조 #B8964C
+   적용 범위: 이 페이지의 문의 폼 모듈(form_A014)만 — .form_area 클래스는 powernap.kr 안에서
+   /pages/pscounsel 에만 존재합니다. */
+
+/* ---------- 신청서 영역 ---------- */
+.form_area{
+  padding-left:0 !important;
+  padding-right:0 !important;
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif !important;
+  word-break:keep-all;
+}
+.form_area .form_top_info{margin-bottom:26px !important;text-align:left !important}
+.form_area .form_info_title,
+.form_area .form_info_title p,
+.form_area .form_info_title span{
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Noto Sans KR',sans-serif !important;
+  font-weight:600 !important;
+  color:#071432 !important;
+  line-height:1.35 !important;
+  letter-spacing:-.015em !important;
+}
+.form_area .form_info_title{margin:0 0 8px !important;font-size:32px !important}
+.form_area .form_info_title p{margin:0 !important}
+.form_area .form_info_title p span{font-size:32px !important}
+.form_area .form_info_desc,
+.form_area .form_info_desc p{
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Noto Sans KR',sans-serif !important;
+  font-size:17px !important;
+  font-weight:400 !important;
+  line-height:1.65 !important;
+  color:#475569 !important;
+  margin:0 !important;
+}
+.form_area .form_contents > li{padding-top:18px !important}
+.form_area .form_section{margin:0 !important}
+.form_area .form_title h4,
+.form_area .form_title h4 span{
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Noto Sans KR',sans-serif !important;
+  font-size:15px !important;
+  font-weight:600 !important;
+  color:#071432 !important;
+  line-height:1.4 !important;
+  letter-spacing:0 !important;
+  margin:0 0 8px !important;
+}
+.form_area .icon_pilsu{color:#B8964C !important}
+.form_area .form_items input[type=text],
+.form_area .form_items input[type=tel],
+.form_area .form_items input[type=email],
+.form_area .form_items input[type=password],
+.form_area .form_items textarea{
+  display:block !important;
+  width:100% !important;
+  height:48px !important;
+  padding:0 14px !important;
+  border:1px solid #CBD5E1 !important;
+  border-radius:8px !important;
+  background:#FFFFFF !important;
+  color:#334155 !important;
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Noto Sans KR',sans-serif !important;
+  font-size:16px !important;
+  font-weight:400 !important;
+  line-height:1.5 !important;
+  box-shadow:none !important;
+  -webkit-appearance:none;
+  appearance:none;
+}
+.form_area .form_items textarea{
+  height:170px !important;
+  padding:12px 14px !important;
+  line-height:1.6 !important;
+  resize:vertical;
+}
+.form_area .form_items input:focus,
+.form_area .form_items textarea:focus{
+  outline:none !important;
+  border-color:#B8964C !important;
+  box-shadow:0 0 0 3px rgba(184,150,76,.12) !important;
+}
+.form_area .form_items input::placeholder,
+.form_area .form_items textarea::placeholder{color:#94A3B8 !important;font-size:15px !important}
+.form_area .form_type_submit{margin-top:10px !important;text-align:left !important}
+.form_area button.form_send{
+  display:block !important;
+  width:100% !important;
+  min-width:0 !important;
+  height:52px !important;
+  padding:0 !important;
+  border:1px solid #071432 !important;
+  border-radius:8px !important;
+  background:#071432 !important;
+  color:#FFFFFF !important;
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Noto Sans KR',sans-serif !important;
+  font-size:16px !important;
+  font-weight:600 !important;
+  letter-spacing:0 !important;
+  cursor:pointer;
+}
+.form_area button.form_send:hover{background:#0C2044 !important;border-color:#0C2044 !important;color:#FFFFFF !important}
+
+/* ---------- 모바일 (639px 이하: 클릭엔 폼 모듈 기본 여백/폭 보정) ---------- */
+@media only screen and (max-width:767px){
+  [data-module-name="form_A014"] .module_container > ul > li{display:block !important;width:100% !important}
+  [data-module-name="form_A014"] .module_container > ul > li + li{margin-top:0 !important}
+  [data-module-name="form_A014"] .img_crop{max-width:300px;margin:0 auto 8px}
+  [data-module-name="form_A014"] .form_area{padding-top:0 !important;padding-left:0 !important;padding-right:0 !important}
+  .form_area .form_info_title,
+  .form_area .form_info_title p span{font-size:26px !important}
+  .form_area .form_info_desc,
+  .form_area .form_info_desc p{font-size:16px !important;line-height:1.65 !important}
+  .form_area .form_title h4,
+  .form_area .form_title h4 span{font-size:15px !important}
+  .form_area .form_items input[type=text],
+  .form_area .form_items input[type=tel],
+  .form_area .form_items input[type=email],
+  .form_area .form_items input[type=password]{height:48px !important;font-size:16px !important}
+  .form_area .form_contents > li{padding-top:16px !important}
+}
