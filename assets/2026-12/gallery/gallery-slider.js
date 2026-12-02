@@ -27,7 +27,8 @@
     var curEl = root.querySelector('.ng-sl-cur');
     var totalEl = root.querySelector('.ng-sl-total');
     var fill = root.querySelector('.ng-sl-pg i');
-    var period = parseInt(root.dataset.auto || AUTO_MS, 10) || AUTO_MS;
+    var rawAuto = root.dataset.auto;
+    var period = (rawAuto === undefined || rawAuto === '') ? AUTO_MS : (parseInt(rawAuto, 10) || 0);
     var total = cards.length;
     var cur = 0;
     var timer = null;
@@ -86,6 +87,13 @@
       timer = setInterval(function () { if (canAuto()) next(); }, period);
     }
 
+    /* 영상 슬라이드: 재생 중에는 자동 전환을 멈춘다 */
+    [].slice.call(root.querySelectorAll('video')).forEach(function (v) {
+      v.addEventListener('play', function () { stopAuto(); });
+      v.addEventListener('pause', function () { startAuto(); });
+      v.addEventListener('ended', function () { startAuto(); });
+    });
+
     if (prevBtn) prevBtn.addEventListener('click', function (e) { e.preventDefault(); prev(); startAuto(); });
     if (nextBtn) nextBtn.addEventListener('click', function (e) { e.preventDefault(); next(); startAuto(); });
 
@@ -134,7 +142,7 @@
     }, true);
 
     /* click-to-zoom (checkbox) */
-    function boxes() { return [].slice.call(root.querySelectorAll('.pcard > input, .acard > input')); }
+    function boxes() { return [].slice.call(root.querySelectorAll('.pcard > input, .acard > input, .ecard > input')); }
     function uncheckAll() {
       boxes().forEach(function (b) { if (b.checked) b.checked = false; });
       zoomOpen = false;

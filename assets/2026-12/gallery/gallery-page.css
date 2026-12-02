@@ -197,3 +197,41 @@ color:#475569;background:#fff;letter-spacing:-.01em;-webkit-font-smoothing:antia
 .skin_main_section > .skin_block:last-child{background:#F7F8FA !important}
 .skin_main_section > .skin_block:last-child .module_container{padding-top:0 !important;padding-bottom:0 !important}
 .skin_main_section > .skin_block:first-child .module_container{padding-top:0 !important}
+
+/* ──────────────────────────────────────────────
+   2026-12-02 3차: 전시 영상 · 전시 이력 및 현장 가로 슬라이드(1장씩)
+   ────────────────────────────────────────────── */
+/* video carousel: one film per view, manual only */
+.ng-sl--vd{max-width:700px}
+.ng-sl--vd .ng-sl-tr{gap:0;align-items:flex-start}
+.vcard{flex:0 0 100%;min-width:0;text-align:center}
+.vcard .vf{position:relative;aspect-ratio:9/16;width:100%;max-width:352px;margin:0 auto;border-radius:14px;overflow:hidden;background:#0B1020;box-shadow:0 18px 44px rgba(7,20,50,.16)}
+.vcard .vf iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;display:block}
+.vcard .vf video{display:block;width:100%;height:100%;object-fit:cover;background:#0B1020}
+.ng-sl--vd .vt{max-width:600px;margin:0 auto}
+.ng-sl--vd .vt b{font-size:16px}
+.ng-sl--vd .vt span{line-height:1.6}
+.ng-sl--vd .ng-sl-ar{top:30%}
+
+/* exhibition archive carousel: one photo per view, click to zoom */
+.ng-sl--ex .ng-sl-tr{gap:26px;align-items:flex-start}
+.ecard{display:block;flex:0 0 100%;min-width:0;position:relative;cursor:zoom-in}
+.ecard>input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.efig{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;background:#FBF9F5;border:1px solid #EAEDF3;border-radius:16px;overflow:hidden}
+.efig img{display:block;width:100%;height:100%;object-fit:contain}
+.ecard .et{max-width:820px;margin:16px auto 0;text-align:center}
+.ecard .et b{font-size:17px}
+.ecard .et span{font-size:13.5px}
+.ecard>input:checked~.efig img{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:auto;height:auto;max-width:92vw;max-height:88vh;z-index:99990;border-radius:8px;background:#fff;box-shadow:0 0 0 100vmax rgba(7,20,50,.93),0 22px 60px rgba(0,0,0,.45);object-fit:contain;cursor:zoom-out}
+
+@media(max-width:760px){
+ .ng-sl--vd{max-width:none}
+ .vcard .vf{max-width:300px;border-radius:12px}
+ .ng-sl--vd .vt b{font-size:14.5px}
+ .ng-sl--vd .ng-sl-ar{top:26%}
+ .ng-sl--ex .ng-sl-tr{gap:14px}
+ .efig{aspect-ratio:3/4;border-radius:12px}
+ .ecard .et{margin-top:12px}
+ .ecard .et b{font-size:14.5px}
+ .ecard .et span{font-size:12.5px}
+}
