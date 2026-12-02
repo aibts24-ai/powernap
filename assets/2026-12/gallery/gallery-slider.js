@@ -216,4 +216,53 @@
     }).observe(document.documentElement, { childList: true, subtree: true });
   } catch (e) { }
   document.addEventListener('visibilitychange', function () { pauseAll = document.hidden; });
+
+  /* ── 작가 소개 아래 바로가기 카드: 해당 섹션으로 부드럽게 이동 ── */
+  function findDeep(sel) {
+    var hit = null;
+    (function walk(root) {
+      if (hit) return;
+      try { var e = root.querySelector(sel); if (e) { hit = e; return; } } catch (err) { }
+      var all;
+      try { all = root.querySelectorAll('*'); } catch (err) { return; }
+      for (var i = 0; i < all.length; i++) {
+        var sr = null;
+        try { sr = all[i].shadowRoot; } catch (err) { sr = null; }
+        if (sr) { walk(sr); if (hit) return; }
+      }
+    })(document);
+    return hit;
+  }
+  function headerOffset() {
+    var h = document.getElementById('skinHeaderSection');
+    var hh = 0;
+    if (h) {
+      var cs = window.getComputedStyle(h);
+      var box = h.querySelector('#gnbUtilArea') || h;
+      if (cs.position === 'fixed' || cs.position === 'sticky') hh = h.getBoundingClientRect().height;
+      else hh = box.getBoundingClientRect().height;
+    }
+    if (!hh || hh < 48) hh = 72;
+    return Math.min(Math.round(hh) + 10, 220);
+  }
+  function scrollToTarget(el) {
+    if (!el) return;
+    var top = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - headerOffset();
+    if (top < 0) top = 0;
+    try { window.scrollTo({ top: top, behavior: reduce ? 'auto' : 'smooth' }); }
+    catch (e) { window.scrollTo(0, top); }
+  }
+  document.addEventListener('click', function (e) {
+    var path = e.composedPath ? e.composedPath() : [e.target];
+    for (var i = 0; i < path.length; i++) {
+      var el = path[i];
+      if (!el || !el.getAttribute) continue;
+      var sel = el.getAttribute('data-ng-go');
+      if (!sel) continue;
+      e.preventDefault();
+      var target = findDeep(sel) || document.querySelector(sel);
+      scrollToTarget(target);
+      return;
+    }
+  }, true);
 })();
