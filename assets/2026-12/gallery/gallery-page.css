@@ -12,6 +12,10 @@ color:#475569;background:#fff;letter-spacing:-.01em;-webkit-font-smoothing:antia
 .ng-sub{font-size:17px !important;line-height:1.6 !important;color:#334155;margin:0;font-weight:500}
 .ng-au{font-size:14px;color:#94A0B0;margin-top:10px;letter-spacing:0}
 .ng-lede{font-size:16px !important;line-height:1.9 !important;color:#64748B;margin:28px auto 0;max-width:700px;word-break:keep-all}
+/* hero banner (full-bleed) */
+.ng-hero-w{width:100vw;margin-left:calc(50% - 50vw);overflow:hidden;background:#FBF9F5}
+.ng-hero{display:block;width:100%;max-width:100%;height:auto;margin:0;border:0;border-radius:0;box-shadow:none}
+@media(max-width:760px){.ng-hero-w{margin-left:calc(50% - 50vw)}}
 /* section frame */
 .ng-in{max-width:1180px;margin:0 auto;padding:0 28px}
 .ng-vd{background:#F7F8FA;padding:82px 0 86px}
@@ -192,3 +196,4 @@ color:#475569;background:#fff;letter-spacing:-.01em;-webkit-font-smoothing:antia
 .skin_main_section > .skin_block:nth-child(2) .module_container{padding-bottom:0 !important}
 .skin_main_section > .skin_block:last-child{background:#F7F8FA !important}
 .skin_main_section > .skin_block:last-child .module_container{padding-top:0 !important;padding-bottom:0 !important}
+.skin_main_section > .skin_block:first-child .module_container{padding-top:0 !important}
