@@ -60,7 +60,7 @@ color:#475569;background:#fff;letter-spacing:-.01em;-webkit-font-smoothing:antia
 .ng-sl-ct b{color:#071432;font-weight:600;font-size:14px;letter-spacing:.06em}
 .ng-sl-pg{position:relative;width:132px;height:2px;background:#E4E8EF;overflow:hidden}
 .ng-sl-pg i{position:absolute;left:0;top:0;height:100%;width:4%;background:#B8964C;transition:width .45s cubic-bezier(.22,.61,.36,1)}
-.ng-sl:not(.is-on) .ng-sl-pg i{width:100%;background:#E4E8EF}
+.ng-sl:not(.is-on) .ng-sl-bar{display:none}
 /* artworks strip */
 .ng-sl--art .ng-sl-tr{gap:18px}
 .ng-sl--art .pfig{aspect-ratio:4/3}
