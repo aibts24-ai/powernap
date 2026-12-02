@@ -131,3 +131,15 @@ color:#475569;background:#fff;letter-spacing:-.01em;-webkit-font-smoothing:antia
 .ng-cm .cm-ey{font-size:10.5px;letter-spacing:.3em;color:#B8964C;font-weight:600}
 .ng-cm .cm-tx{font-size:13px;color:#8A94A3;margin-top:9px;letter-spacing:.02em}
 @media(max-width:760px){.ng-cm{padding:20px 16px 18px}.ng-cm .cm-tx{font-size:12px}}
+
+/* exhibition site photos (4th CANVAS ART) */
+.eg2{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;align-items:flex-start;margin-top:36px;padding-top:34px;border-top:1px solid #E4E8EF}
+.eg2 figure{margin:0;max-width:100%;min-width:0;text-align:center}
+.eg2 img{display:block;height:330px;width:auto;max-width:100%;box-sizing:border-box;border-radius:10px;border:1px solid #E6EAF1;box-shadow:0 10px 24px rgba(7,20,50,.06);background:#fff}
+.eg2 figure.w{flex:0 0 100%;max-width:1000px}
+.eg2 figure.w img{width:100%;height:auto}
+@media(max-width:760px){
+.eg2{gap:18px;margin-top:26px;padding-top:24px}
+.eg2 figure{width:100%}
+.eg2 img{height:auto;width:100%;max-width:430px;margin:0 auto}
+}
