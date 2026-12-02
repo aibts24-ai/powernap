@@ -28,19 +28,46 @@ color:#475569;background:#fff;letter-spacing:-.01em;-webkit-font-smoothing:antia
 .vt b{display:block;font-size:15px;color:#071432;margin-top:18px;font-weight:600;line-height:1.5;word-break:keep-all}
 .vt span{display:block;font-size:13px;color:#8A94A3;margin-top:6px}
 .vt a{display:inline-block;margin-top:14px;font-size:12px;color:#B8964C;border-bottom:1px solid rgba(184,150,76,.45);padding-bottom:2px;letter-spacing:.02em}
-/* poetry grid */
-.pg{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start;max-width:1180px;margin:0 auto;padding:0 28px}
-.pcard{display:block;position:relative;border:1px solid #EAEDF3;border-radius:16px;overflow:hidden;background:#fff;cursor:zoom-in;transition:border-color .25s,box-shadow .25s}
+/* ── carousel (poetry / artworks) ── */
+.ng-sl{position:relative;max-width:1180px;margin:0 auto;padding:0 28px}
+.ng-sl-vp{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;padding:4px 0 8px;outline:none;cursor:grab}
+.ng-sl-vp::-webkit-scrollbar{display:none}
+.ng-sl-vp:active{cursor:grabbing}
+.ng-sl-tr{display:flex;align-items:flex-start;gap:26px}
+.ng-sl-tr>*{scroll-snap-align:start;min-width:0}
+.pcard{display:block;flex:0 0 calc((100% - 52px)/3);position:relative;border:1px solid #EAEDF3;border-radius:16px;overflow:hidden;background:#fff;cursor:zoom-in;transition:border-color .25s,box-shadow .25s}
 .pcard:hover{border-color:#D9C7A0;box-shadow:0 12px 32px rgba(7,20,50,.07)}
 .pcard>input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
-.pfig{background:#FBF9F5;overflow:hidden}
-.pfig img{display:block;width:100%;height:100%;object-fit:cover}
+.pfig{background:#FBF9F5;overflow:hidden;aspect-ratio:1401/2048}
+.pfig img{display:block;width:100%;height:100%;object-fit:contain}
 .ptl{padding:16px 22px 18px;border-top:1px solid #F1F2F5;background:#fff;display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px}
 .ptl .pi{font-size:11px;color:#B8964C;font-weight:600;letter-spacing:.12em}
 .ptl b{font-size:16.5px;color:#071432;font-weight:600;letter-spacing:-.01em}
 .ptl em{font-style:normal;font-size:12.5px;color:#8A94A3;letter-spacing:.03em}
 .pcard>input:checked~.pfig img{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:auto;height:auto;max-width:92vw;max-height:88vh;z-index:99990;border-radius:8px;background:#fff;box-shadow:0 0 0 100vmax rgba(7,20,50,.93),0 22px 60px rgba(0,0,0,.45);object-fit:contain;cursor:zoom-out}
-/* artworks */
+/* arrows */
+.ng-sl-ar{position:absolute;top:34%;z-index:6;width:48px;height:48px;padding:0;border-radius:50%;border:1px solid #E4E8EF;background:rgba(255,255,255,.95);color:#071432;font-size:22px;line-height:1;font-family:Georgia,'Times New Roman',serif;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 22px rgba(7,20,50,.13);opacity:0;pointer-events:none;transition:opacity .3s ease,background .2s,border-color .2s,color .2s}
+.ng-sl.is-on .ng-sl-ar{opacity:1;pointer-events:auto}
+.ng-sl-ar:hover{background:#fff;border-color:#D9C7A0;color:#B8964C}
+.ng-sl-ar:focus-visible{outline:2px solid #B8964C;outline-offset:3px}
+.ng-sl-prev{left:6px}
+.ng-sl-next{right:6px}
+.ng-sl.is-off .ng-sl-ar{opacity:0 !important;pointer-events:none !important}
+.ng-sl.is-off .ng-sl-bar{display:none}
+/* counter + progress */
+.ng-sl-bar{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:24px}
+.ng-sl-ct{font-size:12.5px;color:#94A0B0;letter-spacing:.14em;font-variant-numeric:tabular-nums}
+.ng-sl-ct b{color:#071432;font-weight:600;font-size:14px;letter-spacing:.06em}
+.ng-sl-pg{position:relative;width:132px;height:2px;background:#E4E8EF;overflow:hidden}
+.ng-sl-pg i{position:absolute;left:0;top:0;height:100%;width:4%;background:#B8964C;transition:width .45s cubic-bezier(.22,.61,.36,1)}
+.ng-sl:not(.is-on) .ng-sl-pg i{width:100%;background:#E4E8EF}
+/* artworks strip */
+.ng-sl--art .ng-sl-tr{gap:18px}
+.ng-sl--art .pfig{aspect-ratio:4/3}
+.ng-sl--art .pcard{flex:0 0 calc((100% - 72px)/5)}
+.ng-sl--art .ptl{padding:12px 14px 14px;justify-content:center;border-top:0;background:#FBF9F5}
+.ng-sl--art .ptl b{font-size:13px;font-weight:500;color:#475569;letter-spacing:0;text-align:center}
+/* artworks (legacy grid, unused) */
 .ag{display:flex;flex-wrap:wrap;gap:24px;justify-content:center;align-items:flex-start}
 .ag figure{margin:0;max-width:100%;min-width:0}
 .ag img{display:block;height:420px;width:auto;max-width:100%;box-sizing:border-box;border-radius:10px;border:1px solid #EAEDF3}
@@ -61,6 +88,11 @@ color:#475569;background:#fff;letter-spacing:-.01em;-webkit-font-smoothing:antia
 .ft p{font-size:15px !important;line-height:1.85 !important;color:#64748B;margin:16px 0 0;word-break:keep-all}
 .fn{font-size:12.5px;color:#94A0B0;margin-top:14px;letter-spacing:.02em}
 /* mobile */
+@media(max-width:1024px){
+.ng-sl-tr{gap:20px}
+.pcard{flex:0 0 calc((100% - 40px)/2)}
+.ng-sl--art .pcard{flex:0 0 calc((100% - 36px)/3)}
+}
 @media(max-width:760px){
 .ng-hd{padding:58px 22px 48px}
 .ng-h1{font-size:29px;margin-top:16px}
@@ -77,12 +109,26 @@ color:#475569;background:#fff;letter-spacing:-.01em;-webkit-font-smoothing:antia
 .vg{grid-template-columns:1fr;gap:18px;max-width:340px}
 .vc{padding:14px 14px 20px;border-radius:14px}
 .vt b{font-size:14px;margin-top:14px}
-.pg{grid-template-columns:1fr;gap:18px;padding:0}
-.pcard{border-radius:0;border-left:0;border-right:0}
-.pcard:hover{box-shadow:none;border-color:#EAEDF3}
-.ptl{padding:12px 18px 14px;gap:0 8px}
-.ptl b{font-size:15.5px}
+/* poetry carousel: one card per view, next card peeks */
+.ng-sl{padding:0 20px}
+.ng-sl-tr{gap:14px}
+.pcard{flex:0 0 84%;border-radius:12px}
+.pfig{aspect-ratio:1401/2048}
+.ptl{padding:13px 16px 15px;gap:0 8px}
+.ptl b{font-size:15px}
 .ptl em{font-size:12px}
+.ng-sl-ar{width:40px;height:40px;font-size:19px;top:32%}
+.ng-sl-prev{left:0}
+.ng-sl-next{right:0}
+.ng-sl-bar{gap:14px;margin-top:18px}
+.ng-sl-ct{font-size:11.5px}
+.ng-sl-ct b{font-size:13px}
+.ng-sl-pg{width:96px}
+/* artworks: two cards per view */
+.ng-sl--art .ng-sl-tr{gap:12px}
+.ng-sl--art .pcard{flex:0 0 57%;border-radius:10px}
+.ng-sl--art .ptl{padding:10px 10px 12px}
+.ng-sl--art .ptl b{font-size:12px}
 .ag{gap:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
 .ag img{height:auto;width:100%;border-radius:6px;box-sizing:border-box}
 .eg{gap:26px}
@@ -109,8 +155,6 @@ color:#475569;background:#fff;letter-spacing:-.01em;-webkit-font-smoothing:antia
 .afig{background:#FBF9F5;overflow:hidden}
 .afig img{display:block;width:100%;height:100%;object-fit:cover}
 .acard>input:checked~.afig img{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:auto;height:auto;max-width:92vw;max-height:88vh;z-index:99990;border-radius:8px;background:#fff;box-shadow:0 0 0 100vmax rgba(7,20,50,.93),0 22px 60px rgba(0,0,0,.45);object-fit:contain}
-/* poetry default page ratio */
-.pfig{aspect-ratio:1401/2048}
 /* film row inside video band */
 .ng-vd .fg{margin-top:62px;padding-top:54px;border-top:1px solid #E1E5EC}
 @media(max-width:760px){
@@ -126,7 +170,7 @@ color:#475569;background:#fff;letter-spacing:-.01em;-webkit-font-smoothing:antia
 .ng-vd .fg{margin-top:40px;padding-top:36px}
 }
 
-/* closing mark (empty tail block) */
+/* closing mark */
 .ng-cm{background:#F7F8FA;padding:26px 20px 22px;text-align:center}
 .ng-cm .cm-ey{font-size:10.5px;letter-spacing:.3em;color:#B8964C;font-weight:600}
 .ng-cm .cm-tx{font-size:13px;color:#8A94A3;margin-top:9px;letter-spacing:.02em}
@@ -144,6 +188,7 @@ color:#475569;background:#fff;letter-spacing:-.01em;-webkit-font-smoothing:antia
 .eg2 img{height:auto;width:100%;max-width:430px;margin:0 auto}
 }
 
-/* page-end alignment: continue the archive band into the footer (empty trailing block) */
+/* page-end alignment: continue the archive band into the footer */
 .skin_main_section > .skin_block:nth-child(2) .module_container{padding-bottom:0 !important}
 .skin_main_section > .skin_block:last-child{background:#F7F8FA !important}
+.skin_main_section > .skin_block:last-child .module_container{padding-top:0 !important;padding-bottom:0 !important}
