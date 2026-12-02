@@ -33,13 +33,13 @@ color:#475569;background:#fff;letter-spacing:-.01em;-webkit-font-smoothing:antia
 .vt span{display:block;font-size:13px;color:#8A94A3;margin-top:6px}
 .vt a{display:inline-block;margin-top:14px;font-size:12px;color:#B8964C;border-bottom:1px solid rgba(184,150,76,.45);padding-bottom:2px;letter-spacing:.02em}
 /* ── carousel (poetry / artworks) ── */
-.ng-sl{position:relative;max-width:1180px;margin:0 auto;padding:0 28px}
+.ng-sl{position:relative;max-width:1560px;margin:0 auto;padding:0 28px}
 .ng-sl-vp{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;padding:4px 0 8px;outline:none;cursor:grab}
 .ng-sl-vp::-webkit-scrollbar{display:none}
 .ng-sl-vp:active{cursor:grabbing}
-.ng-sl-tr{display:flex;align-items:flex-start;gap:26px}
+.ng-sl-tr{display:flex;align-items:flex-start;gap:32px}
 .ng-sl-tr>*{scroll-snap-align:start;min-width:0}
-.pcard{display:block;flex:0 0 calc((100% - 52px)/3);position:relative;border:1px solid #EAEDF3;border-radius:16px;overflow:hidden;background:#fff;cursor:zoom-in;transition:border-color .25s,box-shadow .25s}
+.pcard{display:block;flex:0 0 calc((100% - 32px)/2);position:relative;border:1px solid #EAEDF3;border-radius:16px;overflow:hidden;background:#fff;cursor:zoom-in;transition:border-color .25s,box-shadow .25s}
 .pcard:hover{border-color:#D9C7A0;box-shadow:0 12px 32px rgba(7,20,50,.07)}
 .pcard>input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
 .pfig{background:#FBF9F5;overflow:hidden;aspect-ratio:1401/2048}
@@ -66,9 +66,11 @@ color:#475569;background:#fff;letter-spacing:-.01em;-webkit-font-smoothing:antia
 .ng-sl-pg i{position:absolute;left:0;top:0;height:100%;width:4%;background:#B8964C;transition:width .45s cubic-bezier(.22,.61,.36,1)}
 .ng-sl:not(.is-on) .ng-sl-bar{display:none}
 /* artworks strip */
-.ng-sl--art .ng-sl-tr{gap:18px}
+.ng-sl--art .ng-sl-tr{gap:28px}
 .ng-sl--art .pfig{aspect-ratio:4/3}
-.ng-sl--art .pcard{flex:0 0 calc((100% - 72px)/5)}
+.ng-sl--art .pcard{flex:0 0 calc((100% - 28px)/2)}
+/* artworks band shares the wide carousel frame */
+.ng-aw .ng-in{max-width:1560px}
 .ng-sl--art .ptl{padding:12px 14px 14px;justify-content:center;border-top:0;background:#FBF9F5}
 .ng-sl--art .ptl b{font-size:13px;font-weight:500;color:#475569;letter-spacing:0;text-align:center}
 /* artworks (legacy grid, unused) */
@@ -94,8 +96,9 @@ color:#475569;background:#fff;letter-spacing:-.01em;-webkit-font-smoothing:antia
 /* mobile */
 @media(max-width:1024px){
 .ng-sl-tr{gap:20px}
-.pcard{flex:0 0 calc((100% - 40px)/2)}
-.ng-sl--art .pcard{flex:0 0 calc((100% - 36px)/3)}
+.pcard{flex:0 0 calc((100% - 20px)/2)}
+.ng-sl--art .ng-sl-tr{gap:20px}
+.ng-sl--art .pcard{flex:0 0 calc((100% - 20px)/2)}
 }
 @media(max-width:760px){
 .ng-hd{padding:58px 22px 48px}
@@ -116,7 +119,7 @@ color:#475569;background:#fff;letter-spacing:-.01em;-webkit-font-smoothing:antia
 /* poetry carousel: one card per view, next card peeks */
 .ng-sl{padding:0 20px}
 .ng-sl-tr{gap:14px}
-.pcard{flex:0 0 84%;border-radius:12px}
+.pcard{flex:0 0 100%;border-radius:12px}
 .pfig{aspect-ratio:1401/2048}
 .ptl{padding:13px 16px 15px;gap:0 8px}
 .ptl b{font-size:15px}
@@ -128,9 +131,11 @@ color:#475569;background:#fff;letter-spacing:-.01em;-webkit-font-smoothing:antia
 .ng-sl-ct{font-size:11.5px}
 .ng-sl-ct b{font-size:13px}
 .ng-sl-pg{width:96px}
-/* artworks: two cards per view */
+/* artworks: one card per view, edge-to-edge within the band */
+.ng-aw .ng-in{padding-left:0;padding-right:0}
+.ng-aw .ng-sh{padding-left:20px;padding-right:20px}
 .ng-sl--art .ng-sl-tr{gap:12px}
-.ng-sl--art .pcard{flex:0 0 57%;border-radius:10px}
+.ng-sl--art .pcard{flex:0 0 100%;border-radius:10px}
 .ng-sl--art .ptl{padding:10px 10px 12px}
 .ng-sl--art .ptl b{font-size:12px}
 .ag{gap:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
