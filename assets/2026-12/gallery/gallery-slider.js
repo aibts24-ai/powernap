@@ -201,7 +201,11 @@
   }
   [250, 700, 1500, 3000, 6000].forEach(function (t) { setTimeout(boot, t); });
   try {
-    new MutationObserver(function () { boot(); }).observe(document.documentElement, { childList: true, subtree: true });
+    var pending = null;
+    new MutationObserver(function () {
+      if (pending) return;
+      pending = setTimeout(function () { pending = null; boot(); }, 400);
+    }).observe(document.documentElement, { childList: true, subtree: true });
   } catch (e) { }
   document.addEventListener('visibilitychange', function () { pauseAll = document.hidden; });
 })();
