@@ -135,7 +135,7 @@ h1{margin-top:.2em}
    RESPONSIVE BANNERS — Mobile: 100vw full-bleed | PC: max-width 1200px centered
    ========================================================================== */
 @media (min-width:1024px){
-  .pn-hero,.pn-hero-vid,.pg-hero,.pn-pp .hb,.pn-hist .hero,.w .h,.stb,.pnwf,.bsp-hero-banner,.sl-banner,.cq-bn,.sh-hi,.sh-show,.nb-hero-img,.pn-first,.mw,.mi,.hero-img,.pn-ci{
+  .pn-hero,.pn-hero-vid,.pg-hero,.pn-pp .hb,.pn-hist .hero,.w .h,.stb,.pnwf,.bsp-hero-banner,.sl-banner,.cq-bn,.sh-hi,.sh-show,.nb-hero-img,.pn-first,.mw,.mi,.hero-img,.pn-ci,.pnp-gal,.pnp-gal .pnp-img,.pna,.pna-pc{
     width:100% !important; max-width:1200px !important; min-width:0 !important;
     margin-left:auto !important; margin-right:auto !important;
   }
