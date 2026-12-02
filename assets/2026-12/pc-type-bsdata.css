@@ -1,2 +1,5 @@
-/* powernap.kr — bsdata : global typography system (2026-12-02) */
-@import url("https://aibts24-ai.github.io/powernap/assets/2026-12/global-typography-202612.css");
+/* powernap.kr — /pages/bsdata (뇌과학 전문 매거진)
+   2026-12-02 10:5x 대표님 지시: 매거진 페이지만 기존 폰트 포인트로 원복.
+   global-typography-202612.css 는 글자 크기뿐 아니라 색·배경까지 덮어써서
+   크림색 카드 위에 흰 글씨가 되는 문제가 있어 bsdata 에서는 일절 적용하지 않는다.
+   (다른 페이지는 그대로 유지 — 이 파일은 bsdata 블록에서만 import 된다) */
