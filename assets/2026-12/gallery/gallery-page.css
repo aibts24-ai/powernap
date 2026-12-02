@@ -125,3 +125,9 @@ color:#475569;background:#fff;letter-spacing:-.01em;-webkit-font-smoothing:antia
 .acard{max-width:420px;margin:0 auto}
 .ng-vd .fg{margin-top:40px;padding-top:36px}
 }
+
+/* closing mark (empty tail block) */
+.ng-cm{background:#F7F8FA;padding:26px 20px 22px;text-align:center}
+.ng-cm .cm-ey{font-size:10.5px;letter-spacing:.3em;color:#B8964C;font-weight:600}
+.ng-cm .cm-tx{font-size:13px;color:#8A94A3;margin-top:9px;letter-spacing:.02em}
+@media(max-width:760px){.ng-cm{padding:20px 16px 18px}.ng-cm .cm-tx{font-size:12px}}
