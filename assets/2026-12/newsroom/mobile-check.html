@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>mobile check</title>
+<style>
+html,body{margin:0;background:#cfd4da;font:12px/1.4 sans-serif}
+.wrap{width:392px;margin:0 auto;overflow:hidden;position:relative;background:#fff}
+iframe{width:392px;height:1600px;border:0;display:block;background:#fff;position:relative}
+</style></head>
+<body>
+<div class="wrap" id="w"><iframe id="f" src="https://powernap.kr/pages/news?mob=1"></iframe></div>
+<script>
+var off = parseInt((location.search.match(/off=(\d+)/)||[])[1]||'0',10);
+document.getElementById('w').style.height = '1000px';
+document.getElementById('w').style.overflow = 'hidden';
+document.getElementById('f').style.top = (-off)+'px';
+document.getElementById('f').style.position = 'relative';
+document.getElementById('f').style.height = (1600+off)+'px';
+</script>
+</body></html>
