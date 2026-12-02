@@ -159,14 +159,18 @@
     paint();
     if (fits()) { root.classList.add('is-off'); stopAuto(); }
     else { startAuto(); }
+    function refresh() {
+      var f = fits();
+      root.classList.toggle('is-off', f);
+      if (f) { stopAuto(); } else { paint(); if (!timer) startAuto(); }
+    }
+    setTimeout(refresh, 300);
+    setTimeout(refresh, 1500);
+    window.addEventListener('load', refresh);
     var rz = null;
     window.addEventListener('resize', function () {
       if (rz) clearTimeout(rz);
-      rz = setTimeout(function () {
-        root.classList.toggle('is-off', fits());
-        paint();
-        if (!fits()) startAuto();
-      }, 200);
+      rz = setTimeout(refresh, 200);
     });
   }
 
