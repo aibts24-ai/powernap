@@ -233,24 +233,12 @@
     })(document);
     return hit;
   }
-  function headerOffset() {
-    var h = document.getElementById('skinHeaderSection');
-    var hh = 0;
-    if (h) {
-      var cs = window.getComputedStyle(h);
-      var box = h.querySelector('#gnbUtilArea') || h;
-      if (cs.position === 'fixed' || cs.position === 'sticky') hh = h.getBoundingClientRect().height;
-      else hh = box.getBoundingClientRect().height;
-    }
-    if (!hh || hh < 48) hh = 72;
-    return Math.min(Math.round(hh) + 10, 220);
-  }
+  /* 클릭엔 스킨은 문서가 아니라 body 가 스크롤 컨테이너이므로,
+     스크롤 처리는 브라우저에 맏기는 scrollIntoView 로 한다(중첩 스크롤 포함). */
   function scrollToTarget(el) {
     if (!el) return;
-    var top = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - headerOffset();
-    if (top < 0) top = 0;
-    try { window.scrollTo({ top: top, behavior: reduce ? 'auto' : 'smooth' }); }
-    catch (e) { window.scrollTo(0, top); }
+    try { el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); return; } catch (e) { }
+    try { el.scrollIntoView(); } catch (e2) { }
   }
   document.addEventListener('click', function (e) {
     var path = e.composedPath ? e.composedPath() : [e.target];
