@@ -143,3 +143,7 @@ color:#475569;background:#fff;letter-spacing:-.01em;-webkit-font-smoothing:antia
 .eg2 figure{width:100%}
 .eg2 img{height:auto;width:100%;max-width:430px;margin:0 auto}
 }
+
+/* page-end alignment: continue the archive band into the footer (empty trailing block) */
+.skin_main_section > .skin_block:nth-child(2) > .normal_module{padding-bottom:0 !important}
+.skin_main_section > .skin_block:last-child > .normal_module{background:#F7F8FA !important}
