@@ -45,6 +45,11 @@
     if (!press) {
       press = (p.post_category === '기업소식') ? '에이아이브레인솔루션' : '파워냅';
     }
+    // 원문 주소: 본문에 외부 링크가 있으면 그 링크, 없으면 게시글 보기
+    if (!pressEl && p.post_category !== '기업소식') {
+      var a2 = doc.querySelector('a[href^="http"]');
+      if (a2 && a2.getAttribute('href').indexOf('powernap.kr') < 0) origin = a2.getAttribute('href');
+    }
     if (!origin) origin = '/boards/' + p.post_seq + '/view';
     var img = p.post_title_img || firstImg(doc);
     if (img && img.indexOf('//') !== 0 && img.charAt(0) === '/') img = img;
