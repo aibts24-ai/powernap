@@ -1,0 +1,95 @@
+.ng{--nv:#071432;--gd:#B8964C;--bd:#475569;--ln:#E4E8EF;--ms:#F7F8FA;--cr:#FBF9F5;
+font-family:Pretendard,'Noto Sans KR',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+color:#475569;background:#fff;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+.ng *{box-sizing:border-box}
+.ng a{text-decoration:none;color:inherit}
+.ng img,.ng iframe,.ng video{border:0}
+.ng-ey{font-size:12px;letter-spacing:.3em;color:#B8964C;font-weight:600;text-transform:uppercase;line-height:1.4}
+/* header */
+.ng-hd{max-width:920px;margin:0 auto;padding:94px 28px 78px;text-align:center}
+.ng-h1{font-size:44px;font-weight:600;color:#071432;letter-spacing:-.035em;line-height:1.22;margin:20px 0 0}
+.ng-rule{width:44px;height:2px;background:#B8964C;margin:28px auto 26px}
+.ng-sub{font-size:17px !important;line-height:1.6 !important;color:#334155;margin:0;font-weight:500}
+.ng-au{font-size:14px;color:#94A0B0;margin-top:10px;letter-spacing:0}
+.ng-lede{font-size:16px !important;line-height:1.9 !important;color:#64748B;margin:28px auto 0;max-width:700px;word-break:keep-all}
+/* section frame */
+.ng-in{max-width:1180px;margin:0 auto;padding:0 28px}
+.ng-vd{background:#F7F8FA;padding:82px 0 86px}
+.ng-pt,.ng-aw,.ng-fm{padding:84px 0 88px}
+.ng-ex{background:#F7F8FA;padding:82px 0 86px}
+.ng-sh{text-align:center;max-width:780px;margin:0 auto 46px}
+.ng-h2{font-size:32px;font-weight:600;color:#071432;letter-spacing:-.03em;line-height:1.3;margin:16px 0 0}
+.ng-dc{font-size:16px !important;line-height:1.8 !important;color:#64748B;margin:16px 0 0;word-break:keep-all}
+/* video cards */
+.vg{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:880px;margin:0 auto}
+.vc{background:#fff;border:1px solid #E9ECF2;border-radius:16px;padding:18px 18px 24px;text-align:center}
+.vf{position:relative;aspect-ratio:9/16;width:100%;max-width:300px;margin:0 auto;border-radius:10px;overflow:hidden;background:#0B1020}
+.vf iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;display:block}
+.vt b{display:block;font-size:15px;color:#071432;margin-top:18px;font-weight:600;line-height:1.5;word-break:keep-all}
+.vt span{display:block;font-size:13px;color:#8A94A3;margin-top:6px}
+.vt a{display:inline-block;margin-top:14px;font-size:12px;color:#B8964C;border-bottom:1px solid rgba(184,150,76,.45);padding-bottom:2px;letter-spacing:.02em}
+/* poetry grid */
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start;max-width:1180px;margin:0 auto;padding:0 28px}
+.pcard{display:block;position:relative;border:1px solid #EAEDF3;border-radius:16px;overflow:hidden;background:#fff;cursor:zoom-in;transition:border-color .25s,box-shadow .25s}
+.pcard:hover{border-color:#D9C7A0;box-shadow:0 12px 32px rgba(7,20,50,.07)}
+.pcard>input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.pfig{background:#FBF9F5;overflow:hidden}
+.pfig img{display:block;width:100%;height:100%;object-fit:cover}
+.ptl{padding:16px 22px 18px;border-top:1px solid #F1F2F5;background:#fff;display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px}
+.ptl .pi{font-size:11px;color:#B8964C;font-weight:600;letter-spacing:.12em}
+.ptl b{font-size:16.5px;color:#071432;font-weight:600;letter-spacing:-.01em}
+.ptl em{font-style:normal;font-size:12.5px;color:#8A94A3;letter-spacing:.03em}
+.pcard>input:checked~.pfig img{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:auto;height:auto;max-width:92vw;max-height:88vh;z-index:99990;border-radius:8px;background:#fff;box-shadow:0 0 0 100vmax rgba(7,20,50,.93),0 22px 60px rgba(0,0,0,.45);object-fit:contain;cursor:zoom-out}
+/* artworks */
+.ag{display:flex;flex-wrap:wrap;gap:24px;justify-content:center;align-items:flex-start}
+.ag figure{margin:0;max-width:100%}
+.ag img{display:block;height:420px;width:auto;max-width:100%;border-radius:10px;border:1px solid #EAEDF3}
+.at{font-size:12.5px;color:#8A94A3;text-align:center;margin-top:10px;letter-spacing:.06em}
+/* archive */
+.eg{display:flex;gap:34px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
+.eg figure{margin:0;max-width:100%}
+.eg img{display:block;height:600px;width:auto;max-width:100%;border-radius:10px;border:1px solid #E6EAF1;box-shadow:0 10px 28px rgba(7,20,50,.07);background:#fff}
+.et{max-width:430px;margin-top:14px;text-align:center}
+.et b{display:block;font-size:14.5px;color:#071432;font-weight:600;line-height:1.5;word-break:keep-all}
+.et span{display:block;font-size:13px;color:#8A94A3;margin-top:5px;line-height:1.6;word-break:keep-all}
+/* film */
+.fg{display:flex;gap:52px;justify-content:center;align-items:center;max-width:900px;margin:0 auto}
+.fv{max-width:300px;width:100%;flex:0 0 auto}
+.ft{max-width:430px}
+.fv video{display:block;width:100%;height:auto;border-radius:14px;background:#0B1020}
+.ft .ng-h2{font-size:26px;margin-top:14px}
+.ft p{font-size:15px !important;line-height:1.85 !important;color:#64748B;margin:16px 0 0;word-break:keep-all}
+.fn{font-size:12.5px;color:#94A0B0;margin-top:14px;letter-spacing:.02em}
+/* mobile */
+@media(max-width:760px){
+.ng-hd{padding:58px 22px 48px}
+.ng-h1{font-size:29px;margin-top:16px}
+.ng-rule{margin:22px auto 20px}
+.ng-sub{font-size:15px !important}
+.ng-au{font-size:12.5px}
+.ng-lede{font-size:14.5px !important;line-height:1.85 !important;margin-top:22px}
+.ng-ey{font-size:11px;letter-spacing:.24em}
+.ng-vd,.ng-pt,.ng-aw,.ng-ex,.ng-fm{padding:58px 0 60px}
+.ng-in{padding:0 20px}
+.ng-sh{margin-bottom:32px}
+.ng-h2{font-size:22px;margin-top:12px}
+.ng-dc{font-size:14px !important;line-height:1.75 !important;margin-top:12px}
+.vg{grid-template-columns:1fr;gap:18px;max-width:340px}
+.vc{padding:14px 14px 20px;border-radius:14px}
+.vt b{font-size:14px;margin-top:14px}
+.pg{grid-template-columns:1fr;gap:18px;padding:0}
+.pcard{border-radius:0;border-left:0;border-right:0}
+.pcard:hover{box-shadow:none;border-color:#EAEDF3}
+.ptl{padding:12px 18px 14px;gap:0 8px}
+.ptl b{font-size:15.5px}
+.ptl em{font-size:12px}
+.ag{gap:12px;display:grid;grid-template-columns:1fr 1fr;align-items:start}
+.ag img{height:auto;width:100%;border-radius:6px}
+.eg{gap:26px}
+.eg img{height:auto;width:100%;max-width:420px}
+.et{max-width:none}
+.fg{display:block;gap:0}
+.fv{margin:0 auto;max-width:300px}
+.ft{text-align:center}
+.ft .ng-h2{font-size:20px}
+}
