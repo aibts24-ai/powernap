@@ -93,3 +93,35 @@ color:#475569;background:#fff;letter-spacing:-.01em;-webkit-font-smoothing:antia
 .ft{text-align:center}
 .ft .ng-h2{font-size:20px}
 }
+
+/* author */
+.ng-au2{padding:0 0 92px;background:#fff}
+.ng-au2 .ng-in{border-top:1px solid #EAEDF3;padding-top:64px}
+.aug{display:grid;grid-template-columns:1fr 420px;gap:56px;align-items:center;max-width:1060px;margin:0 auto}
+.aut{max-width:520px}
+.auq{font-size:24px !important;line-height:1.62 !important;color:#071432;font-weight:500;letter-spacing:-.02em;margin:0 0 26px;word-break:keep-all}
+.aur{font-size:14px !important;line-height:1.85 !important;color:#64748B;margin:0 0 24px;word-break:keep-all}
+.aub{padding:13px 0;border-top:1px solid #F1F2F5}
+.aub b{display:block;font-size:12.5px;color:#B8964C;letter-spacing:.04em;margin-bottom:5px;font-weight:600}
+.aub span{display:block;font-size:13.5px;color:#475569;line-height:1.7;word-break:keep-all}
+.acard{display:block;position:relative;cursor:zoom-in;border:1px solid #EAEDF3;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 14px 36px rgba(7,20,50,.08)}
+.acard>input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.afig{background:#FBF9F5;overflow:hidden}
+.afig img{display:block;width:100%;height:100%;object-fit:cover}
+.acard>input:checked~.afig img{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:auto;height:auto;max-width:92vw;max-height:88vh;z-index:99990;border-radius:8px;background:#fff;box-shadow:0 0 0 100vmax rgba(7,20,50,.93),0 22px 60px rgba(0,0,0,.45);object-fit:contain}
+/* poetry default page ratio */
+.pfig{aspect-ratio:1401/2048}
+/* film row inside video band */
+.ng-vd .fg{margin-top:62px;padding-top:54px;border-top:1px solid #E1E5EC}
+@media(max-width:760px){
+.ng-au2{padding:0 0 60px}
+.ng-au2 .ng-in{border-top:0;padding-top:34px}
+.aug{grid-template-columns:1fr;gap:30px}
+.aut{max-width:none}
+.auq{font-size:17px !important;margin-bottom:18px}
+.aur{font-size:12.5px !important;margin-bottom:18px}
+.aub b{font-size:11.5px}
+.aub span{font-size:12.5px}
+.acard{max-width:420px;margin:0 auto}
+.ng-vd .fg{margin-top:40px;padding-top:36px}
+}
