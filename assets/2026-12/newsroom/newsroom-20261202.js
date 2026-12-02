@@ -150,11 +150,24 @@
       });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 0); });
-  } else {
-    setTimeout(boot, 0);
+  // 코드 블록(섀도 DOM)이 늦게 그려지거나 다시 그려질 수 있으므로 재시도 + 감시
+  var tries = 0;
+  function waitBoot() {
+    boot();
+    var roots = all('[data-nrm-news]');
+    if (!roots.length && tries < 40) { tries++; setTimeout(waitBoot, 300); }
   }
-  // 코드 블록이 늦게 렌더되는 경우를 위해 한 번 더 시도
-  setTimeout(boot, 1200);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { setTimeout(waitBoot, 0); });
+  } else {
+    setTimeout(waitBoot, 0);
+  }
+  try {
+    var pending = false;
+    new MutationObserver(function () {
+      if (pending) return;
+      pending = true;
+      setTimeout(function () { pending = false; boot(); }, 250);
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  } catch (e) {}
 })();
