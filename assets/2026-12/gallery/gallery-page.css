@@ -225,6 +225,7 @@ color:#475569;background:#fff;letter-spacing:-.01em;-webkit-font-smoothing:antia
 .ecard>input:checked~.efig img{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:auto;height:auto;max-width:92vw;max-height:88vh;z-index:99990;border-radius:8px;background:#fff;box-shadow:0 0 0 100vmax rgba(7,20,50,.93),0 22px 60px rgba(0,0,0,.45);object-fit:contain;cursor:zoom-out}
 
 @media(max-width:760px){
+ .ng-vd .ng-sh,.ng-ex .ng-sh{padding-left:20px;padding-right:20px}
  .ng-sl--vd{max-width:none}
  .vcard .vf{max-width:300px;border-radius:12px}
  .ng-sl--vd .vt b{font-size:14.5px}
