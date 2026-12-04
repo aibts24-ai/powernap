@@ -193,3 +193,14 @@
   }
   #skinHeaderSection #gnbUtilArea #GnbMenu > li:last-child > a::after { font-size: 9px !important; }
 }
+
+/* 상품 상세 이미지 즉시 표시 — /products/2 뉴 파워냅 (2026-12-05)
+   ClickN 상품상세 스크립트가 img src를 data-src로 바꿔 지연로딩이 동작하지 않아
+   상세 이미지를 빈 영역으로 남기는 문제를 CSS content 이미지로 해결한다. */
+#goodsDesc .editer_wrap img[alt="뉴 파워냅"]{content:url("https://powernap.kr/storage/common_attachfiles/EJdTzrL4xKgS5dyMeWZEiZVm31j4VbivmHSCcwLo.jpg");aspect-ratio:1024/1024;object-fit:cover}
+#goodsDesc .editer_wrap img[alt="뉴 파워냅 제품"]{content:url("https://powernap.kr/storage/common_attachfiles/JXxGoFa74envgjWmFFuXMrFGqeEnNzQX3BaBqFbX.png");aspect-ratio:4/3;object-fit:contain}
+#goodsDesc .editer_wrap img[alt="침실에서 사용하는 뉴 파워냅"]{content:url("https://powernap.kr/storage/common_attachfiles/CYaAWKJEKzlmG57kzJHPvSemPOiAwvIXIgnFrMuK.jpg");aspect-ratio:1024/1024;object-fit:cover}
+#goodsDesc .editer_wrap img[alt="뉴 파워냅 사용방법"]{content:url("https://powernap.kr/storage/common_attachfiles/rX9M8Ymsv2Hl2UaoJxMqp8nKzv6mrl9cPVwFzHQH.jpg");aspect-ratio:1335/1770;object-fit:contain}
+#goodsDesc .editer_wrap img[alt="뉴로피드백 작동 원리"]{content:url("https://powernap.kr/file/1982341302");aspect-ratio:786/973;object-fit:contain}
+#goodsDesc .editer_wrap img[alt="뉴 파워냅 착용 모습"]{content:url("https://powernap.kr/file/377207637");aspect-ratio:1027/1533;object-fit:cover}
+#goodsDesc .editer_wrap img[alt="뉴로피드백 연구 발표"]{content:url("https://powernap.kr/file/1471103879");aspect-ratio:832/440;object-fit:contain}
