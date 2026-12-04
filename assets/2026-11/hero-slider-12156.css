@@ -33,3 +33,22 @@
   #pnh2:checked~.pn-stage,
   #pnh3:checked~.pn-stage{aspect-ratio:3/4;animation:none}
 }
+/* 2026-12-04: PC 히어로도 표시 중인 슬라이드의 원본 비율에 맞춰 무대 높이가 따라가게 함
+   기존 PC 무대는 16:9(1672/941) 고정 + overflow:hidden 이라 세로 3:4 포스터(2·3번, 1086×1448)의
+   아래쪽 아이콘 줄이 반쪽씩 잘렸다. 모바일과 같은 방식(자동 재생 18초 주기)으로 비율을 전환하고,
+   점·화살표 선택 시(:checked)에는 해당 슬라이드 비율로 고정한다.
+   0~5.4초 1번(16:9) · 5.4~6.5초 부드럽게 확장 · 6.5~17.1초 2·3번(3:4) · 17.1~18초 다시 16:9 */
+@media (min-width:821px){
+  .pn-stage{animation:pnStagePc 18s linear 1s infinite}
+  .pn-stage .pn-s2,.pn-stage .pn-s3{background:transparent}
+  .pn-stage .pn-s2 video,
+  .pn-stage .pn-s3 img{object-fit:contain;object-position:center top;background:transparent}
+  @keyframes pnStagePc{
+    0%,30%{aspect-ratio:1672/941}
+    36%,95%{aspect-ratio:1086/1448}
+    100%{aspect-ratio:1672/941}
+  }
+  #pnh1:checked~.pn-stage{aspect-ratio:1672/941;animation:none}
+  #pnh2:checked~.pn-stage,
+  #pnh3:checked~.pn-stage{aspect-ratio:1086/1448;animation:none}
+}
