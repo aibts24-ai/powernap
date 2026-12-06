@@ -59,6 +59,7 @@
   }
 
   *{box-sizing:border-box}
+  [hidden]{display:none !important}
   html{-webkit-text-size-adjust:100%}
   body{
     margin:0;
@@ -137,10 +138,11 @@
   /* 화면 순서: 30분 타이머 → 5대 프로그램 → 히어로 사진 → 루틴 */
   #timerCard{order:1}
   .prog-card{order:2}
-  .hero{order:3}
-  .routine{order:4}
-  .tip{order:5}
-  .seal-card{order:6}
+  .test-card{order:3}
+  .hero{order:4}
+  .routine{order:5}
+  .tip{order:6}
+  .seal-card{order:7}
 
   /* ── card base ── */
   .card{
@@ -179,38 +181,230 @@
   }
   .timer-state.live{border-color:var(--gold-line);color:var(--gold-2);background:rgba(201,162,39,.12)}
 
-  .ring-wrap{
-    position:relative;width:212px;height:212px;margin:14px auto 6px;
-    display:grid;place-items:center;
+  /* ── 전자시계형 디스플레이 ── */
+  .clock{
+    position:relative;z-index:1;
+    margin:12px 0 2px;padding:13px 15px 11px;border-radius:16px;
+    background:linear-gradient(180deg, rgba(5,12,26,.74) 0%, rgba(5,12,26,.5) 100%);
+    border:1px solid rgba(244,241,233,.11);
+    box-shadow:inset 0 1px 0 rgba(244,241,233,.08),
+               inset 0 -16px 28px rgba(0,0,0,.26),
+               0 1px 0 rgba(255,255,255,.04);
   }
-  .ring{width:212px;height:212px;transform:rotate(-90deg);grid-area:1/1}
-  .ring-track{fill:none;stroke:rgba(244,241,233,.13);stroke-width:4}
-  .ring-fill{
-    fill:none;stroke:var(--gold-2);stroke-width:5;stroke-linecap:round;
-    stroke-dasharray:540.35;stroke-dashoffset:540.35;
-    transition:stroke-dashoffset .4s linear;
-    filter:drop-shadow(0 0 6px rgba(201,162,39,.35));
+  .digits{
+    display:flex;align-items:baseline;justify-content:center;gap:1px;
+    font-family:"DSEG7 Classic","JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:clamp(44px,13.5vw,64px);line-height:1;
+    letter-spacing:.02em;font-variant-numeric:tabular-nums;
+    color:#F7F5EE;
+    text-shadow:0 0 16px rgba(157,184,217,.34),0 0 2px rgba(255,255,255,.4);
+    transition:color .4s ease,text-shadow .4s ease;
   }
-  .ring-glow{
-    position:absolute;inset:18px;border-radius:50%;
-    background:radial-gradient(circle,rgba(201,162,39,.16),transparent 70%);
-    opacity:0;transition:opacity .6s ease;animation:breathe 8s ease-in-out infinite;
-    animation-play-state:paused;pointer-events:none;
-  }
-  .timer.breathing .ring-glow{opacity:1;animation-play-state:running}
-  @keyframes breathe{0%,100%{transform:scale(.94);opacity:.35}50%{transform:scale(1.02);opacity:.85}}
+  .digits .colon{opacity:.5;transform:translateY(-.06em)}
+  .timer.running .digits{color:#FFFFFF;text-shadow:0 0 20px rgba(157,184,217,.5),0 0 3px rgba(255,255,255,.6)}
+  .timer.running .digits .colon{animation:colonBlink 2s steps(1,end) infinite}
+  @keyframes colonBlink{0%,49%{opacity:.5}50%,100%{opacity:.16}}
 
-  .ring-center{grid-area:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
-  .time{
-    font-family:var(--font-num);
-    font-size:57px;line-height:1;letter-spacing:.01em;
-    font-variant-numeric:tabular-nums;
-    color:#FBF9F4;
+  .clock-bar{
+    position:relative;height:4px;margin-top:13px;border-radius:999px;
+    background:rgba(244,241,233,.13);overflow:hidden;
   }
-  .time-note{
-    font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;
-    color:var(--gold-2);opacity:.9;
+  .clock-bar i{
+    display:block;height:100%;width:0;border-radius:999px;
+    background:linear-gradient(90deg,#9DB8D9 0%,#DCD9C6 62%,var(--gold-2) 100%);
+    transition:width .35s linear;
   }
+  .clock-meta{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    margin-top:8px;font-size:10.5px;letter-spacing:.18em;
+    color:rgba(244,241,233,.5);text-transform:uppercase;
+  }
+  .clock-meta b{
+    color:var(--gold-2);font-weight:700;letter-spacing:.05em;
+    font-variant-numeric:tabular-nums;text-transform:none;font-size:11px;
+  }
+
+  /* ── 모드 탭 (4가지 · 2×2) ── */
+  .modes{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;
+    margin-top:14px;position:relative;z-index:1;
+  }
+  .mode{
+    border:1px solid rgba(244,241,233,.16);background:rgba(244,241,233,.05);
+    color:rgba(244,241,233,.66);border-radius:11px;padding:9px 6px;
+    font-size:12px;font-weight:700;letter-spacing:-.02em;line-height:1.32;
+    display:flex;align-items:center;justify-content:center;gap:4px;
+    cursor:pointer;-webkit-tap-highlight-color:transparent;text-align:center;
+    transition:background .18s ease,border-color .18s ease,color .18s ease;
+  }
+  .mode[aria-selected="true"]{
+    background:rgba(201,162,39,.17);border-color:var(--gold-line);color:#FBF9F4;
+  }
+  .mode:active{transform:translateY(1px)}
+
+  .panel{margin-top:9px;position:relative;z-index:1}
+  .panel-box{
+    border-radius:14px;border:1px solid rgba(244,241,233,.12);
+    background:rgba(244,241,233,.045);padding:13px 14px 12px;
+  }
+
+  .rest-guide{font-size:14.5px;line-height:1.62;color:#F4F1E9;letter-spacing:-.01em}
+  .rest-steps{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .rest-steps span{
+    font-size:11.5px;letter-spacing:-.01em;padding:5px 9px;border-radius:999px;
+    border:1px solid rgba(244,241,233,.18);color:rgba(244,241,233,.72);
+  }
+
+  /* 오늘의 영어 */
+  .en-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .en-count{
+    font-size:11px;letter-spacing:.12em;color:var(--gold-2);
+    font-variant-numeric:tabular-nums;font-weight:700;
+  }
+  .en-tag,.verse-tag{
+    font-size:10.5px;letter-spacing:.04em;padding:2px 8px;border-radius:999px;
+    border:1px solid rgba(244,241,233,.18);color:rgba(244,241,233,.6);
+  }
+  .en-word{
+    display:block;width:100%;text-align:center;background:none;border:0;
+    padding:7px 0 5px;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  }
+  .en-en{
+    display:block;font-family:"Bodoni Moda",Georgia,"Times New Roman",serif;
+    font-size:clamp(25px,7.2vw,31px);line-height:1.22;letter-spacing:-.01em;color:#FBF9F4;
+    word-break:break-word;
+  }
+  .en-hint{display:block;margin-top:4px;font-size:10.5px;letter-spacing:.02em;color:rgba(244,241,233,.45)}
+  .en-word[aria-expanded="true"] .en-hint{color:var(--gold-2)}
+  .en-detail{margin-top:3px;padding-top:9px;border-top:1px solid rgba(244,241,233,.12)}
+  .en-row{display:flex;gap:8px;font-size:13.5px;line-height:1.55;color:#F4F1E9}
+  .en-row + .en-row{margin-top:3px}
+  .en-lab{flex:none;width:24px;font-size:10.5px;letter-spacing:.06em;color:var(--gold-2);padding-top:3px}
+  .en-ex{margin-top:9px;font-size:12.5px;line-height:1.55;color:rgba(244,241,233,.84);letter-spacing:-.01em}
+  .en-ex-kr{margin-top:2px;font-size:12px;line-height:1.55;color:rgba(244,241,233,.52);letter-spacing:-.01em}
+  .en-nav,.verse-nav{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;gap:6px;margin-top:10px}
+  .en-arrow{
+    border-radius:10px;border:1px solid rgba(244,241,233,.2);background:transparent;
+    color:rgba(244,241,233,.85);font-size:12px;padding:9px 0;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;line-height:1.2;
+  }
+  .en-arrow:active{background:rgba(244,241,233,.1)}
+  .en-listen{
+    border-radius:10px;border:1px solid var(--gold-line);background:rgba(201,162,39,.14);
+    color:#F7EFD6;font-size:13px;font-weight:700;letter-spacing:-.01em;padding:9px 0;cursor:pointer;
+  }
+  .en-listen:active{background:rgba(201,162,39,.24)}
+  .en-all{
+    display:block;width:100%;margin-top:7px;background:none;border:0;padding:6px 0;
+    font-size:11.5px;letter-spacing:.01em;color:rgba(244,241,233,.55);cursor:pointer;
+    text-decoration:underline;text-decoration-color:rgba(244,241,233,.25);text-underline-offset:3px;
+  }
+  .en-list{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid rgba(244,241,233,.12)}
+  .en-list li{
+    display:flex;align-items:baseline;gap:8px;padding:7px 2px;
+    border-bottom:1px solid rgba(244,241,233,.08);font-size:12.5px;line-height:1.45;
+  }
+  .en-list li:last-child{border-bottom:0}
+  .en-list .lw{flex:none;font-weight:700;color:#F4F1E9}
+  .en-list .lk{min-width:0;color:rgba(244,241,233,.58)}
+  .en-list li.on .lw{color:var(--gold-2)}
+
+  /* 말씀 암송 */
+  .verse-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .verse-ref{font-size:12.5px;font-weight:700;letter-spacing:-.01em;color:var(--gold-2)}
+  .verse-frame{position:relative;margin-top:8px}
+  .verse-body{
+    font-family:var(--font-display);font-size:15.5px;line-height:1.84;
+    letter-spacing:-.01em;color:#F7F4EC;text-wrap:pretty;transition:filter .28s ease;
+    min-height:2.6em;
+  }
+  .verse-frame.veiled .verse-body{filter:blur(7px);user-select:none}
+  .verse-veil{
+    position:absolute;inset:-4px;display:none;align-items:center;justify-content:center;
+    border:1px dashed rgba(201,162,39,.5);border-radius:12px;background:rgba(8,17,33,.34);
+    color:var(--gold-2);font-size:12px;font-weight:700;letter-spacing:.01em;
+    cursor:pointer;-webkit-tap-highlight-color:transparent;
+  }
+  .verse-frame.veiled .verse-veil{display:flex}
+  .verse-toggle{
+    border-radius:10px;border:1px solid rgba(244,241,233,.2);background:transparent;
+    color:rgba(244,241,233,.88);font-size:12.5px;font-weight:700;letter-spacing:-.01em;
+    padding:9px 0;cursor:pointer;
+  }
+  .verse-toggle[aria-pressed="true"]{border-color:var(--gold-line);background:rgba(201,162,39,.14);color:#F7EFD6}
+
+  /* ── 심리테라피 솔루션 (타임러 카드 안 4번째 탭) ── */
+  .th-lead{font-size:13px;line-height:1.65;color:rgba(244,241,233,.7);letter-spacing:-.01em;text-wrap:pretty}
+  .th-types{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:10px}
+  .th-types span{
+    font-size:10.5px;line-height:1.35;padding:6px 7px;border-radius:9px;
+    border:1px solid rgba(244,241,233,.14);color:rgba(244,241,233,.6);letter-spacing:-.01em;
+  }
+  .th-start{
+    display:block;width:100%;margin-top:11px;border-radius:11px;border:1px solid var(--gold-line);
+    background:rgba(201,162,39,.16);color:#FBF6E4;font-size:13.5px;font-weight:700;
+    letter-spacing:-.01em;padding:11px 0;cursor:pointer;
+  }
+  .th-start:active{background:rgba(201,162,39,.26)}
+
+  .quiz-head{display:flex;align-items:center;gap:9px}
+  .quiz-step{
+    flex:none;font-size:10.5px;font-weight:700;letter-spacing:.1em;
+    color:var(--gold-2);font-variant-numeric:tabular-nums;
+  }
+  .quiz-bar{position:relative;flex:1;height:4px;border-radius:999px;background:rgba(244,241,233,.14);overflow:hidden}
+  .quiz-bar i{
+    display:block;height:100%;width:12.5%;border-radius:999px;
+    background:linear-gradient(90deg,#9DB8D9,var(--gold-2));transition:width .3s ease;
+  }
+  .quiz-q{font-size:15px;font-weight:700;line-height:1.5;letter-spacing:-.02em;color:#FBF9F4;margin-top:11px;text-wrap:pretty}
+  .quiz-opts{display:flex;flex-direction:column;gap:6px;margin-top:11px}
+  .quiz-opt{
+    display:flex;align-items:flex-start;gap:8px;width:100%;text-align:left;
+    border-radius:11px;border:1px solid rgba(244,241,233,.16);background:rgba(244,241,233,.04);
+    color:#F2EFE6;padding:11px 12px;font-size:13px;line-height:1.45;letter-spacing:-.01em;
+    cursor:pointer;-webkit-tap-highlight-color:transparent;
+    transition:background .15s ease,border-color .15s ease;
+  }
+  .quiz-opt:active{background:rgba(201,162,39,.18);border-color:var(--gold-line)}
+  .quiz-opt b{flex:none;font-size:10.5px;font-weight:700;color:var(--gold-2);padding-top:2px;letter-spacing:.04em}
+  .quiz-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px}
+  .quiz-back{
+    background:none;border:0;padding:4px 0;font-size:11px;color:rgba(244,241,233,.5);
+    letter-spacing:.01em;cursor:pointer;
+  }
+  .quiz-back:disabled{opacity:.3;cursor:default}
+
+  .res-badge{
+    border-radius:13px;padding:14px 12px;text-align:center;
+    background:linear-gradient(158deg, rgba(201,162,39,.2), rgba(201,162,39,.04));
+    border:1px solid var(--gold-line);
+  }
+  .res-sasang{
+    display:block;font-family:var(--font-display);font-size:25px;line-height:1.28;
+    letter-spacing:-.01em;color:#FBF9F4;
+  }
+  .res-type{display:block;margin-top:3px;font-size:12.5px;font-weight:700;color:var(--gold-2);letter-spacing:-.01em}
+  .res-temp{display:block;margin-top:4px;font-size:10.5px;letter-spacing:.02em;color:rgba(244,241,233,.55)}
+  .res-keys{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+  .res-keys span{
+    font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;
+    border:1px solid rgba(244,241,233,.2);color:#F4F1E9;letter-spacing:-.01em;
+  }
+  .res-desc{font-size:12.5px;line-height:1.65;color:rgba(244,241,233,.66);margin-top:10px;letter-spacing:-.01em;text-wrap:pretty}
+  .res-tip{margin-top:10px;border-radius:11px;border:1px solid rgba(244,241,233,.12);background:rgba(5,12,26,.28);padding:11px 12px}
+  .res-tip p{font-size:12px;line-height:1.6;color:rgba(244,241,233,.82);letter-spacing:-.01em}
+  .res-tip p + p{margin-top:5px}
+  .res-tip b{color:var(--gold-2);font-weight:700}
+  .res-color{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px;color:#F4F1E9;letter-spacing:-.01em}
+  .res-color i{flex:none;width:20px;height:20px;border-radius:6px;border:1px solid rgba(255,255,255,.28);display:block}
+  .res-sub{margin-top:9px;font-size:11px;line-height:1.55;color:rgba(244,241,233,.5);letter-spacing:-.01em}
+  .th-again{
+    display:block;width:100%;margin-top:10px;border-radius:11px;
+    border:1px solid rgba(244,241,233,.2);background:transparent;color:rgba(244,241,233,.86);
+    font-size:12.5px;font-weight:700;padding:10px 0;cursor:pointer;
+  }
+  .th-note{margin-top:11px;font-size:10px;line-height:1.6;color:rgba(244,241,233,.42);letter-spacing:.01em;text-wrap:pretty}
 
   .timer-actions{display:flex;gap:8px;margin-top:8px;position:relative;z-index:1}
   .btn{
@@ -225,10 +419,6 @@
     background:transparent;border-color:rgba(244,241,233,.26);color:rgba(244,241,233,.9);
   }
   .btn:disabled{opacity:.38;cursor:default}
-  .timer-note{
-    margin-top:12px;font-size:12px;line-height:1.5;
-    color:rgba(244,241,233,.58);text-align:center;position:relative;z-index:1;
-  }
 
   /* ── routine ── */
   .routine-list{list-style:none;margin:0;padding:0}
@@ -427,15 +617,14 @@
           <span class="timer-state" id="timerState">대기</span>
         </div>
 
-        <div class="ring-wrap">
-          <span class="ring-glow" aria-hidden="true"></span>
-          <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
-            <circle class="ring-track" cx="100" cy="100" r="86"></circle>
-            <circle class="ring-fill" id="ringFill" cx="100" cy="100" r="86"></circle>
-          </svg>
-          <div class="ring-center">
-            <span class="time" id="timeText">30:00</span>
-            <span class="time-note" id="timeNote">두뇌휴식</span>
+        <div class="clock" id="clock">
+          <div class="digits" role="timer" aria-label="남은 시간">
+            <span id="mmText">30</span><span class="colon" aria-hidden="true">:</span><span id="ssText">00</span>
+          </div>
+          <div class="clock-bar" aria-hidden="true"><i id="clockFill"></i></div>
+          <div class="clock-meta">
+            <span id="timeNote">두뇌휴식</span>
+            <b id="clockPct">0%</b>
           </div>
         </div>
 
@@ -444,7 +633,114 @@
           <button class="btn ghost" id="btnPause" type="button" disabled>일시정지</button>
           <button class="btn ghost" id="btnReset" type="button">초기화</button>
         </div>
-        <p class="timer-note">시작과 함께 조명을 낮추고, 눈을 감아 보세요.</p>
+
+        <div class="modes" role="tablist" aria-label="30분 안에 할 활동">
+          <button class="mode" type="button" role="tab" id="tabBrain" aria-selected="true" aria-controls="panelBrain" data-mode="brain">🧠 두뇌휴식</button>
+          <button class="mode" type="button" role="tab" id="tabEnglish" aria-selected="false" aria-controls="panelEnglish" data-mode="english">🔤 오늘의 영어</button>
+          <button class="mode" type="button" role="tab" id="tabVerse" aria-selected="false" aria-controls="panelVerse" data-mode="verse">📖 말씀 암송</button>
+          <button class="mode" type="button" role="tab" id="tabTherapy" aria-selected="false" aria-controls="panelTherapy" data-mode="therapy">🧭 심리테라피 솔루션</button>
+        </div>
+
+        <div class="panel" id="panelBrain" role="tabpanel" aria-labelledby="tabBrain">
+          <div class="panel-box">
+            <p class="rest-guide">시작과 함께 조명을 낮추고, 눈을 감아 보세요.</p>
+            <div class="rest-steps">
+              <span>조명 낮추기</span><span>어깨 힘 빼기</span><span>4초 들어쉬고 6초 내쉬기</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" id="panelEnglish" role="tabpanel" aria-labelledby="tabEnglish" hidden>
+          <div class="panel-box">
+            <div class="en-top">
+              <span class="en-count" id="enCount">1 / 10</span>
+              <span class="en-tag" id="enTag">비즈니스</span>
+            </div>
+            <button class="en-word" id="enWord" type="button" aria-expanded="false" aria-controls="enDetail">
+              <span class="en-en" id="enEn">agenda</span>
+              <span class="en-hint" id="enHint">터치하면 뜻이 열립니다</span>
+            </button>
+            <div class="en-detail" id="enDetail" hidden>
+              <p class="en-row"><span class="en-lab">뜻</span><span id="enKr"></span></p>
+              <p class="en-row"><span class="en-lab">발음</span><span id="enPron"></span></p>
+              <p class="en-ex" id="enExEn"></p>
+              <p class="en-ex-kr" id="enExKr"></p>
+            </div>
+            <div class="en-nav">
+              <button class="en-arrow" id="enPrev" type="button" aria-label="이전 단어">◀</button>
+              <button class="en-listen" id="enListen" type="button">🔊 듣기</button>
+              <button class="en-arrow" id="enNext" type="button" aria-label="다음 단어">▶</button>
+            </div>
+            <button class="en-all" id="enAll" type="button" aria-expanded="false">전체 10개 보기</button>
+            <ol class="en-list" id="enList" hidden></ol>
+          </div>
+        </div>
+
+        <div class="panel" id="panelVerse" role="tabpanel" aria-labelledby="tabVerse" hidden>
+          <div class="panel-box">
+            <div class="verse-top">
+              <span class="verse-ref" id="verseRef">시편 62:5</span>
+              <span class="verse-tag">오늘의 말씀</span>
+            </div>
+            <div class="verse-frame" id="verseFrame">
+              <p class="verse-body" id="verseBody"></p>
+              <button class="verse-veil" id="verseVeil" type="button">터치하면 정답이 보입니다</button>
+            </div>
+            <div class="verse-nav">
+              <button class="en-arrow" id="versePrev" type="button" aria-label="이전 구절">◀</button>
+              <button class="verse-toggle" id="verseToggle" type="button" aria-pressed="false">암송 가리기</button>
+              <button class="en-arrow" id="verseNext" type="button" aria-label="다음 구절">▶</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" id="panelTherapy" role="tabpanel" aria-labelledby="tabTherapy" hidden>
+          <div class="panel-box">
+            <div id="thIntro">
+              <p class="th-lead">8문항으로 사상체질과 기질 성향을 가볍게 살펴보고, 나에게 맞는 쉼과 컬러 테라피를 찾아 드립니다.</p>
+              <div class="th-types">
+                <span>태양인 · 추진 리더형</span>
+                <span>소양인 · 열정 소통형</span>
+                <span>태음인 · 안정 뚝심형</span>
+                <span>소음인 · 섬세 사색형</span>
+              </div>
+              <button class="th-start" id="thStart" type="button">테스트 시작하기</button>
+            </div>
+
+            <div id="thQuiz" hidden>
+              <div class="quiz-head">
+                <span class="quiz-step" id="quizStep">1 / 8</span>
+                <span class="quiz-bar" aria-hidden="true"><i id="quizBar"></i></span>
+              </div>
+              <p class="quiz-q" id="quizQ"></p>
+              <div class="quiz-opts" id="quizOpts"></div>
+              <div class="quiz-foot">
+                <button class="quiz-back" id="quizBack" type="button" disabled>← 이전 문항</button>
+                <span class="quiz-step" id="quizHint"></span>
+              </div>
+            </div>
+
+            <div id="thResult" hidden>
+              <div class="res-badge">
+                <span class="res-sasang" id="resSasang"></span>
+                <span class="res-type" id="resType"></span>
+                <span class="res-temp" id="resTemp"></span>
+              </div>
+              <div class="res-keys" id="resKeys"></div>
+              <p class="res-desc" id="resDesc"></p>
+              <div class="res-tip">
+                <p><b>두뇌휴식</b> <span id="resRest"></span></p>
+                <p><b>집중 루틴</b> <span id="resFocus"></span></p>
+                <p><b>추천 프로그램</b> <span id="resProg"></span></p>
+              </div>
+              <div class="res-color"><i id="resColorDot"></i><span id="resColorText"></span></div>
+              <p class="res-sub" id="resSub"></p>
+              <button class="th-again" id="thAgain" type="button">다시 테스트하기</button>
+            </div>
+
+            <p class="th-note">※ 본 테스트는 일상 기질·휴식 성향을 알아보는 참고용 셀프 체크입니다.</p>
+          </div>
+        </div>
       </section>
 
       <section class="card prog-card" aria-labelledby="progTitle">
@@ -641,24 +937,31 @@
 
   /* ── 타이머 ── */
   var TOTAL = 30 * 60 * 1000;
-  var CIRC = 2 * Math.PI * 86;
   var remain = TOTAL, endAt = 0, ticker = null, finished = false;
-  var timeText = $("#timeText"), timeNote = $("#timeNote"), ringFill = $("#ringFill");
+  var mmText = $("#mmText"), ssText = $("#ssText"), timeNote = $("#timeNote");
+  var clockFill = $("#clockFill"), clockPct = $("#clockPct");
   var btnStart = $("#btnStart"), btnPause = $("#btnPause"), btnReset = $("#btnReset");
   var timerCard = $("#timerCard"), timerState = $("#timerState");
 
-  ringFill.style.strokeDasharray = CIRC;
+  /* 지금 고른 활동 이름 — 모드 탭 스크립트가 바꾼다 */
+  window.pnModeLabel = "두뇌휴식";
+  function refreshNote() {
+    if (!finished) timeNote.textContent = window.pnModeLabel || "두뇌휴식";
+  }
+  window.pnRefreshNote = refreshNote;
 
   function paint() {
     var left = Math.max(0, remain);
     var secs = Math.ceil(left / 1000);
-    timeText.textContent = pad(Math.floor(secs / 60)) + ":" + pad(secs % 60);
+    mmText.textContent = pad(Math.floor(secs / 60));
+    ssText.textContent = pad(secs % 60);
     var frac = 1 - left / TOTAL;
-    ringFill.style.strokeDashoffset = String(CIRC * (1 - frac));
+    clockFill.style.width = (frac * 100).toFixed(1) + "%";
+    clockPct.textContent = Math.round(frac * 100) + "%";
   }
 
   function setRunningUI(running) {
-    timerCard.classList.toggle("breathing", !running && remain > 0);
+    timerCard.classList.toggle("running", running);
     timerState.textContent = running ? "휴식 중" : (finished ? "완료" : (remain < TOTAL ? "일시정지" : "대기"));
     timerState.classList.toggle("live", running);
     btnPause.disabled = !running;
@@ -711,7 +1014,7 @@
 
   btnStart.addEventListener("click", function () {
     unlockAudio();
-    if (finished) { remain = TOTAL; finished = false; timeNote.textContent = "두뇌휴식"; paint(); }
+    if (finished) { remain = TOTAL; finished = false; refreshNote(); paint(); }
     endAt = Date.now() + remain;
     stopTicker();
     ticker = setInterval(tick, 250);
@@ -728,7 +1031,7 @@
   function resetTimer() {
     stopTicker();
     remain = TOTAL; finished = false; endAt = 0;
-    timeNote.textContent = "두뇌휴식";
+    refreshNote();
     paint();
     setRunningUI(false);
   }
@@ -992,6 +1295,475 @@
   paintProgCount();
   paintTraining();
   syncSealWithTraining(false);
+})();
+</script>
+
+<script>
+/* ── 30분 안에 고르는 활동: 탭 · 오늘의 영어 · 말씀 암송 ── */
+(function () {
+  "use strict";
+
+  var $ = function (s) { return document.querySelector(s); };
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function today() { var d = new Date(); d.setHours(0, 0, 0, 0); return d; }
+  function ymd(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function dayIndex() { return Math.floor(today().getTime() / 86400000); }
+
+  /* ── 탭 전환 ── */
+  var LABEL = { brain: "두뇌휴식", english: "오늘의 영어", verse: "말씀 암송", therapy: "심리테라피" };
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".mode"));
+  var panels = {
+    brain: $("#panelBrain"), english: $("#panelEnglish"),
+    verse: $("#panelVerse"), therapy: $("#panelTherapy")
+  };
+
+  function selectMode(mode) {
+    tabs.forEach(function (t) {
+      t.setAttribute("aria-selected", t.getAttribute("data-mode") === mode ? "true" : "false");
+    });
+    Object.keys(panels).forEach(function (k) { panels[k].hidden = (k !== mode); });
+    window.pnModeLabel = LABEL[mode] || "두뇌휴식";
+    if (window.pnRefreshNote) window.pnRefreshNote();
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function () { selectMode(t.getAttribute("data-mode")); });
+  });
+
+  /* ── 영어 발음 ── */
+  function speak(text) {
+    try {
+      var sy = window.speechSynthesis;
+      if (!sy || typeof window.SpeechSynthesisUtterance !== "function") return;
+      sy.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-US";
+      u.rate = 0.9;
+      u.pitch = 1;
+      var vs = sy.getVoices ? (sy.getVoices() || []) : [];
+      for (var i = 0; i < vs.length; i++) {
+        if (/^en[-_]US/i.test(vs[i].lang)) { u.voice = vs[i]; break; }
+      }
+      sy.speak(u);
+    } catch (e) {}
+  }
+
+  /* ── 오늘의 영어: 7일치 × 10단어 ── */
+  var WORD_SETS = [
+    { tag: "비즈니스", words: [
+      { w: "agenda", k: "의제, 안건", p: "어젠다", i: "/əˈdʒendə/", e: "Let's move to the next item on the agenda.", ek: "다음 안건으로 넘어가겠습니다." },
+      { w: "deadline", k: "마감 기한", p: "데드라인", i: "/ˈdedlaɪn/", e: "We need to meet the Friday deadline.", ek: "금요일 마감을 꼭 지켜야 합니다." },
+      { w: "negotiate", k: "협상하다", p: "니고시에이트", i: "/nɪˈɡoʊʃieɪt/", e: "We will negotiate the price next week.", ek: "다음 주에 가격을 협상할 예정입니다." },
+      { w: "revenue", k: "매출, 수익", p: "레버뉴", i: "/ˈrevənuː/", e: "Revenue grew ten percent this quarter.", ek: "이번 분기 매출이 10퍼센트 성장했습니다." },
+      { w: "proposal", k: "제안서, 제안", p: "프러포절", i: "/prəˈpoʊzl/", e: "I sent the proposal to the client yesterday.", ek: "어제 고객사에 제안서를 보냈습니다." },
+      { w: "schedule", k: "일정을 잡다, 일정", p: "스케줄", i: "/ˈskedʒuːl/", e: "Can we schedule a call for Thursday?", ek: "목요일로 통화 일정을 잡을 수 있을까요?" },
+      { w: "budget", k: "예산", p: "버짓", i: "/ˈbʌdʒɪt/", e: "The project is within budget.", ek: "그 프로젝트는 예산 안에 들어옵니다." },
+      { w: "client", k: "고객, 의뢰인", p: "클라이언트", i: "/ˈklaɪənt/", e: "The client wants a revised quote.", ek: "고객이 수정된 견적을 원합니다." },
+      { w: "confirm", k: "확인하다, 확정하다", p: "컨펌", i: "/kənˈfɜːrm/", e: "Please confirm the meeting time by tomorrow.", ek: "내일까지 회의 시간을 확정해 주세요." },
+      { w: "efficient", k: "효율적인", p: "이피션트", i: "/ɪˈfɪʃnt/", e: "This method is more efficient than the old one.", ek: "이 방법이 예전 방법보다 더 효율적입니다." }
+    ] },
+    { tag: "뇌건강", words: [
+      { w: "memory", k: "기억, 기억력", p: "메모리", i: "/ˈmeməri/", e: "Sleep helps strengthen memory.", ek: "잠은 기억력을 튼튼하게 해 줍니다." },
+      { w: "focus", k: "집중하다, 초점", p: "포커스", i: "/ˈfoʊkəs/", e: "I cannot focus when the room is noisy.", ek: "방이 시끄러우면 집중할 수가 없습니다." },
+      { w: "breathe", k: "숨 쉬다", p: "브리드", i: "/briːð/", e: "Breathe slowly and relax your shoulders.", ek: "천천히 숨 쉬며 어깨를 풀어 보세요." },
+      { w: "recover", k: "회복하다", p: "리커버", i: "/rɪˈkʌvər/", e: "The brain recovers during deep rest.", ek: "뇌는 깊은 휴식 중에 회복됩니다." },
+      { w: "alert", k: "머리가 또렷한", p: "얼러트", i: "/əˈlɜːrt/", e: "A short nap keeps you alert in the afternoon.", ek: "짧은 낮잠은 오후에도 머리를 또렷하게 해 줍니다." },
+      { w: "habit", k: "습관", p: "해빗", i: "/ˈhæbɪt/", e: "A small daily habit changes the brain.", ek: "매일의 작은 습관이 뇌를 바꿉니다." },
+      { w: "calm", k: "차분한, 고요한", p: "캄", i: "/kɑːm/", e: "Stay calm and count to six.", ek: "차분하게 여섯까지 세어 보세요." },
+      { w: "energy", k: "기운, 활력", p: "에너지", i: "/ˈenərdʒi/", e: "I have more energy after a rest.", ek: "쉬고 나면 기운이 더 생깁니다." },
+      { w: "balance", k: "균형", p: "밸런스", i: "/ˈbæləns/", e: "Balance work with rest.", ek: "일과 휴식의 균형을 잡으세요." },
+      { w: "rest", k: "휴식, 쉬다", p: "레스트", i: "/rest/", e: "Thirty minutes of rest is enough.", ek: "30분의 휴식이면 충분합니다." }
+    ] },
+    { tag: "일상", words: [
+      { w: "grocery", k: "식료품", p: "그로서리", i: "/ˈɡroʊsəri/", e: "I need to buy groceries after work.", ek: "퇴근 후에 장을 봐야 합니다." },
+      { w: "appointment", k: "약속, 예약", p: "어포인트먼트", i: "/əˈpɔɪntmənt/", e: "I have a dental appointment at three.", ek: "3시에 치과 예약이 있습니다." },
+      { w: "laundry", k: "빨래", p: "론드리", i: "/ˈlɔːndri/", e: "The laundry is still wet.", ek: "빨래가 아직 젖어 있어요." },
+      { w: "neighbor", k: "이웃", p: "네이버", i: "/ˈneɪbər/", e: "Our neighbor brought us some fruit.", ek: "이웃이 과일을 좀 가져다주었습니다." },
+      { w: "umbrella", k: "우산", p: "엄브렐러", i: "/ʌmˈbrelə/", e: "Take an umbrella; it may rain.", ek: "비가 올 수 있으니 우산을 챙기세요." },
+      { w: "receipt", k: "영수증", p: "리시트", i: "/rɪˈsiːt/", e: "Please keep the receipt for the refund.", ek: "환불을 위해 영수증을 보관해 주세요." },
+      { w: "delicious", k: "맛있는", p: "딜리셔스", i: "/dɪˈlɪʃəs/", e: "The soup was warm and delicious.", ek: "국이 따뜻하고 맛있었습니다." },
+      { w: "exercise", k: "운동, 운동하다", p: "엑서사이즈", i: "/ˈeksərsaɪz/", e: "I walk for exercise every evening.", ek: "저녁마다 운동 삼아 걷습니다." },
+      { w: "prepare", k: "준비하다", p: "프리페어", i: "/prɪˈper/", e: "Let's prepare dinner together.", ek: "같이 저녁을 준비해요." },
+      { w: "borrow", k: "빌리다", p: "버로우", i: "/ˈbɑːroʊ/", e: "Can I borrow your charger?", ek: "충전기를 빌릴 수 있을까요?" }
+    ] },
+    { tag: "마음", words: [
+      { w: "grateful", k: "감사하는", p: "그레이트풀", i: "/ˈɡreɪtfl/", e: "I am grateful for your help.", ek: "도와주셔서 감사합니다." },
+      { w: "patient", k: "참을성 있는", p: "페이션트", i: "/ˈpeɪʃnt/", e: "Be patient with yourself.", ek: "나 자신에게 참을성을 가져 주세요." },
+      { w: "confident", k: "자신감 있는", p: "컨피던트", i: "/ˈkɑːnfɪdənt/", e: "She spoke in a confident voice.", ek: "그녀는 자신감 있는 목소리로 말했습니다." },
+      { w: "lonely", k: "외로운", p: "론리", i: "/ˈloʊnli/", e: "Call a friend when you feel lonely.", ek: "외로울 때는 친구에게 전화해 보세요." },
+      { w: "hopeful", k: "희망에 찬", p: "호프풀", i: "/ˈhoʊpfl/", e: "We are hopeful about the result.", ek: "우리는 결과에 희망을 품고 있습니다." },
+      { w: "comfort", k: "위로, 위로하다", p: "컴퍼트", i: "/ˈkʌmfərt/", e: "A warm cup of tea gives comfort.", ek: "따뜻한 차 한 잔이 위로가 됩니다." },
+      { w: "honest", k: "정직한, 솔직한", p: "어니스트", i: "/ˈɑːnɪst/", e: "Thank you for being honest with me.", ek: "솔직하게 말해 줘서 고맙습니다." },
+      { w: "steady", k: "꾸준한, 안정된", p: "스테디", i: "/ˈstedi/", e: "Steady effort beats sudden bursts.", ek: "꾸준한 노력이 갑작스러운 몰아침보다 낫습니다." },
+      { w: "gentle", k: "부드러운, 온화한", p: "젠틀", i: "/ˈdʒentl/", e: "Be gentle with your tired body.", ek: "지친 몸을 부드럽게 다뤄 주세요." },
+      { w: "courage", k: "용기", p: "커리지", i: "/ˈkɜːrɪdʒ/", e: "It takes courage to rest.", ek: "쉬는 데도 용기가 필요합니다." }
+    ] },
+    { tag: "배움", words: [
+      { w: "recall", k: "기억해 내다", p: "리콜", i: "/rɪˈkɔːl/", e: "I can't recall his name.", ek: "그의 이름이 기억나지 않습니다." },
+      { w: "practice", k: "연습, 연습하다", p: "프랙티스", i: "/ˈpræktɪs/", e: "Daily practice makes it natural.", ek: "매일 연습하면 자연스러워집니다." },
+      { w: "review", k: "복습, 검토", p: "리뷰", i: "/rɪˈvjuː/", e: "Review the words before sleeping.", ek: "잠들기 전에 단어를 복습하세요." },
+      { w: "curious", k: "호기심 많은", p: "큐리어스", i: "/ˈkjʊriəs/", e: "Stay curious about new things.", ek: "새로운 것에 호기심을 가져 보세요." },
+      { w: "pattern", k: "패턴, 양식", p: "패턴", i: "/ˈpætərn/", e: "The brain loves finding patterns.", ek: "뇌는 패턴을 찾는 것을 좋아합니다." },
+      { w: "shortcut", k: "지름길", p: "쇼트컷", i: "/ˈʃɔːrtkʌt/", e: "There is no shortcut to memory.", ek: "기억에 지름길은 없습니다." },
+      { w: "explain", k: "설명하다", p: "익스플레인", i: "/ɪkˈspleɪn/", e: "Explain it in your own words.", ek: "내 말로 설명해 보세요." },
+      { w: "mistake", k: "실수", p: "미스테이크", i: "/mɪˈsteɪk/", e: "A mistake helps you remember.", ek: "실수는 기억에 도움이 됩니다." },
+      { w: "effort", k: "노력", p: "에퍼트", i: "/ˈefərt/", e: "Small effort every day adds up.", ek: "매일의 작은 노력이 쌓입니다." },
+      { w: "understand", k: "이해하다", p: "언더스탠드", i: "/ˌʌndərˈstænd/", e: "Now I understand the difference.", ek: "이제 차이를 이해하겠습니다." }
+    ] },
+    { tag: "업무", words: [
+      { w: "summary", k: "요약", p: "서머리", i: "/ˈsʌməri/", e: "Please send a short summary by email.", ek: "이메일로 짧은 요약을 보내 주세요." },
+      { w: "discuss", k: "논의하다", p: "디스커스", i: "/dɪˈskʌs/", e: "We will discuss it in the meeting.", ek: "회의에서 그것을 논의하겠습니다." },
+      { w: "available", k: "시간이 되는, 가능한", p: "어베일러블", i: "/əˈveɪləbl/", e: "Are you available tomorrow morning?", ek: "내일 아침에 시간 괜찮으신가요?" },
+      { w: "estimate", k: "추정하다, 견적을 내다", p: "에스티메이트", i: "/ˈestɪmeɪt/", e: "Can you estimate the total cost?", ek: "총비용을 추정해 주실 수 있나요?" },
+      { w: "improve", k: "개선하다", p: "임프루브", i: "/ɪmˈpruːv/", e: "We want to improve the service.", ek: "서비스를 개선하고 싶습니다." },
+      { w: "priority", k: "우선순위", p: "프라이오리티", i: "/praɪˈɔːrəti/", e: "Rest is my top priority today.", ek: "오늘은 쉬는 것이 가장 큰 우선순위입니다." },
+      { w: "contact", k: "연락하다, 연락처", p: "컨택트", i: "/ˈkɑːntækt/", e: "I will contact you by Friday.", ek: "금요일까지 연락드리겠습니다." },
+      { w: "agree", k: "동의하다", p: "어그리", i: "/əˈɡriː/", e: "We agree on the main points.", ek: "주요 사항에 동의합니다." },
+      { w: "support", k: "지원하다, 지지", p: "서포트", i: "/səˈpɔːrt/", e: "Thank you for your support.", ek: "지지해 주셔서 감사합니다." },
+      { w: "document", k: "문서, 서류", p: "도큐먼트", i: "/ˈdɑːkjumənt/", e: "Please sign the document.", ek: "문서에 서명해 주세요." }
+    ] },
+    { tag: "계절·건강", words: [
+      { w: "sunrise", k: "해돋이", p: "선라이즈", i: "/ˈsʌnraɪz/", e: "The sunrise was golden this morning.", ek: "오늘 아침 해돋이가 황금빛이었습니다." },
+      { w: "stretch", k: "스트레칭하다, 늘리다", p: "스트레치", i: "/stretʃ/", e: "Stretch your neck every hour.", ek: "한 시간마다 목을 스트레칭하세요." },
+      { w: "water", k: "물", p: "워러", i: "/ˈwɔːtər/", e: "Drink water before you feel thirsty.", ek: "목마르기 전에 물을 드세요." },
+      { w: "weather", k: "날씨", p: "웨더", i: "/ˈweðər/", e: "The weather is cold but clear.", ek: "날씨가 춥지만 맑습니다." },
+      { w: "season", k: "계절", p: "시즌", i: "/ˈsiːzn/", e: "Winter is a season for quiet rest.", ek: "겨울은 조용한 휴식의 계절입니다." },
+      { w: "blanket", k: "담요", p: "블랭킷", i: "/ˈblæŋkɪt/", e: "A warm blanket helps deep sleep.", ek: "따뜻한 담요가 깊은 잠을 돕습니다." },
+      { w: "walk", k: "걷다, 산책", p: "워크", i: "/wɔːk/", e: "Let's take a short walk after lunch.", ek: "점심 후에 짧게 산책해요." },
+      { w: "warm", k: "따뜻한", p: "웜", i: "/wɔːrm/", e: "Keep your hands warm.", ek: "손을 따뜻하게 하세요." },
+      { w: "quiet", k: "조용한", p: "콰이엇", i: "/ˈkwaɪət/", e: "The center is quiet in the morning.", ek: "센터는 아침에 조용합니다." },
+      { w: "healthy", k: "건강한", p: "헬시", i: "/ˈhelθi/", e: "A healthy routine starts small.", ek: "좋은 습관은 작게 시작합니다." }
+    ] }
+  ];
+
+  var setIdx = dayIndex() % WORD_SETS.length;
+  var wordSet = WORD_SETS[setIdx];
+  var wi = 0, wOpen = false;
+
+  var enEn = $("#enEn"), enKr = $("#enKr"), enPron = $("#enPron"),
+      enExEn = $("#enExEn"), enExKr = $("#enExKr"),
+      enDetail = $("#enDetail"), enWord = $("#enWord"), enHint = $("#enHint"),
+      enList = $("#enList"), enAll = $("#enAll");
+
+  function setOpen(v) {
+    wOpen = v;
+    enDetail.hidden = !v;
+    enWord.setAttribute("aria-expanded", v ? "true" : "false");
+    enHint.textContent = v ? "터치하면 뜻을 접습니다" : "터치하면 뜻이 열립니다";
+  }
+
+  function renderList() {
+    var html = "";
+    wordSet.words.forEach(function (it, i) {
+      html += '<li' + (i === wi ? ' class="on"' : '') + ' data-i="' + i + '">' +
+              '<span class="lw">' + it.w + '</span><span class="lk">' + it.k + '</span></li>';
+    });
+    enList.innerHTML = html;
+  }
+
+  function renderWord() {
+    var it = wordSet.words[wi];
+    $("#enCount").textContent = (wi + 1) + " / " + wordSet.words.length;
+    $("#enTag").textContent = wordSet.tag;
+    enEn.textContent = it.w;
+    enKr.textContent = it.k;
+    enPron.textContent = it.p + " · " + it.i;
+    enExEn.textContent = it.e;
+    enExKr.textContent = it.ek;
+    setOpen(wOpen);
+    renderList();
+  }
+
+  enWord.addEventListener("click", function () { setOpen(!wOpen); });
+  $("#enPrev").addEventListener("click", function () {
+    wi = (wi - 1 + wordSet.words.length) % wordSet.words.length;
+    renderWord();
+  });
+  $("#enNext").addEventListener("click", function () {
+    wi = (wi + 1) % wordSet.words.length;
+    renderWord();
+  });
+  $("#enListen").addEventListener("click", function () { speak(wordSet.words[wi].w); });
+  enAll.addEventListener("click", function () {
+    var open = enList.hidden;
+    enList.hidden = !open;
+    enAll.setAttribute("aria-expanded", open ? "true" : "false");
+    enAll.textContent = open ? "전체 접기" : "전체 " + wordSet.words.length + "개 보기";
+  });
+  enList.addEventListener("click", function (ev) {
+    var li = ev.target.closest("li");
+    if (!li) return;
+    wi = parseInt(li.getAttribute("data-i"), 10) || 0;
+    setOpen(true);
+    renderWord();
+  });
+
+  renderWord();
+
+  /* ── 말씀 암송 ── */
+  var VERSES = [
+    { r: "시편 62:5", t: "나의 영혼아 잠잠히 하나님만 바라라 무릇 나의 소망이 그로부터 나오는도다" },
+    { r: "빌립보서 4:6-7", t: "아무것도 염려하지 말고 다만 모든 일에 기도와 간구로, 너희 구할 것을 감사함으로 하나님께 아뢰라 그리하면 모든 지각에 뛰어난 하나님의 평강이 그리스도 예수 안에서 너희 마음과 생각을 지키시리라" },
+    { r: "시편 23:1", t: "여호와는 나의 목자시니 내게 부족함이 없으리로다" },
+    { r: "잠언 16:3", t: "너의 행사를 여호와께 맡기라 그리하면 네가 경영하는 것이 이루어지리라" },
+    { r: "여호수아 1:9", t: "내가 네게 명령한 것이 아니냐 강하고 담대하라 두려워하지 말며 놀라지 말라 네가 어디로 가든지 네 하나님 여호와가 너와 함께 하느니라" },
+    { r: "이사야 41:10", t: "두려워하지 말라 내가 너와 함께 함이라 놀라지 말라 나는 네 하나님이 됨이라 내가 너를 굳세게 하리라 참으로 너를 도와 주리라 참으로 나의 의로운 오른손으로 너를 붙들리라" },
+    { r: "마태복음 11:28", t: "수고하고 무거운 짐 진 자들아 다 내게로 오라 내가 너희를 쉬게 하리라" },
+    { r: "로마서 8:28", t: "우리가 알거니와 하나님을 사랑하는 자 곧 그의 뜻대로 부르심을 입은 자들에게는 모든 것이 합력하여 선을 이루느니라" },
+    { r: "시편 46:10", t: "이르시기를 너희는 가만히 있어 내가 하나님 됨을 알지어다 내가 뭇 나라 중에서 높임을 받으리라 내가 온 땅 중에서 높임을 받으리라" },
+    { r: "시편 121:1-2", t: "내가 산을 향하여 눈을 들리라 나의 도움이 어디서 올까 나의 도움은 천지를 지으신 여호와에게서로다" },
+    { r: "이사야 40:31", t: "오직 여호와를 앙망하는 자는 새 힘을 얻으리니 독수리가 날개치며 올라감 같을 것이요 달음박질하여도 곤비하지 아니하겠고 걸어가도 피곤하지 아니하리로다" },
+    { r: "예레미야 29:11", t: "여호와의 말씀이니라 너희를 향한 나의 생각을 내가 아나니 평안이요 재앙이 아니니라 너희에게 미래와 희망을 주는 것이니라" },
+    { r: "빌립보서 4:13", t: "내게 능력 주시는 자 안에서 내가 모든 것을 할 수 있느니라" },
+    { r: "시편 4:8", t: "내가 평안히 눕고 자기도 하리니 나를 안전히 살게 하시는 이는 오직 여호와이시니이다" },
+    { r: "마태복음 6:33", t: "그런즉 너희는 먼저 그의 나라와 그의 의를 구하라 그리하면 이 모든 것을 너희에게 더하시리라" },
+    { r: "요한복음 14:27", t: "평안을 너희에게 끼치노니 곧 나의 평안을 너희에게 주노라 내가 너희에게 주는 것은 세상이 주는 것과 같지 아니하니라 너희는 마음에 근심하지도 말고 두려워하지도 말라" },
+    { r: "시편 119:105", t: "주의 말씀은 내 발에 등이요 내 길에 빛이니이다" },
+    { r: "잠언 3:5-6", t: "너는 마음을 다하여 여호와를 신뢰하고 네 명철을 의지하지 말라 너는 범사에 그를 인정하라 그리하면 네 길을 지도하시리라" },
+    { r: "데살로니가전서 5:16-18", t: "항상 기뻐하라 쉬지 말고 기도하라 범사에 감사하라 이것이 그리스도 예수 안에서 너희를 향하신 하나님의 뜻이니라" },
+    { r: "히브리서 11:1", t: "믿음은 바라는 것들의 실상이요 보이지 않는 것들의 증거니" }
+  ];
+
+  var vi = dayIndex() % VERSES.length;
+  var vHidden = false;
+  var verseRef = $("#verseRef"), verseBody = $("#verseBody"),
+      verseFrame = $("#verseFrame"), verseToggle = $("#verseToggle");
+
+  function renderVerse() {
+    var it = VERSES[vi];
+    verseRef.textContent = it.r;
+    verseBody.textContent = it.t;
+    verseFrame.classList.toggle("veiled", vHidden);
+    verseToggle.setAttribute("aria-pressed", vHidden ? "true" : "false");
+    verseToggle.textContent = vHidden ? "정답 보기" : "암송 가리기";
+  }
+
+  verseToggle.addEventListener("click", function () { vHidden = !vHidden; renderVerse(); });
+  $("#verseVeil").addEventListener("click", function () { vHidden = false; renderVerse(); });
+  $("#versePrev").addEventListener("click", function () {
+    vi = (vi - 1 + VERSES.length) % VERSES.length; renderVerse();
+  });
+  $("#verseNext").addEventListener("click", function () {
+    vi = (vi + 1) % VERSES.length; renderVerse();
+  });
+
+  renderVerse();
+})();
+</script>
+
+<script>
+/* ── 심리테라피 솔루션: 사상체질 · 기질 기반 쉼 성향 체크 (참고용 셀프 체크) ── */
+(function () {
+  "use strict";
+
+  var $ = function (s) { return document.querySelector(s); };
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function ymd(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function fmtDate(s) {
+    var p = String(s || "").split("-");
+    if (p.length !== 3) return "";
+    return p[0] + "년 " + parseInt(p[1], 10) + "월 " + parseInt(p[2], 10) + "일";
+  }
+
+  var KEY = "pn-rest-therapy";
+
+  var TYPES = {
+    taeyang: {
+      sasang: "태양인", name: "추진 리더형", temp: "담즙질 성향",
+      keys: ["목표 지향", "결단력", "열정"],
+      desc: "하고 싶은 일이 생기면 곧바로 방향을 정해 앞으로 나아갑니다. 추진력이 큰 만큼 몸과 머리가 쉽게 뜨거워지기 쉬워, 열을 식히는 깊은 이완이 잘 맞습니다.",
+      rest: "4초 들어쉬고 6초 내쉬는 호흡으로 몸의 힘을 먼저 빼고, 30분 동안은 목표를 잠시 내려놓아 보세요.",
+      focus: "일을 시작하기 전 1분, 오늘 꼭 할 한 가지만 적어 두면 힘이 한곳으로 모입니다.",
+      prog: "파워냅 30분",
+      color: "딥블루", hex: "#1D3B6E",
+      colorTip: "딥블루 조명 아래 5분 눈 감기 · 저녁엔 바나나 한 개"
+    },
+    soyang: {
+      sasang: "소양인", name: "열정 소통형", temp: "다혈질 성향",
+      keys: ["빠른 판단", "유연함", "외향성"],
+      desc: "사람과 이야기하며 기운을 얻고, 마음이 움직이면 빠르게 행동합니다. 생각이 여러 갈래로 흩어지기 쉬워, 모아 주는 짧은 휴식이 잘 맞습니다.",
+      rest: "잔잔한 소리와 함께 30분을 보내고, 떠오른 생각은 종이에 적어 내려놓으세요.",
+      focus: "한 번에 한 가지만. 시작 전에 알림을 잠시 꺼 두면 집중이 오래갑니다.",
+      prog: "뉴로웨이브 30분",
+      color: "웜골드", hex: "#C9A227",
+      colorTip: "웜골드 빛 아래 따뜻한 차 한 잔 · 견과 한 줌"
+    },
+    taeeum: {
+      sasang: "태음인", name: "안정 뚝심형", temp: "점액질 성향",
+      keys: ["꾸준함", "포용력", "지구력"],
+      desc: "한번 정한 일은 오래 붙들고 해내며, 주변을 편안하게 감싸 줍니다. 몸이 굳기 쉬워 가볍게 움직이며 리듬을 바꿔 주는 휴식이 잘 맞습니다.",
+      rest: "누워 있기보다 가볍게 몸을 움직인 뒤 30분을 쉬면 기운이 더 잘 돌아옵니다.",
+      focus: "같은 자리에서 오래 일하기보다 25분 일하고 5분 일어서기를 반복해 보세요.",
+      prog: "파워헬스 30분",
+      color: "포레스트 그린", hex: "#2F5D45",
+      colorTip: "포레스트 그린을 바라보며 10분 산책 · 저녁은 채소 위주로 가볍게"
+    },
+    soeum: {
+      sasang: "소음인", name: "섬세 사색형", temp: "우울질 · 분석형 성향",
+      keys: ["신중함", "완성도", "내면 집중"],
+      desc: "작은 차이도 잘 알아차리고, 마음속에서 오래 생각을 정리합니다. 긴장이 몸에 오래 남기 쉬워, 따뜻하게 풀어 주는 쉽과 스스로에게 건네는 긍정의 말이 잘 맞습니다.",
+      rest: "따뜻한 차와 담요로 몸을 데운 뒤 30분을 쉬고, 일어나며 오늘 잘한 일 세 가지를 말해 보세요.",
+      focus: "완벽을 잠시 미루고 '일단 10분'만 해 보세요. 시작이 마음을 가볍게 합니다.",
+      prog: "뉴로브레인 30분",
+      color: "앰버", hex: "#C97B2E",
+      colorTip: "앰버 빛 아래 따뜻한 죽 한 그릇 · 잠들기 전 따뜻한 물 한 잔"
+    }
+  };
+
+  var QS = [
+    { q: "아침에 눈을 뜨면, 하루를 여는 나의 방식은?", o: [
+      ["soyang", "누군가와 이야기하며 기분부터 올린다"],
+      ["taeyang", "할 일을 정리하고 바로 몸을 움직인다"],
+      ["soeum", "조용히 악아 마음을 가다듬은 뒤 시작한다"],
+      ["taeeum", "익숙한 순서대로 천천히 몸을 깨운다"] ] },
+    { q: "마음에 걸리는 일이 생겼을 때 나는?", o: [
+      ["taeyang", "해결할 방법부터 찾아 바로 실행한다"],
+      ["taeeum", "일단 버티며 시간을 두고 지켜본다"],
+      ["soyang", "주변에 털어놓으며 답을 찾는다"],
+      ["soeum", "혼자 오래 생각하며 마음속에 담아 둔다"] ] },
+    { q: "여러 사람이 모인 자리에서 나는?", o: [
+      ["soyang", "분위기를 띄우고 대화를 이어 간다"],
+      ["soeum", "지켜보다가 깊은 이야기가 나오면 참여한다"],
+      ["taeyang", "앞에 나서서 방향을 잡는다"],
+      ["taeeum", "듣고 받아 주며 편안한 자리를 만든다"] ] },
+    { q: "일이 몰려 스트레스가 쌓일 때 나는?", o: [
+      ["taeeum", "익숙한 일을 하며 천천히 마음을 가라앉힌다"],
+      ["taeyang", "더 몰아붙여 빨리 끝내 버린다"],
+      ["soeum", "혼자만의 공간에서 조용히 정리한다"],
+      ["soyang", "말하거나 몸을 움직이며 풀어낸다"] ] },
+    { q: "공부나 일에 집중하는 나만의 방식은?", o: [
+      ["soeum", "디테일을 파고들어 완성도를 높인다"],
+      ["soyang", "여러 일을 함께 굴리며 빠르게 전환한다"],
+      ["taeeum", "정해진 루틴을 오래 반복한다"],
+      ["taeyang", "목표와 마감을 정해 밀어붙인다"] ] },
+    { q: "완벽하지 않은 결과가 나왔을 때 나는?", o: [
+      ["taeyang", "아쉽지만 다음 목표로 넘어간다"],
+      ["soeum", "오래 곱씹으며 아쉬워한다"],
+      ["soyang", "크게 신경 쓰지 않고 금방 잊는다"],
+      ["taeeum", "꾸준히 다시 해 보며 고쳐 간다"] ] },
+    { q: "나에게 가장 잘 맞는 휴식은?", o: [
+      ["soeum", "혼자 조용히 음악이나 책에 잠긴다"],
+      ["taeeum", "몸을 충분히 움직이고 따뜻하게 쉰다"],
+      ["taeyang", "짧고 강하게, 완전히 다른 일로 머리를 비운다"],
+      ["soyang", "사람들과 어울려 웃으며 이야기한다"] ] },
+    { q: "결정을 내려야 할 때 나는?", o: [
+      ["soeum", "여러 경우를 따져 보며 마지막까지 고민한다"],
+      ["taeyang", "결론부터 정하고 빠르게 추진한다"],
+      ["taeeum", "경험과 원칙을 따져 안정적인 쪽을 고른다"],
+      ["soyang", "사람들과 이야기하며 유연하게 정한다"] ] }
+  ];
+
+  var MARKS = ["A", "B", "C", "D"];
+  var answers = [], qi = 0;
+  var intro = $("#thIntro"), quiz = $("#thQuiz"), result = $("#thResult");
+
+  function showIntro() { intro.hidden = false; quiz.hidden = true; result.hidden = true; }
+  function showQuiz() { intro.hidden = true; result.hidden = true; quiz.hidden = false; renderQ(); }
+
+  function renderQ() {
+    var q = QS[qi];
+    $("#quizStep").textContent = (qi + 1) + " / " + QS.length;
+    $("#quizBar").style.width = Math.round(((qi + 1) / QS.length) * 100) + "%";
+    $("#quizQ").textContent = q.q;
+    $("#quizHint").textContent = (qi === QS.length - 1) ? "마지막 문항" : "가볍게 골라 주세요";
+    $("#quizBack").disabled = (qi === 0);
+
+    var box = $("#quizOpts");
+    box.innerHTML = "";
+    q.o.forEach(function (pair, idx) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "quiz-opt";
+      var mark = document.createElement("b");
+      mark.textContent = MARKS[idx];
+      var txt = document.createElement("span");
+      txt.textContent = pair[1];
+      b.appendChild(mark);
+      b.appendChild(txt);
+      b.addEventListener("click", function () { choose(pair[0]); });
+      box.appendChild(b);
+    });
+  }
+
+  function choose(t) {
+    answers.length = qi;
+    answers[qi] = t;
+    if (qi < QS.length - 1) { qi++; renderQ(); }
+    else { finish(); }
+  }
+
+  function tally() {
+    var c = { taeyang: 0, soyang: 0, taeeum: 0, soeum: 0 };
+    answers.forEach(function (t) { if (c[t] !== undefined) c[t]++; });
+    return c;
+  }
+
+  function pick(c) {
+    var best = null, bestN = -1;
+    answers.forEach(function (t) {
+      if (c[t] !== undefined && c[t] > bestN) { bestN = c[t]; best = t; }
+    });
+    return best || "taeeum";
+  }
+
+  function finish() {
+    var c = tally();
+    var t = pick(c);
+    var today = ymd(new Date());
+    try { localStorage.setItem(KEY, JSON.stringify({ t: t, date: today, counts: c })); } catch (e) {}
+    showResult(t, c, today);
+  }
+
+  function showResult(t, counts, dateStr) {
+    var T = TYPES[t];
+    if (!T) { showIntro(); return; }
+    intro.hidden = true;
+    quiz.hidden = true;
+    result.hidden = false;
+
+    $("#resSasang").textContent = T.sasang;
+    $("#resType").textContent = T.name;
+    $("#resTemp").textContent = T.temp;
+    $("#resKeys").innerHTML = T.keys.map(function (k) { return "<span>" + k + "</span>"; }).join("");
+    $("#resDesc").textContent = T.desc;
+    $("#resRest").textContent = T.rest;
+    $("#resFocus").textContent = T.focus;
+    $("#resProg").textContent = T.prog;
+    $("#resColorDot").style.background = T.hex;
+    $("#resColorText").textContent = "컬러 테라피 " + T.color + " · " + T.colorTip;
+
+    var second = null, secondN = 0;
+    Object.keys(counts || {}).forEach(function (k) {
+      if (k !== t && counts[k] > secondN) { secondN = counts[k]; second = k; }
+    });
+    var bits = [];
+    if (second && (counts[t] - secondN) <= 1) bits.push("함께 나타난 성향: " + TYPES[second].sasang);
+    var fd = fmtDate(dateStr);
+    if (fd) bits.push(fd + " 기록");
+    $("#resSub").textContent = bits.join(" · ");
+  }
+
+  $("#thStart").addEventListener("click", function () {
+    answers = []; qi = 0; showQuiz();
+  });
+  $("#thAgain").addEventListener("click", function () {
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    answers = []; qi = 0; showQuiz();
+  });
+  $("#quizBack").addEventListener("click", function () {
+    if (qi > 0) { qi--; renderQ(); }
+  });
+
+  var saved = null;
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) {
+      var o = JSON.parse(raw);
+      if (o && TYPES[o.t]) saved = o;
+    }
+  } catch (e) {}
+
+  if (saved) showResult(saved.t, saved.counts || {}, saved.date);
+  else showIntro();
 })();
 </script>
 </body>
