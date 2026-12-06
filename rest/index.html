@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#12274B">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="파워냅 30분">
+<meta name="application-name" content="파워냅 30분">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>파워냅 30분 두뇌훈련 및 심리상담</title>
+<style>
+  :root{
+    --bg:#F7F5F0;
+    --surface:#FFFFFF;
+    --navy:#12274B;
+    --navy-deep:#0E1F3D;
+    --navy-top:#17305B;
+    --gold:#C9A227;
+    --gold-2:#E0C05A;
+    --gold-soft:rgba(201,162,39,.13);
+    --gold-line:rgba(201,162,39,.45);
+    --ink:#1B2333;
+    --muted:#79808F;
+    --line:#E6E1D6;
+    --chip:#FFFFFF;
+    --shadow:0 14px 34px rgba(18,39,75,.07);
+    --shadow-navy:0 20px 44px rgba(18,39,75,.24);
+    --on-navy:#F4F1E9;
+    --font-read:Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --font-display:Hahmlet, "Nanum Myeongjo", serif;
+    --font-num:"Bodoni Moda", "Times New Roman", serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0A1220;
+      --surface:#121E31;
+      --navy:#16233C;
+      --navy-deep:#0F1B30;
+      --navy-top:#1B2B49;
+      --gold:#D5AF45;
+      --gold-2:#E7C868;
+      --gold-soft:rgba(213,175,69,.15);
+      --gold-line:rgba(213,175,69,.42);
+      --ink:#ECE8DE;
+      --muted:#98A2B5;
+      --line:#25314A;
+      --chip:#182741;
+      --shadow:0 14px 34px rgba(0,0,0,.34);
+      --shadow-navy:0 20px 44px rgba(0,0,0,.45);
+      --on-navy:#EFEBE1;
+    }
+  }
+
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--font-read);
+    font-size:18px;
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+  }
+  button{font-family:inherit;color:inherit}
+  h1,h2,p{margin:0}
+  a{color:inherit}
+
+  .wrap{
+    max-width:470px;
+    margin:0 auto;
+    padding:26px 18px calc(30px + env(safe-area-inset-bottom));
+  }
+
+  /* ── header ── */
+  .head{padding:6px 4px 0}
+  .eyebrow{
+    display:flex;align-items:center;gap:8px;
+    font-size:11px;letter-spacing:.06em;font-weight:600;
+    color:var(--muted);
+  }
+  .eyebrow::before{
+    content:"";width:22px;height:1px;background:var(--gold);display:block;
+  }
+  .title{
+    font-family:var(--font-display);
+    font-size:29px;
+    line-height:1.36;
+    font-weight:600;
+    letter-spacing:-.02em;
+    margin-top:12px;
+  }
+  .subtitle{
+    margin-top:10px;
+    font-size:12.5px;line-height:1.7;letter-spacing:.01em;
+    color:var(--muted);
+  }
+  .today{
+    margin-top:10px;
+    display:flex;align-items:center;gap:10px;
+    font-size:14px;color:var(--muted);
+    letter-spacing:.01em;
+  }
+  .today-chip{
+    font-size:11px;letter-spacing:.06em;
+    padding:3px 10px;border-radius:999px;
+    border:1px solid var(--line);color:var(--muted);
+    background:var(--surface);
+  }
+  .today-chip.on{
+    border-color:var(--gold-line);color:var(--navy);
+    background:var(--gold-soft);font-weight:700;
+  }
+  @media (prefers-color-scheme: dark){
+    .today-chip.on{color:var(--gold-2)}
+  }
+
+  /* ── hero ── */
+  .hero{
+    margin:0;position:relative;border-radius:20px;overflow:hidden;
+    border:1px solid var(--line);background:var(--navy);box-shadow:var(--shadow);
+  }
+  .hero img{
+    display:block;width:100%;height:auto;
+  }
+
+  .col{min-width:0;display:contents}
+  .cols{display:flex;flex-direction:column;gap:16px;margin-top:18px}
+  .cols > * + *{margin-top:0}
+  /* 화면 순서: 30분 타이머 → 5대 프로그램 → 히어로 사진 → 루틴 */
+  #timerCard{order:1}
+  .prog-card{order:2}
+  .hero{order:3}
+  .routine{order:4}
+  .tip{order:5}
+  .check-card{order:6}
+  .seal-card{order:7}
+
+  /* ── card base ── */
+  .card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:20px;
+    box-shadow:var(--shadow);
+    padding:20px;
+  }
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
+  .sec-head h2{
+    font-size:15px;font-weight:700;letter-spacing:-.01em;
+  }
+  .sec-head p{font-size:11px;color:var(--muted);letter-spacing:.04em}
+
+  /* ── timer ── */
+  .timer{
+    background:linear-gradient(158deg, var(--navy-top) 0%, var(--navy) 52%, var(--navy-deep) 100%);
+    border:0;
+    color:var(--on-navy);
+    box-shadow:var(--shadow-navy);
+    padding:22px 20px 20px;
+    position:relative;
+    overflow:hidden;
+  }
+  .timer::after{
+    content:"";position:absolute;top:-40px;right:-30px;width:170px;height:170px;border-radius:50%;
+    background:radial-gradient(circle,rgba(201,162,39,.22),transparent 68%);
+    pointer-events:none;
+  }
+  .timer-head{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
+  .timer-head h2{font-size:13px;font-weight:600;letter-spacing:.16em;color:rgba(244,241,233,.72);text-transform:uppercase}
+  .timer-state{
+    font-size:11px;letter-spacing:.08em;padding:3px 10px;border-radius:999px;
+    border:1px solid rgba(244,241,233,.22);color:rgba(244,241,233,.8);
+  }
+  .timer-state.live{border-color:var(--gold-line);color:var(--gold-2);background:rgba(201,162,39,.12)}
+
+  .ring-wrap{
+    position:relative;width:212px;height:212px;margin:14px auto 6px;
+    display:grid;place-items:center;
+  }
+  .ring{width:212px;height:212px;transform:rotate(-90deg);grid-area:1/1}
+  .ring-track{fill:none;stroke:rgba(244,241,233,.13);stroke-width:4}
+  .ring-fill{
+    fill:none;stroke:var(--gold-2);stroke-width:5;stroke-linecap:round;
+    stroke-dasharray:540.35;stroke-dashoffset:540.35;
+    transition:stroke-dashoffset .4s linear;
+    filter:drop-shadow(0 0 6px rgba(201,162,39,.35));
+  }
+  .ring-glow{
+    position:absolute;inset:18px;border-radius:50%;
+    background:radial-gradient(circle,rgba(201,162,39,.16),transparent 70%);
+    opacity:0;transition:opacity .6s ease;animation:breathe 8s ease-in-out infinite;
+    animation-play-state:paused;pointer-events:none;
+  }
+  .timer.breathing .ring-glow{opacity:1;animation-play-state:running}
+  @keyframes breathe{0%,100%{transform:scale(.94);opacity:.35}50%{transform:scale(1.02);opacity:.85}}
+
+  .ring-center{grid-area:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+  .time{
+    font-family:var(--font-num);
+    font-size:57px;line-height:1;letter-spacing:.01em;
+    font-variant-numeric:tabular-nums;
+    color:#FBF9F4;
+  }
+  .time-note{
+    font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--gold-2);opacity:.9;
+  }
+
+  .timer-actions{display:flex;gap:8px;margin-top:8px;position:relative;z-index:1}
+  .btn{
+    flex:1;border-radius:12px;border:1px solid transparent;
+    padding:14px 6px;font-size:16px;font-weight:600;letter-spacing:.01em;
+    cursor:pointer;transition:transform .15s ease, background .2s ease, opacity .2s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn.primary{background:linear-gradient(160deg,var(--gold-2),var(--gold));color:#12203C}
+  .btn.ghost{
+    background:transparent;border-color:rgba(244,241,233,.26);color:rgba(244,241,233,.9);
+  }
+  .btn:disabled{opacity:.38;cursor:default}
+  .timer-note{
+    margin-top:12px;font-size:12px;line-height:1.5;
+    color:rgba(244,241,233,.58);text-align:center;position:relative;z-index:1;
+  }
+
+  /* ── routine ── */
+  .routine-list{list-style:none;margin:0;padding:0}
+  .routine-list li + li{margin-top:2px}
+  .step{
+    display:flex;align-items:flex-start;gap:13px;width:100%;
+    background:none;border:0;padding:11px 2px;text-align:left;
+    cursor:pointer;-webkit-tap-highlight-color:transparent;
+    border-bottom:1px solid var(--line);
+  }
+  .routine-list li:last-child .step{border-bottom:0;padding-bottom:2px}
+  .box{
+    flex:none;width:24px;height:24px;margin-top:1px;border-radius:7px;
+    border:1.5px solid var(--line);background:var(--chip);
+    display:grid;place-items:center;transition:all .18s ease;
+  }
+  .box svg{width:13px;height:13px;opacity:0;transform:scale(.6);transition:all .18s ease}
+  .step.on .box{background:var(--gold);border-color:var(--gold)}
+  .step.on .box svg{opacity:1;transform:scale(1)}
+  .step-body{min-width:0}
+  .step-title{font-size:16px;font-weight:600;line-height:1.45;transition:color .2s}
+  .step.on .step-title{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--gold-line);text-decoration-thickness:1px}
+  .step-desc{display:block;font-size:13px;color:var(--muted);line-height:1.5;margin-top:2px}
+
+  /* ── scales ── */
+  .moment + .moment{margin-top:16px}
+  .moment-label{
+    font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--gold);
+    text-transform:uppercase;
+  }
+  @media (prefers-color-scheme: dark){ .moment-label{color:var(--gold-2)} }
+  .moment-label::after{content:"";display:block;height:1px;background:var(--line);margin-top:7px}
+  .scale-block{margin-top:13px}
+  .scale-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
+  .scale-name{font-size:15px;font-weight:600}
+  .scale-hint{font-size:11px;color:var(--muted);letter-spacing:.02em}
+  .scale{display:flex;justify-content:space-between;gap:6px}
+  .chip{
+    flex:0 0 auto;width:44px;height:44px;border-radius:50%;
+    border:1px solid var(--line);background:var(--chip);
+    font-size:15px;font-weight:600;color:var(--muted);
+    display:grid;place-items:center;cursor:pointer;
+    transition:all .16s ease;-webkit-tap-highlight-color:transparent;
+  }
+  .chip:active{transform:scale(.94)}
+  .chip.on{
+    background:var(--gold);border-color:var(--gold);color:#12203C;font-weight:700;
+    box-shadow:0 4px 12px rgba(201,162,39,.32);
+  }
+
+  /* ── seal ── */
+  .seal-stage{display:flex;justify-content:center;padding:6px 0 16px;position:relative}
+  .seal-btn{
+    position:relative;width:172px;height:172px;border-radius:50%;
+    border:1px solid var(--gold-line);
+    background:radial-gradient(circle at 50% 32%, var(--gold-soft), transparent 72%);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    cursor:pointer;transition:transform .18s ease, background .3s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .seal-btn::before{
+    content:"";position:absolute;inset:-9px;border-radius:50%;
+    border:1px dashed rgba(201,162,39,.4);
+  }
+  .seal-btn:active{transform:scale(.975)}
+  .seal-label{font-size:20px;font-weight:700;letter-spacing:-.01em}
+  .seal-sub{font-size:11.5px;color:var(--muted);letter-spacing:.04em}
+  .seal-check{display:none;width:30px;height:30px;margin-bottom:2px}
+  .seal-btn.is-done{
+    background:linear-gradient(160deg, rgba(201,162,39,.26), rgba(201,162,39,.07));
+    border-color:var(--gold);cursor:default;
+  }
+  .seal-btn.is-done .seal-check{display:block}
+  .seal-btn.is-done .seal-label{color:var(--ink)}
+  .seal-btn.hint::before{animation:hintPulse 2.2s ease-out infinite;border-style:solid}
+  @keyframes hintPulse{0%{transform:scale(1);opacity:.9}70%{transform:scale(1.09);opacity:0}100%{opacity:0}}
+
+  .stamp-fx{
+    position:absolute;top:50%;left:50%;width:150px;height:150px;margin:-75px 0 0 -75px;
+    border-radius:50%;background:radial-gradient(circle,var(--gold-2),var(--gold));
+    display:grid;place-items:center;opacity:0;pointer-events:none;
+    box-shadow:0 12px 30px rgba(201,162,39,.4);
+  }
+  .stamp-fx svg{width:64px;height:64px}
+  .stamp-fx.play{animation:stampIn 900ms cubic-bezier(.2,.9,.3,1) forwards}
+  @keyframes stampIn{
+    0%{opacity:0;transform:scale(2.1) rotate(-22deg)}
+    38%{opacity:1;transform:scale(.94) rotate(-8deg)}
+    55%{transform:scale(1.03) rotate(-10deg)}
+    80%{opacity:1;transform:scale(1) rotate(-9deg)}
+    100%{opacity:0;transform:scale(1) rotate(-9deg)}
+  }
+
+  .week{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:4px}
+  .day{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+  .dow{font-size:10.5px;color:var(--muted);letter-spacing:.02em}
+  .stamp{
+    width:30px;height:30px;border-radius:50%;
+    border:1px dashed var(--line);background:transparent;
+    display:grid;place-items:center;transition:all .2s ease;
+  }
+  .stamp svg{width:13px;height:13px;opacity:0}
+  .day.is-done .stamp{
+    border:1px solid var(--gold);background:var(--gold);
+    box-shadow:0 3px 10px rgba(201,162,39,.3);
+  }
+  .day.is-done .stamp svg{opacity:1}
+  .day.is-today .dow{color:var(--gold);font-weight:700}
+  @media (prefers-color-scheme: dark){ .day.is-today .dow{color:var(--gold-2)} }
+  .day.is-today .stamp{outline:2px solid var(--gold-soft);outline-offset:2px}
+  .day.is-future{opacity:.42}
+  .day-num{font-size:10px;color:var(--muted);letter-spacing:.02em}
+
+  .badge{
+    margin-top:14px;text-align:center;font-size:12.5px;color:var(--muted);
+    letter-spacing:.02em;
+  }
+  .badge b{color:var(--ink);font-weight:700}
+  .clear{
+    display:block;margin:14px auto 0;background:none;border:0;
+    font-size:11.5px;color:var(--muted);letter-spacing:.02em;
+    text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;
+    cursor:pointer;padding:6px;font-family:inherit;
+  }
+  .clear.warn{color:#B4564B;text-decoration-color:#E0B6B0}
+
+  /* ── tip ── */
+  .tip{background:var(--surface)}
+  .tip-label{font-size:11px;letter-spacing:.16em;color:var(--gold);font-weight:700;text-transform:uppercase}
+  @media (prefers-color-scheme: dark){ .tip-label{color:var(--gold-2)} }
+  .tip-text{
+    font-family:var(--font-display);
+    font-size:19px;line-height:1.74;letter-spacing:-.01em;
+    margin-top:9px;color:var(--ink);
+    text-wrap:pretty;
+  }
+  .tip-text::before{content:"“";color:var(--gold-line);font-size:26px;line-height:0;vertical-align:-6px;margin-right:2px}
+
+  /* ── footer ── */
+  .foot{margin-top:26px;padding-top:20px;border-top:1px solid var(--line);text-align:center}
+  .org{font-size:12.5px;color:var(--ink);letter-spacing:-.01em;font-weight:600}
+  .staff{font-size:12.5px;color:var(--muted);margin-top:3px;letter-spacing:.01em}
+  .staff strong{color:var(--ink);font-weight:700;margin-left:1px}
+  .links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+  .link{
+    display:flex;align-items:center;justify-content:space-between;gap:6px;
+    padding:12px 12px;border-radius:12px;border:1px solid var(--line);
+    background:var(--surface);text-decoration:none;
+    font-size:12.5px;font-weight:600;color:var(--ink);letter-spacing:-.01em;
+    transition:border-color .2s ease, background .2s ease;
+  }
+  .link:active{background:var(--gold-soft)}
+  .link span{min-width:0}
+  .link svg{flex:none;width:12px;height:12px;color:var(--gold)}
+  .foot-note{font-size:10.5px;color:var(--muted);margin-top:14px;letter-spacing:.02em;line-height:1.6}
+  .copyright{
+    margin-top:18px;padding-top:14px;border-top:1px solid var(--line);
+    display:flex;flex-direction:column;gap:6px;
+  }
+  .copy-line{font-size:10.5px;color:var(--muted);letter-spacing:.01em;line-height:1.6}
+  .copy-text{font-size:10px;color:var(--muted);opacity:.85;line-height:1.7;letter-spacing:.01em;text-wrap:pretty}
+
+  @media (min-width:820px){
+    .wrap{max-width:1000px;padding:52px 36px 64px}
+    .head{padding:0 4px}
+    .title{font-size:40px;max-width:640px}
+    .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:28px}
+    .col{display:flex;flex-direction:column;gap:20px}
+    .card{padding:24px}
+    .foot{max-width:640px;margin-left:auto;margin-right:auto}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="head">
+    <p class="eyebrow">우수미 파워냅 뇌건강센터</p>
+    <h1 class="title">파워냅 30분<br>두뇌훈련 및 심리상담</h1>
+    <p class="subtitle">두뇌 회복 · 휴식 루틴 체크</p>
+    <p class="today"><span id="todayLine">오늘</span><span class="today-chip" id="todayChip">미완료</span></p>
+  </header>
+
+  <div class="cols">
+
+    <!-- 첫 화면: 30분 타이머 · 오늘의 5대 프로그램 -->
+    <div class="col">
+
+      <section class="card timer" id="timerCard" aria-labelledby="timerTitle">
+        <div class="timer-head">
+          <h2 id="timerTitle">30분 타이머</h2>
+          <span class="timer-state" id="timerState">대기</span>
+        </div>
+
+        <div class="ring-wrap">
+          <span class="ring-glow" aria-hidden="true"></span>
+          <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+            <circle class="ring-track" cx="100" cy="100" r="86"></circle>
+            <circle class="ring-fill" id="ringFill" cx="100" cy="100" r="86"></circle>
+          </svg>
+          <div class="ring-center">
+            <span class="time" id="timeText">30:00</span>
+            <span class="time-note" id="timeNote">두뇌휴식</span>
+          </div>
+        </div>
+
+        <div class="timer-actions">
+          <button class="btn primary" id="btnStart" type="button">시작</button>
+          <button class="btn ghost" id="btnPause" type="button" disabled>일시정지</button>
+          <button class="btn ghost" id="btnReset" type="button">초기화</button>
+        </div>
+        <p class="timer-note">시작과 함께 조명을 낮추고, 눈을 감아 보세요.</p>
+      </section>
+
+      <section class="card prog-card" aria-labelledby="progTitle">
+        <div class="sec-head">
+          <h2 id="progTitle">오늘의 5대 프로그램</h2>
+          <p id="progCount">0 / 5 진행</p>
+        </div>
+        <ul class="routine-list">
+          <li>
+            <button class="step prog" type="button" data-prog="1" aria-pressed="false">
+              <span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5l3.4 3.4L13.5 4.5" fill="none" stroke="#12203C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="step-body">
+                <span class="step-title">뉴로브레인 30분</span>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button class="step prog" type="button" data-prog="2" aria-pressed="false">
+              <span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5l3.4 3.4L13.5 4.5" fill="none" stroke="#12203C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="step-body">
+                <span class="step-title">뉴로웨이브 30분</span>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button class="step prog" type="button" data-prog="3" aria-pressed="false">
+              <span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5l3.4 3.4L13.5 4.5" fill="none" stroke="#12203C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="step-body">
+                <span class="step-title">파워냅 30분</span>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button class="step prog" type="button" data-prog="4" aria-pressed="false">
+              <span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5l3.4 3.4L13.5 4.5" fill="none" stroke="#12203C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="step-body">
+                <span class="step-title">파워스터디 30분</span>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button class="step prog" type="button" data-prog="5" aria-pressed="false">
+              <span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5l3.4 3.4L13.5 4.5" fill="none" stroke="#12203C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="step-body">
+                <span class="step-title">파워헬스 30분</span>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </section>
+
+      <section class="card routine" aria-labelledby="routineTitle">
+        <div class="sec-head">
+          <h2 id="routineTitle">오늘의 헬스운동 루틴</h2>
+          <p>하나씩 체크</p>
+        </div>
+        <ul class="routine-list">
+          <li>
+            <button class="step" type="button" data-step="1" aria-pressed="false">
+              <span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5l3.4 3.4L13.5 4.5" fill="none" stroke="#12203C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="step-body">
+                <span class="step-title">준비 스트레칭 5분</span>
+                <span class="step-desc">관절과 근육을 부드럽게 풀어 운동 준비를 해요.</span>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button class="step" type="button" data-step="2" aria-pressed="false">
+              <span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5l3.4 3.4L13.5 4.5" fill="none" stroke="#12203C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="step-body">
+                <span class="step-title">유산소 · 근력 운동 30분</span>
+                <span class="step-desc">오늘 컨디션에 맞춰 호흡을 유지하며 움직여 주세요.</span>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button class="step" type="button" data-step="3" aria-pressed="false">
+              <span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5l3.4 3.4L13.5 4.5" fill="none" stroke="#12203C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="step-body">
+                <span class="step-title">마무리 스트레칭 · 수분 보충</span>
+                <span class="step-desc">열을 식히고 물 한 잔으로 가볍게 정리해요.</span>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </section>
+
+      <section class="card tip" aria-labelledby="tipTitle">
+        <p class="tip-label" id="tipTitle">오늘의 뇌 쉼 팁</p>
+        <p class="tip-text" id="tipText">잠깐 멈추는 30분이 하루의 흐름을 바꿉니다.</p>
+      </section>
+
+    </div>
+
+    <!-- 두 번째 화면: 히어로 사진 · 컨디션 · 도장 -->
+    <div class="col">
+
+      <figure class="hero">
+        <img src="hero.jpg" alt="파워냅 실버 기기를 이마에 올리고 미소 짓는 모델">
+      </figure>
+
+      <section class="card check-card" aria-labelledby="checkTitle">
+        <div class="sec-head">
+          <h2 id="checkTitle">컨디션 체크</h2>
+          <p>1점 낮음 · 5점 높음</p>
+        </div>
+        <div class="moment">
+          <p class="moment-label">휴식 전</p>
+          <div id="preScales"></div>
+        </div>
+        <div class="moment">
+          <p class="moment-label">휴식 후</p>
+          <div id="postScales"></div>
+        </div>
+      </section>
+
+      <section class="card seal-card" aria-labelledby="sealTitle">
+        <div class="sec-head">
+          <h2 id="sealTitle">오늘의 도장</h2>
+          <p>이번 주 월~일</p>
+        </div>
+
+        <div class="seal-stage">
+          <button class="seal-btn" id="btnDone" type="button" aria-pressed="false">
+            <svg class="seal-check" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#12203C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="seal-label" id="sealLabel">오늘 완료</span>
+            <span class="seal-sub" id="sealSub">눌러서 도장 찍기</span>
+          </button>
+          <div class="stamp-fx" id="stampFx" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#12203C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+
+        <div class="week" id="weekStrip"></div>
+        <p class="badge" id="badge">최근 7일 중 0일</p>
+        <button class="clear" id="btnClear" type="button">오늘 기록 지우기</button>
+      </section>
+
+    </div>
+  </div>
+
+  <footer class="foot">
+    <p class="org">(주)에이아이브레인솔루션 · 우수미 파워냅 뇌건강센터</p>
+    <p class="staff">담당자: <strong>우수미</strong></p>
+    <nav class="links" aria-label="파워냅 바로가기">
+      <a class="link" href="https://powernap.kr">
+        <span>파워냅 공식 홈페이지</span>
+        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M9 3H4.2M9 3v4.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="link" href="https://powernap-brain-center.rareharp18.chatgpt.site">
+        <span>파워냅 센터 소개</span>
+        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M9 3H4.2M9 3v4.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="link" href="https://aibrain.rareharp18.chatgpt.site">
+        <span>파워냅 복지 소개</span>
+        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M9 3H4.2M9 3v4.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="link" href="https://woosumi-geo-profile.rareharp18.chatgpt.site">
+        <span>우수미 대표 소개</span>
+        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M9 3H4.2M9 3v4.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </nav>
+    <p class="foot-note">매일의 휴식 습관을 돕는 기록장입니다.</p>
+
+    <div class="copyright">
+      <p class="copy-line">© 2026 (주)에이아이브레인솔루션 · 파워냅 뇌건강센터 | 담당자: 우수미</p>
+      <p class="copy-text">본 웹앱과 연결된 공식 도메인·콘텐츠·상표(파워냅 / POWER NAP) 및 지적재산은 저작권법·상표법에 따라 보호되며, 무단 복제·변형·도용을 금합니다.</p>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var $ = function (s) { return document.querySelector(s); };
+
+  /* ── 저장 ── */
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+    del: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
+  };
+
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function ymd(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function key(d, name) { return "pn-rest-" + ymd(d) + "-" + name; }
+  function today() { var d = new Date(); d.setHours(0, 0, 0, 0); return d; }
+  function addDays(d, n) { var x = new Date(d.getTime()); x.setDate(x.getDate() + n); return x; }
+  function isDone(d) { return store.get(key(d, "done")) === "1"; }
+
+  var DOW = ["일", "월", "화", "수", "목", "금", "토"];
+
+  /* ── 날짜 표시 ── */
+  var t = today();
+  $("#todayLine").textContent = t.getFullYear() + "년 " + (t.getMonth() + 1) + "월 " + t.getDate() + "일 " + DOW[t.getDay()] + "요일";
+
+  /* ── 타이머 ── */
+  var TOTAL = 30 * 60 * 1000;
+  var CIRC = 2 * Math.PI * 86;
+  var remain = TOTAL, endAt = 0, ticker = null, finished = false;
+  var timeText = $("#timeText"), timeNote = $("#timeNote"), ringFill = $("#ringFill");
+  var btnStart = $("#btnStart"), btnPause = $("#btnPause"), btnReset = $("#btnReset");
+  var timerCard = $("#timerCard"), timerState = $("#timerState");
+
+  ringFill.style.strokeDasharray = CIRC;
+
+  function paint() {
+    var left = Math.max(0, remain);
+    var secs = Math.ceil(left / 1000);
+    timeText.textContent = pad(Math.floor(secs / 60)) + ":" + pad(secs % 60);
+    var frac = 1 - left / TOTAL;
+    ringFill.style.strokeDashoffset = String(CIRC * (1 - frac));
+  }
+
+  function setRunningUI(running) {
+    timerCard.classList.toggle("breathing", !running && remain > 0);
+    timerState.textContent = running ? "휴식 중" : (finished ? "완료" : (remain < TOTAL ? "일시정지" : "대기"));
+    timerState.classList.toggle("live", running);
+    btnPause.disabled = !running;
+    btnStart.disabled = running;
+    btnStart.textContent = finished ? "다시 시작" : (remain < TOTAL ? "이어서" : "시작");
+  }
+
+  function stopTicker() { if (ticker) { clearInterval(ticker); ticker = null; } }
+
+  function finish() {
+    stopTicker();
+    finished = true;
+    remain = 0;
+    paint();
+    timeNote.textContent = "30분 채움";
+    setRunningUI(false);
+    chime();
+    if (!isDone(today())) $("#btnDone").classList.add("hint");
+  }
+
+  function tick() {
+    remain = endAt - Date.now();
+    if (remain <= 0) { finish(); return; }
+    paint();
+  }
+
+  btnStart.addEventListener("click", function () {
+    if (finished) { remain = TOTAL; finished = false; timeNote.textContent = "두뇌휴식"; paint(); }
+    endAt = Date.now() + remain;
+    stopTicker();
+    ticker = setInterval(tick, 250);
+    setRunningUI(true);
+  });
+
+  btnPause.addEventListener("click", function () {
+    remain = Math.max(0, endAt - Date.now());
+    stopTicker();
+    paint();
+    setRunningUI(false);
+  });
+
+  btnReset.addEventListener("click", function () {
+    stopTicker();
+    remain = TOTAL; finished = false;
+    timeNote.textContent = "두뇌휴식";
+    paint();
+    setRunningUI(false);
+  });
+
+  function chime() {
+    try {
+      if (!window.AudioContext) return;
+      var ac = new window.AudioContext();
+      var now = ac.currentTime;
+      [660, 880].forEach(function (f, i) {
+        var o = ac.createOscillator(), g = ac.createGain();
+        var at = now + i * 0.32;
+        o.type = "sine"; o.frequency.value = f;
+        g.gain.setValueAtTime(0, at);
+        g.gain.linearRampToValueAtTime(0.09, at + 0.05);
+        g.gain.exponentialRampToValueAtTime(0.0008, at + 1.1);
+        o.connect(g); g.connect(ac.destination);
+        o.start(at); o.stop(at + 1.2);
+      });
+    } catch (e) {}
+  }
+
+  /* ── 3단계 루틴 ── */
+  var steps = Array.prototype.slice.call(document.querySelectorAll(".routine .step"));
+  steps.forEach(function (el) {
+    var n = el.getAttribute("data-step");
+    if (store.get(key(today(), "routine-" + n)) === "1") {
+      el.classList.add("on"); el.setAttribute("aria-pressed", "true");
+    }
+    el.addEventListener("click", function () {
+      var on = el.classList.toggle("on");
+      el.setAttribute("aria-pressed", on ? "true" : "false");
+      if (on) { store.set(key(today(), "routine-" + n), "1"); }
+      else { store.del(key(today(), "routine-" + n)); }
+    });
+  });
+
+  /* ── 오늘의 5대 프로그램 ── */
+  var progBtns = Array.prototype.slice.call(document.querySelectorAll(".prog"));
+  var progCount = $("#progCount");
+
+  function paintProgCount() {
+    var n = 0;
+    progBtns.forEach(function (el) { if (el.classList.contains("on")) n++; });
+    progCount.textContent = (n === progBtns.length)
+      ? (progBtns.length + "개 모두 완료")
+      : (n + " / " + progBtns.length + " 진행");
+  }
+
+  progBtns.forEach(function (el) {
+    var n = el.getAttribute("data-prog");
+    if (store.get(key(today(), "prog-" + n)) === "1") {
+      el.classList.add("on"); el.setAttribute("aria-pressed", "true");
+    }
+    el.addEventListener("click", function () {
+      var on = el.classList.toggle("on");
+      el.setAttribute("aria-pressed", on ? "true" : "false");
+      if (on) { store.set(key(today(), "prog-" + n), "1"); }
+      else { store.del(key(today(), "prog-" + n)); }
+      paintProgCount();
+      try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) {}
+    });
+  });
+  paintProgCount();
+
+  /* ── 컨디션 체크 ── */
+  var SCALES = [
+    { id: "pre-head",     box: "preScales",  name: "머리 맑기",           hint: "흐림 → 맑음" },
+    { id: "pre-tension",  box: "preScales",  name: "몸의 긴장",           hint: "긴장 → 이완" },
+    { id: "post-head",    box: "postScales", name: "머리가 맑아진 정도",  hint: "그대로 → 훨씬 맑음" },
+    { id: "post-tension", box: "postScales", name: "긴장이 풀린 정도",    hint: "그대로 → 아주 편안" }
+  ];
+
+  SCALES.forEach(function (s) {
+    var wrap = document.createElement("div");
+    wrap.className = "scale-block";
+
+    var head = document.createElement("div");
+    head.className = "scale-head";
+    var nm = document.createElement("span");
+    nm.className = "scale-name"; nm.textContent = s.name;
+    var hint = document.createElement("span");
+    hint.className = "scale-hint"; hint.textContent = s.hint;
+    head.appendChild(nm); head.appendChild(hint);
+
+    var row = document.createElement("div");
+    row.className = "scale";
+    row.setAttribute("role", "group");
+    row.setAttribute("aria-label", s.name);
+
+    for (var v = 1; v <= 5; v++) {
+      (function (val) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "chip";
+        b.textContent = String(val);
+        b.setAttribute("aria-label", s.name + " " + val + "점");
+        b.setAttribute("aria-pressed", "false");
+        b.setAttribute("data-scale", s.id);
+        b.setAttribute("data-val", String(val));
+        b.addEventListener("click", function () {
+          var cur = store.get(key(today(), s.id));
+          var next = (cur === String(val)) ? null : String(val);
+          paintChips(s.id, next);
+          if (next) { store.set(key(today(), s.id), next); }
+          else { store.del(key(today(), s.id)); }
+        });
+        row.appendChild(b);
+      })(v);
+    }
+
+    wrap.appendChild(head); wrap.appendChild(row);
+    document.getElementById(s.box).appendChild(wrap);
+  });
+
+  function paintChips(id, val) {
+    var chips = document.querySelectorAll('.chip[data-scale="' + id + '"]');
+    Array.prototype.forEach.call(chips, function (c) {
+      var on = c.getAttribute("data-val") === val;
+      c.classList.toggle("on", on);
+      c.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  SCALES.forEach(function (s) { paintChips(s.id, store.get(key(today(), s.id))); });
+
+  /* ── 오늘 완료 도장 ── */
+  var btnDone = $("#btnDone"), sealLabel = $("#sealLabel"), sealSub = $("#sealSub");
+  var stampFx = $("#stampFx"), todayChip = $("#todayChip");
+
+  function paintSeal() {
+    var done = isDone(today());
+    btnDone.classList.toggle("is-done", done);
+    btnDone.setAttribute("aria-pressed", done ? "true" : "false");
+    btnDone.setAttribute("aria-disabled", done ? "true" : "false");
+    sealLabel.textContent = done ? "오늘 완료했습니다" : "오늘 완료";
+    sealSub.textContent = done ? "내일 또 만나요" : "눌러서 도장 찍기";
+    todayChip.textContent = done ? "완료" : "미완료";
+    todayChip.classList.toggle("on", done);
+    if (done) btnDone.classList.remove("hint");
+  }
+
+  btnDone.addEventListener("click", function () {
+    if (isDone(today())) return;
+    store.set(key(today(), "done"), "1");
+    stampFx.classList.remove("play");
+    void stampFx.offsetWidth;
+    stampFx.classList.add("play");
+    paintSeal();
+    paintWeek();
+    paintBadge();
+    try { if (navigator.vibrate) navigator.vibrate(24); } catch (e) {}
+  });
+
+  /* ── 이번 주 월~일 스탬프 ── */
+  function paintWeek() {
+    var strip = $("#weekStrip");
+    strip.innerHTML = "";
+    var base = today();
+    var monday = addDays(base, -((base.getDay() + 6) % 7));
+
+    for (var i = 0; i < 7; i++) {
+      var d = addDays(monday, i);
+      var cell = document.createElement("div");
+      cell.className = "day";
+      if (ymd(d) === ymd(base)) cell.classList.add("is-today");
+      if (d.getTime() > base.getTime()) cell.classList.add("is-future");
+      if (isDone(d)) cell.classList.add("is-done");
+
+      var dow = document.createElement("span");
+      dow.className = "dow";
+      dow.textContent = DOW[d.getDay()];
+
+      var st = document.createElement("span");
+      st.className = "stamp";
+      st.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6 8.4l3.3 3.3L13.4 4.6" fill="none" stroke="#12203C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+      var num = document.createElement("span");
+      num.className = "day-num";
+      num.textContent = String(d.getDate());
+
+      cell.appendChild(dow); cell.appendChild(st); cell.appendChild(num);
+      strip.appendChild(cell);
+    }
+  }
+
+  function paintBadge() {
+    var count = 0;
+    for (var i = 0; i < 7; i++) { if (isDone(addDays(today(), -i))) count++; }
+
+    var streak = 0;
+    var d = today();
+    if (!isDone(d)) d = addDays(d, -1);
+    while (isDone(d) && streak < 400) { streak++; d = addDays(d, -1); }
+
+    var badge = $("#badge");
+    if (count === 0) {
+      badge.innerHTML = "아직 기록이 없어요 · 오늘 첫 도장을 찍어 보세요";
+    } else if (streak > 1) {
+      badge.innerHTML = "최근 7일 중 <b>" + count + "일</b> · <b>" + streak + "일 연속</b>";
+    } else {
+      badge.innerHTML = "최근 7일 중 <b>" + count + "일</b> 기록";
+    }
+  }
+
+  /* ── 오늘 기록 지우기 (두 번 눌러 확인) ── */
+  var clearBtn = $("#btnClear"), clearArmed = false, clearTimer = null;
+  clearBtn.addEventListener("click", function () {
+    if (!clearArmed) {
+      clearArmed = true;
+      clearBtn.classList.add("warn");
+      clearBtn.textContent = "한 번 더 누르면 오늘 기록이 지워집니다";
+      clearTimer = setTimeout(function () {
+        clearArmed = false;
+        clearBtn.classList.remove("warn");
+        clearBtn.textContent = "오늘 기록 지우기";
+      }, 4000);
+      return;
+    }
+    clearTimeout(clearTimer);
+    clearArmed = false;
+    clearBtn.classList.remove("warn");
+    clearBtn.textContent = "오늘 기록 지우기";
+
+    var k = ymd(today());
+    store.del("pn-rest-" + k + "-done");
+    store.del("pn-rest-" + k + "-routine-1");
+    store.del("pn-rest-" + k + "-routine-2");
+    store.del("pn-rest-" + k + "-routine-3");
+    [1, 2, 3, 4, 5].forEach(function (n) { store.del("pn-rest-" + k + "-prog-" + n); });
+    SCALES.forEach(function (s) { store.del(key(today(), s.id)); paintChips(s.id, null); });
+    steps.forEach(function (el) { el.classList.remove("on"); el.setAttribute("aria-pressed", "false"); });
+    progBtns.forEach(function (el) { el.classList.remove("on"); el.setAttribute("aria-pressed", "false"); });
+    paintProgCount();
+    paintSeal(); paintWeek(); paintBadge();
+  });
+
+  /* ── 오늘의 팁 (요일별 7가지) ── */
+  var TIPS = [
+    "일요일은 알람을 끄고, 30분을 통째로 비워 두세요.",
+    "한 주의 시작, 책상 위 서류를 잠시 덮어 두세요.",
+    "눈을 감고 숨을 세어 보세요. 4초 들이쉬고 6초 내쉬기.",
+    "오후 세 시, 창가에서 5분만 햇빛을 받아 보세요.",
+    "목과 어깨를 천천히 돌려 굳은 곳을 풀어 주세요.",
+    "한 주를 애쓴 나에게 따뜻한 차 한 잔을 건네세요.",
+    "걸음만 조금 느리게. 오늘은 서두르지 않아도 됩니다."
+  ];
+  $("#tipText").textContent = TIPS[today().getDay()];
+
+  /* ── 처음 상태 ── */
+  paint();
+  setRunningUI(false);
+  paintSeal();
+  paintWeek();
+  paintBadge();
+})();
+</script>
+</body>
+</html>
