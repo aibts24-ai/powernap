@@ -82,12 +82,12 @@
   /* ── header ── */
   .head{padding:6px 4px 0}
   .eyebrow{
-    display:flex;align-items:center;gap:8px;
-    font-size:11px;letter-spacing:.06em;font-weight:600;
-    color:var(--muted);
+    display:flex;align-items:center;gap:9px;
+    font-size:14.5px;letter-spacing:.01em;font-weight:700;
+    color:var(--ink);opacity:.82;
   }
   .eyebrow::before{
-    content:"";width:22px;height:1px;background:var(--gold);display:block;
+    content:"";flex:none;width:24px;height:1.5px;background:var(--gold);display:block;
   }
   .title{
     font-family:var(--font-display);
@@ -140,8 +140,7 @@
   .hero{order:3}
   .routine{order:4}
   .tip{order:5}
-  .check-card{order:6}
-  .seal-card{order:7}
+  .seal-card{order:6}
 
   /* ── card base ── */
   .card{
@@ -254,31 +253,32 @@
   .step.on .step-title{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--gold-line);text-decoration-thickness:1px}
   .step-desc{display:block;font-size:13px;color:var(--muted);line-height:1.5;margin-top:2px}
 
-  /* ── scales ── */
-  .moment + .moment{margin-top:16px}
-  .moment-label{
-    font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--gold);
-    text-transform:uppercase;
+  /* ── 5대 훈련 ↔ 도장 연동 현황 ── */
+  .seal-prog{
+    margin:0 0 14px;padding:13px 14px 12px;border-radius:14px;
+    border:1px solid var(--line);background:var(--gold-soft);
+    transition:background .3s ease, border-color .3s ease;
   }
-  @media (prefers-color-scheme: dark){ .moment-label{color:var(--gold-2)} }
-  .moment-label::after{content:"";display:block;height:1px;background:var(--line);margin-top:7px}
-  .scale-block{margin-top:13px}
-  .scale-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
-  .scale-name{font-size:15px;font-weight:600}
-  .scale-hint{font-size:11px;color:var(--muted);letter-spacing:.02em}
-  .scale{display:flex;justify-content:space-between;gap:6px}
-  .chip{
-    flex:0 0 auto;width:44px;height:44px;border-radius:50%;
-    border:1px solid var(--line);background:var(--chip);
-    font-size:15px;font-weight:600;color:var(--muted);
-    display:grid;place-items:center;cursor:pointer;
-    transition:all .16s ease;-webkit-tap-highlight-color:transparent;
+  .seal-prog.all{
+    border-color:var(--gold);
+    background:linear-gradient(160deg, rgba(201,162,39,.26), rgba(201,162,39,.06));
   }
-  .chip:active{transform:scale(.94)}
-  .chip.on{
-    background:var(--gold);border-color:var(--gold);color:#12203C;font-weight:700;
-    box-shadow:0 4px 12px rgba(201,162,39,.32);
+  .seal-prog-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .seal-prog-head span{
+    font-size:11px;font-weight:700;letter-spacing:.12em;
+    color:var(--gold);text-transform:uppercase;
   }
+  @media (prefers-color-scheme: dark){ .seal-prog-head span{color:var(--gold-2)} }
+  .seal-prog-head b{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .seal-prog-bar{position:relative;height:5px;border-radius:999px;background:rgba(18,39,75,.09);overflow:hidden;margin-top:9px}
+  @media (prefers-color-scheme: dark){ .seal-prog-bar{background:rgba(244,241,233,.12)} }
+  .seal-prog-bar i{
+    display:block;height:100%;width:0;border-radius:999px;
+    background:linear-gradient(90deg, var(--gold-2), var(--gold));
+    transition:width .45s cubic-bezier(.2,.9,.3,1);
+  }
+  .seal-prog-names{margin-top:9px;font-size:12.5px;line-height:1.55;color:var(--muted);letter-spacing:-.01em;text-wrap:pretty}
+  .seal-prog.all .seal-prog-names{color:var(--ink);font-weight:600}
 
   /* ── seal ── */
   .seal-stage{display:flex;justify-content:center;padding:6px 0 16px;position:relative}
@@ -370,8 +370,8 @@
 
   /* ── footer ── */
   .foot{margin-top:26px;padding-top:20px;border-top:1px solid var(--line);text-align:center}
-  .org{font-size:12.5px;color:var(--ink);letter-spacing:-.01em;font-weight:600}
-  .staff{font-size:12.5px;color:var(--muted);margin-top:3px;letter-spacing:.01em}
+  .org{font-size:14px;color:var(--ink);letter-spacing:-.01em;font-weight:700;line-height:1.55;text-wrap:balance}
+  .staff{font-size:14px;color:var(--muted);margin-top:4px;letter-spacing:.01em;line-height:1.55}
   .staff strong{color:var(--ink);font-weight:700;margin-left:1px}
   .links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
   .link{
@@ -539,27 +539,12 @@
 
     </div>
 
-    <!-- 두 번째 화면: 히어로 사진 · 컨디션 · 도장 -->
+    <!-- 두 번째 화면: 히어로 사진 · 도장 -->
     <div class="col">
 
       <figure class="hero">
         <img src="hero.jpg" alt="파워냅 실버 기기를 이마에 올리고 미소 짓는 모델">
       </figure>
-
-      <section class="card check-card" aria-labelledby="checkTitle">
-        <div class="sec-head">
-          <h2 id="checkTitle">컨디션 체크</h2>
-          <p>1점 낮음 · 5점 높음</p>
-        </div>
-        <div class="moment">
-          <p class="moment-label">휴식 전</p>
-          <div id="preScales"></div>
-        </div>
-        <div class="moment">
-          <p class="moment-label">휴식 후</p>
-          <div id="postScales"></div>
-        </div>
-      </section>
 
       <section class="card seal-card" aria-labelledby="sealTitle">
         <div class="sec-head">
@@ -578,6 +563,15 @@
           <div class="stamp-fx" id="stampFx" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#12203C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
+        </div>
+
+        <div class="seal-prog" id="sealProg">
+          <div class="seal-prog-head">
+            <span>오늘 5대 훈련</span>
+            <b id="sealProgCount">0 / 5 완료</b>
+          </div>
+          <div class="seal-prog-bar" aria-hidden="true"><i id="sealProgBar"></i></div>
+          <p class="seal-prog-names" id="sealProgNames" aria-live="polite">아직 완료한 훈련이 없어요</p>
         </div>
 
         <div class="week" id="weekStrip"></div>
@@ -706,13 +700,15 @@
     setRunningUI(false);
   });
 
-  btnReset.addEventListener("click", function () {
+  function resetTimer() {
     stopTicker();
-    remain = TOTAL; finished = false;
+    remain = TOTAL; finished = false; endAt = 0;
     timeNote.textContent = "두뇌휴식";
     paint();
     setRunningUI(false);
-  });
+  }
+
+  btnReset.addEventListener("click", resetTimer);
 
   function chime() {
     try {
@@ -747,16 +743,55 @@
     });
   });
 
-  /* ── 오늘의 5대 프로그램 ── */
+  /* ── 오늘의 5대 프로그램 ↔ 오늘의 도장 ── */
   var progBtns = Array.prototype.slice.call(document.querySelectorAll(".prog"));
   var progCount = $("#progCount");
+  var sealProg = $("#sealProg"), sealProgCount = $("#sealProgCount"),
+      sealProgBar = $("#sealProgBar"), sealProgNames = $("#sealProgNames");
+  var PROG_TOTAL = progBtns.length;
+
+  function progOnList() {
+    return progBtns.filter(function (el) { return el.classList.contains("on"); });
+  }
+  function progShortName(el) {
+    var t = el.querySelector(".step-title");
+    return (t ? t.textContent : "").replace(/\s*30분$/, "").trim();
+  }
 
   function paintProgCount() {
-    var n = 0;
-    progBtns.forEach(function (el) { if (el.classList.contains("on")) n++; });
-    progCount.textContent = (n === progBtns.length)
-      ? (progBtns.length + "개 모두 완료")
-      : (n + " / " + progBtns.length + " 진행");
+    var n = progOnList().length;
+    progCount.textContent = (n === PROG_TOTAL)
+      ? (PROG_TOTAL + "개 모두 완료")
+      : (n + " / " + PROG_TOTAL + " 진행");
+  }
+
+  /* 도장 카드 안의 훈련 현황 */
+  function paintTraining() {
+    var list = progOnList();
+    var n = list.length;
+    sealProgCount.textContent = n + " / " + PROG_TOTAL + " 완료";
+    sealProgBar.style.width = Math.round((n / PROG_TOTAL) * 100) + "%";
+    sealProg.classList.toggle("all", n === PROG_TOTAL && n > 0);
+    if (n === 0) {
+      sealProgNames.textContent = "아직 완료한 훈련이 없어요";
+    } else if (n === PROG_TOTAL) {
+      sealProgNames.textContent = PROG_TOTAL + " / " + PROG_TOTAL + " 전체 완료! 오늘 훈련을 모두 마쳤어요";
+    } else {
+      sealProgNames.textContent = list.map(progShortName).join(" · ");
+    }
+  }
+
+  /* 프로그램 체크 상태를 도장에 반영 */
+  function syncSealWithTraining(animate) {
+    var n = progOnList().length;
+    var done = isDone(today());
+    if (n > 0 && !done) {
+      stampToday(animate);
+    } else if (n === 0 && done && store.get(key(today(), "done-auto")) === "1") {
+      store.del(key(today(), "done"));
+      store.del(key(today(), "done-auto"));
+      paintSeal(); paintWeek(); paintBadge();
+    }
   }
 
   progBtns.forEach(function (el) {
@@ -770,71 +805,13 @@
       if (on) { store.set(key(today(), "prog-" + n), "1"); }
       else { store.del(key(today(), "prog-" + n)); }
       paintProgCount();
+      paintTraining();
+      syncSealWithTraining(true);
       try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) {}
     });
   });
   paintProgCount();
-
-  /* ── 컨디션 체크 ── */
-  var SCALES = [
-    { id: "pre-head",     box: "preScales",  name: "머리 맑기",           hint: "흐림 → 맑음" },
-    { id: "pre-tension",  box: "preScales",  name: "몸의 긴장",           hint: "긴장 → 이완" },
-    { id: "post-head",    box: "postScales", name: "머리가 맑아진 정도",  hint: "그대로 → 훨씬 맑음" },
-    { id: "post-tension", box: "postScales", name: "긴장이 풀린 정도",    hint: "그대로 → 아주 편안" }
-  ];
-
-  SCALES.forEach(function (s) {
-    var wrap = document.createElement("div");
-    wrap.className = "scale-block";
-
-    var head = document.createElement("div");
-    head.className = "scale-head";
-    var nm = document.createElement("span");
-    nm.className = "scale-name"; nm.textContent = s.name;
-    var hint = document.createElement("span");
-    hint.className = "scale-hint"; hint.textContent = s.hint;
-    head.appendChild(nm); head.appendChild(hint);
-
-    var row = document.createElement("div");
-    row.className = "scale";
-    row.setAttribute("role", "group");
-    row.setAttribute("aria-label", s.name);
-
-    for (var v = 1; v <= 5; v++) {
-      (function (val) {
-        var b = document.createElement("button");
-        b.type = "button";
-        b.className = "chip";
-        b.textContent = String(val);
-        b.setAttribute("aria-label", s.name + " " + val + "점");
-        b.setAttribute("aria-pressed", "false");
-        b.setAttribute("data-scale", s.id);
-        b.setAttribute("data-val", String(val));
-        b.addEventListener("click", function () {
-          var cur = store.get(key(today(), s.id));
-          var next = (cur === String(val)) ? null : String(val);
-          paintChips(s.id, next);
-          if (next) { store.set(key(today(), s.id), next); }
-          else { store.del(key(today(), s.id)); }
-        });
-        row.appendChild(b);
-      })(v);
-    }
-
-    wrap.appendChild(head); wrap.appendChild(row);
-    document.getElementById(s.box).appendChild(wrap);
-  });
-
-  function paintChips(id, val) {
-    var chips = document.querySelectorAll('.chip[data-scale="' + id + '"]');
-    Array.prototype.forEach.call(chips, function (c) {
-      var on = c.getAttribute("data-val") === val;
-      c.classList.toggle("on", on);
-      c.setAttribute("aria-pressed", on ? "true" : "false");
-    });
-  }
-
-  SCALES.forEach(function (s) { paintChips(s.id, store.get(key(today(), s.id))); });
+  paintTraining();
 
   /* ── 오늘 완료 도장 ── */
   var btnDone = $("#btnDone"), sealLabel = $("#sealLabel"), sealSub = $("#sealSub");
@@ -852,16 +829,25 @@
     if (done) btnDone.classList.remove("hint");
   }
 
-  btnDone.addEventListener("click", function () {
+  function stampToday(animate, auto) {
     if (isDone(today())) return;
     store.set(key(today(), "done"), "1");
-    stampFx.classList.remove("play");
-    void stampFx.offsetWidth;
-    stampFx.classList.add("play");
+    if (auto) { store.set(key(today(), "done-auto"), "1"); }
+    else { store.del(key(today(), "done-auto")); }
+    if (animate) {
+      stampFx.classList.remove("play");
+      void stampFx.offsetWidth;
+      stampFx.classList.add("play");
+    }
     paintSeal();
     paintWeek();
     paintBadge();
-    try { if (navigator.vibrate) navigator.vibrate(24); } catch (e) {}
+    if (animate) { try { if (navigator.vibrate) navigator.vibrate(24); } catch (e) {} }
+  }
+
+  btnDone.addEventListener("click", function () {
+    if (isDone(today())) return;
+    stampToday(true, false);
   });
 
   /* ── 이번 주 월~일 스탬프 ── */
@@ -936,14 +922,16 @@
 
     var k = ymd(today());
     store.del("pn-rest-" + k + "-done");
+    store.del("pn-rest-" + k + "-done-auto");
     store.del("pn-rest-" + k + "-routine-1");
     store.del("pn-rest-" + k + "-routine-2");
     store.del("pn-rest-" + k + "-routine-3");
     [1, 2, 3, 4, 5].forEach(function (n) { store.del("pn-rest-" + k + "-prog-" + n); });
-    SCALES.forEach(function (s) { store.del(key(today(), s.id)); paintChips(s.id, null); });
     steps.forEach(function (el) { el.classList.remove("on"); el.setAttribute("aria-pressed", "false"); });
     progBtns.forEach(function (el) { el.classList.remove("on"); el.setAttribute("aria-pressed", "false"); });
     paintProgCount();
+    paintTraining();
+    resetTimer();
     paintSeal(); paintWeek(); paintBadge();
   });
 
@@ -965,6 +953,9 @@
   paintSeal();
   paintWeek();
   paintBadge();
+  paintProgCount();
+  paintTraining();
+  syncSealWithTraining(false);
 })();
 </script>
 </body>
