@@ -668,6 +668,29 @@
 
   function stopTicker() { if (ticker) { clearInterval(ticker); ticker = null; } }
 
+  /* ── 완료 알림음: 사용자 클릭 시점에 AudioContext 를 열어 두어야 30분 뒤에도 울린다 ── */
+  var sharedAc = null;
+  function ensureAudio() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!sharedAc) sharedAc = new AC();
+      if (sharedAc.state === "suspended" && sharedAc.resume) sharedAc.resume();
+      return sharedAc;
+    } catch (e) { return null; }
+  }
+  function unlockAudio() {
+    var ac = ensureAudio();
+    if (!ac) return;
+    try {
+      var buf = ac.createBuffer(1, 1, ac.sampleRate);
+      var src = ac.createBufferSource();
+      src.buffer = buf;
+      src.connect(ac.destination);
+      src.start(0);
+    } catch (e) {}
+  }
+
   function finish() {
     stopTicker();
     finished = true;
@@ -677,6 +700,7 @@
     setRunningUI(false);
     chime();
     if (!isDone(today())) $("#btnDone").classList.add("hint");
+    try { if (navigator.vibrate) navigator.vibrate(250); } catch (e) {}
   }
 
   function tick() {
@@ -686,6 +710,7 @@
   }
 
   btnStart.addEventListener("click", function () {
+    unlockAudio();
     if (finished) { remain = TOTAL; finished = false; timeNote.textContent = "두뇌휴식"; paint(); }
     endAt = Date.now() + remain;
     stopTicker();
@@ -711,20 +736,31 @@
   btnReset.addEventListener("click", resetTimer);
 
   function chime() {
+    var ac = ensureAudio();
+    if (!ac) return;
     try {
-      if (!window.AudioContext) return;
-      var ac = new window.AudioContext();
-      var now = ac.currentTime;
-      [660, 880].forEach(function (f, i) {
+      if (ac.state === "suspended" && ac.resume) ac.resume();
+      var NOTES = [784, 988, 1175];   /* G5 · B5 · D6 */
+      var start = ac.currentTime + 0.06;
+      for (var i = 0; i < NOTES.length; i++) {
+        var at = start + i * 0.26;
         var o = ac.createOscillator(), g = ac.createGain();
-        var at = now + i * 0.32;
-        o.type = "sine"; o.frequency.value = f;
-        g.gain.setValueAtTime(0, at);
-        g.gain.linearRampToValueAtTime(0.09, at + 0.05);
+        var h = ac.createOscillator(), hg = ac.createGain();
+        o.type = "sine";
+        o.frequency.value = NOTES[i];
+        h.type = "sine";
+        h.frequency.value = NOTES[i] * 2;
+        g.gain.setValueAtTime(0.0001, at);
+        g.gain.exponentialRampToValueAtTime(0.15, at + 0.03);
         g.gain.exponentialRampToValueAtTime(0.0008, at + 1.1);
+        hg.gain.setValueAtTime(0.0001, at);
+        hg.gain.exponentialRampToValueAtTime(0.04, at + 0.02);
+        hg.gain.exponentialRampToValueAtTime(0.0006, at + 0.5);
         o.connect(g); g.connect(ac.destination);
-        o.start(at); o.stop(at + 1.2);
-      });
+        h.connect(hg); hg.connect(ac.destination);
+        o.start(at); o.stop(at + 1.15);
+        h.start(at); h.stop(at + 0.55);
+      }
     } catch (e) {}
   }
 
