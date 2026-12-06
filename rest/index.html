@@ -295,7 +295,7 @@
     border:1px dashed rgba(201,162,39,.4);
   }
   .seal-btn:active{transform:scale(.975)}
-  .seal-label{font-size:20px;font-weight:700;letter-spacing:-.01em}
+  .seal-label{font-size:20px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
   .seal-sub{font-size:11.5px;color:var(--muted);letter-spacing:.04em}
   .seal-check{display:none;width:30px;height:30px;margin-bottom:2px}
   .seal-btn.is-done{
@@ -822,7 +822,7 @@
     var n = progOnList().length;
     var done = isDone(today());
     if (n > 0 && !done) {
-      stampToday(animate);
+      stampToday(animate, true);
     } else if (n === 0 && done && store.get(key(today(), "done-auto")) === "1") {
       store.del(key(today(), "done"));
       store.del(key(today(), "done-auto"));
@@ -858,7 +858,7 @@
     btnDone.classList.toggle("is-done", done);
     btnDone.setAttribute("aria-pressed", done ? "true" : "false");
     btnDone.setAttribute("aria-disabled", done ? "true" : "false");
-    sealLabel.textContent = done ? "오늘 완료했습니다" : "오늘 완료";
+    sealLabel.textContent = done ? "완료했습니다" : "오늘 완료";
     sealSub.textContent = done ? "내일 또 만나요" : "눌러서 도장 찍기";
     todayChip.textContent = done ? "완료" : "미완료";
     todayChip.classList.toggle("on", done);
