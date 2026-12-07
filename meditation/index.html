@@ -205,10 +205,16 @@
     box-shadow:0 18px 44px -26px rgba(0,0,0,.9);
   }
   .sound-row{
+    position:relative;
     display:flex;align-items:center;gap:14px;width:100%;
     padding:15px 16px;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.06);
     color:var(--text);font-family:inherit;text-align:left;cursor:pointer;transition:background .18s;
   }
+  .rp{
+    position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--gold);
+    border-radius:0 2px 2px 0;opacity:0;transition:width .25s linear,opacity .2s;
+  }
+  .sound-row.active .rp{opacity:.9}
   .sound-row:last-child{border-bottom:0}
   .sound-row:active{background:rgba(255,255,255,.04)}
   .sound-row.active{background:rgba(233,201,127,.055)}
@@ -469,6 +475,7 @@
         </span>
         <span class="tk-dur" data-dur="calm">1:37</span>
         <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="rp" aria-hidden="true"></span>
       </button>
       <button class="sound-row" data-track="night" type="button">
         <span class="tk-btn" aria-hidden="true"></span>
@@ -478,6 +485,7 @@
         </span>
         <span class="tk-dur" data-dur="night">1:29</span>
         <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="rp" aria-hidden="true"></span>
       </button>
     </div>
     <p class="sounds-note">이어폰 볼륨은 작게, 편안한 자세에서 들어 보세요. 두 음원은 반복 재생됩니다.</p>
@@ -594,6 +602,7 @@
   var $ = function(id){ return document.getElementById(id); };
   var audio = $('audio'), chime = $('chime');
   var current = null, fadeRAF = null, userSeeking = false;
+  var ticking = false;
 
   function fmt(s){
     if(!isFinite(s) || s < 0) s = 0;
@@ -666,9 +675,18 @@
     var t = current ? audio.currentTime : 0;
     var d = current ? (isFinite(audio.duration) ? audio.duration : 0) : 0;
 
-    // mini player
+    // mini player: only when the control for the current track is off screen
     var p = $('player');
-    if(current){
+    var anchor = null;
+    if(current === 'guide') anchor = $('heroPlay');
+    else if(current) anchor = document.querySelector('.sound-row[data-track="' + current + '"]');
+    var anchorVisible = false;
+    if(anchor){
+      var ar = anchor.getBoundingClientRect();
+      anchorVisible = (ar.top < window.innerHeight - 90) && (ar.bottom > 70);
+    }
+    var showPlayer = !!current && !anchorVisible;
+    if(showPlayer){
       p.classList.add('show');
       p.setAttribute('aria-hidden','false');
       $('pTitle').textContent = TRACKS[current].title;
@@ -708,6 +726,8 @@
       var btn = row.querySelector('.tk-btn');
       btn.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + (act ? ICON_PAUSE : ICON_PLAY) + '</svg>';
       row.setAttribute('aria-pressed', act ? 'true' : 'false');
+      var rp = row.querySelector('.rp');
+      if(rp) rp.style.width = (current === id && d) ? (t / d * 100) + '%' : '0';
     });
 
     // durations from metadata
@@ -924,6 +944,13 @@
   }
   renderLog();
   updateMoodHint();
+
+  window.addEventListener('scroll', function(){
+    if(ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){ ticking = false; render(); });
+  }, { passive: true });
+  window.addEventListener('resize', function(){ render(); });
 
   render();
   window.addEventListener('pagehide', function(){ try{ audio.pause(); }catch(e){} });
