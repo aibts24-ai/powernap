@@ -385,45 +385,7 @@
         var target = all.find(function(x){ return x.id === id; });
         if (!target) return;
         setDone(id, !isDone(target));
-      
-  var aKo = document.getElementById("audioKo");
-  var aZh = document.getElementById("audioZh");
-  var bKo = document.getElementById("btnKoVoice");
-  var bZh = document.getElementById("btnZhVoice");
-
-  function resetVoiceBtns(){
-    bKo.textContent = "🔊 한국어 음성 (韩语)";
-    bZh.textContent = "🔊 中文语音 (중국어)";
-  }
-  aKo.addEventListener("ended", resetVoiceBtns);
-  aZh.addEventListener("ended", resetVoiceBtns);
-
-  bKo.addEventListener("click", function(){
-    if (!aKo.paused){
-      aKo.pause();
-      aKo.currentTime = 0;
-      resetVoiceBtns();
-    } else {
-      aZh.pause(); aZh.currentTime = 0;
-      resetVoiceBtns();
-      aKo.play();
-      bKo.textContent = "⏹ 정지 (停止)";
-    }
-  });
-  bZh.addEventListener("click", function(){
-    if (!aZh.paused){
-      aZh.pause();
-      aZh.currentTime = 0;
-      resetVoiceBtns();
-    } else {
-      aKo.pause(); aKo.currentTime = 0;
-      resetVoiceBtns();
-      aZh.play();
-      bZh.textContent = "⏹ 停止 (정지)";
-    }
-  });
-
-  render();
+        render();
       });
     });
   }
