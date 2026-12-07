@@ -459,7 +459,26 @@
     if (!btn) return;
     curFilter = btn.getAttribute("data-f");
     document.querySelectorAll(".tab").forEach(function(b){ b.classList.toggle("active", b === btn); });
-  
+    render();
+  });
+
+  document.getElementById("btnAdd").addEventListener("click", function(){
+    var inp = document.getElementById("newTitle");
+    var sel = document.getElementById("newStage").value.split("|");
+    var txt = inp.value.trim();
+    if (!txt) return;
+    var custom = getCustom();
+    var id = "m" + Date.now();
+    custom.push({
+      id: id, stage: sel[0], stageLabel: sel[1],
+      title: txt, sub: "추가 확인 항목", zh: txt, defaultDone: false
+    });
+    saveCustom(custom);
+    setDone(id, false);
+    inp.value = "";
+    render();
+  });
+
   var aKo = document.getElementById("audioKo");
   var aZh = document.getElementById("audioZh");
   var bKo = document.getElementById("btnKoVoice");
