@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0A0818">
+<title>뉴로필링 명상</title>
+<meta name="description" content="뉴로필링 명상 — 오늘의 명언, 3분 호흡 가이드, 뉴로테라피 수면 사운드.">
+<style>
+  :root{
+    --ink:#0A0818;
+    --ink-2:#100D26;
+    --ink-3:#171238;
+    --gold:#E9C97F;
+    --gold-deep:#B8914C;
+    --lav:#B7B0DC;
+    --lav-dim:#8C86AE;
+    --text:#F4F1FB;
+    --line:rgba(255,255,255,.10);
+    --glass:rgba(255,255,255,.045);
+    --serif:'Hahmlet','Nanum Myeongjo','Noto Serif KR',Georgia,serif;
+    --sans:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  html{background:var(--ink);color-scheme:dark}
+  body{
+    font-family:var(--sans);
+    color:var(--text);
+    background:
+      radial-gradient(120% 60% at 50% -10%, #241A57 0%, rgba(36,26,87,0) 60%),
+      radial-gradient(90% 45% at 100% 30%, rgba(62,40,110,.45) 0%, rgba(10,8,24,0) 70%),
+      radial-gradient(80% 40% at 0% 70%, rgba(38,32,92,.40) 0%, rgba(10,8,24,0) 70%),
+      var(--ink);
+    background-attachment:fixed;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+    letter-spacing:-.01em;
+  }
+  .wrap{
+    width:100%;max-width:480px;margin:0 auto;
+    padding:0 20px calc(120px + env(safe-area-inset-bottom));
+  }
+  @media (min-width:760px){
+    .wrap{max-width:520px;padding-left:0;padding-right:0}
+  }
+
+  /* ---------- header ---------- */
+  header.top{
+    display:flex;align-items:center;gap:11px;
+    padding:calc(22px + env(safe-area-inset-top)) 0 18px;
+  }
+  .mark{
+    width:38px;height:38px;border-radius:50%;
+    display:grid;place-items:center;flex:none;
+    background:radial-gradient(circle at 32% 28%, #2E2470, #15102F 72%);
+    border:1px solid rgba(233,201,127,.35);
+    box-shadow:0 0 0 4px rgba(233,201,127,.05), 0 6px 18px rgba(0,0,0,.4);
+  }
+  .mark svg{display:block}
+  .brand-txt{display:flex;flex-direction:column;line-height:1.25}
+  .brand-txt b{font-size:16px;letter-spacing:.01em;font-weight:700}
+  .brand-txt span{font-size:10.5px;color:var(--lav-dim);letter-spacing:.14em;margin-top:2px}
+
+  /* ---------- intro ---------- */
+  .intro{padding:4px 2px 22px}
+  .intro h1{
+    font-family:var(--serif);font-weight:600;
+    font-size:27px;line-height:1.34;margin:0 0 9px;
+    letter-spacing:-.02em;
+  }
+  .intro h1 em{font-style:normal;color:var(--gold)}
+  .intro p{margin:0;font-size:13.5px;color:var(--lav);line-height:1.6}
+
+  /* ---------- section head ---------- */
+  .sec{margin-bottom:34px}
+  .sec-head{display:flex;align-items:center;gap:9px;margin-bottom:13px}
+  .sec-head .num{
+    font-family:var(--sans);font-size:10px;font-weight:700;letter-spacing:.16em;
+    color:var(--gold);border:1px solid rgba(233,201,127,.35);
+    padding:3px 7px;border-radius:20px;line-height:1;
+  }
+  .sec-head h2{
+    margin:0;font-size:15.5px;font-weight:700;letter-spacing:-.01em;
+  }
+  .sec-head .tag{
+    margin-left:auto;font-size:10.5px;color:var(--lav-dim);letter-spacing:.06em;
+  }
+
+  /* ---------- quote ---------- */
+  .quote-card{
+    position:relative;overflow:hidden;
+    border-radius:22px;padding:22px 20px 14px;
+    background:linear-gradient(160deg, rgba(46,36,112,.55), rgba(18,14,44,.85));
+    border:1px solid rgba(255,255,255,.08);
+    box-shadow:0 16px 40px -22px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.06);
+  }
+  .quote-card::before{
+    content:'';position:absolute;inset:-40% -20% auto auto;width:220px;height:220px;
+    background:radial-gradient(circle, rgba(233,201,127,.16), rgba(233,201,127,0) 65%);
+    pointer-events:none;
+  }
+  .qmark{color:rgba(233,201,127,.55);display:block;margin-bottom:8px}
+  .quote-text{
+    font-family:var(--serif);font-size:19px;line-height:1.68;font-weight:500;
+    margin:0 0 12px;letter-spacing:-.015em;
+    transition:opacity .28s ease;
+  }
+  .quote-by{
+    margin:0;font-size:12px;color:var(--gold);letter-spacing:.02em;
+    transition:opacity .28s ease;
+  }
+  .quote-foot{display:flex;align-items:center;gap:10px;margin-top:15px;padding-top:12px;border-top:1px solid var(--line)}
+  .dots{display:flex;gap:5px}
+  .dots i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.18);transition:.2s}
+  .dots i.on{background:var(--gold);width:14px;border-radius:3px}
+  .next-q{
+    margin-left:auto;display:inline-flex;align-items:center;gap:6px;
+    background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--text);
+    font-family:inherit;font-size:12px;font-weight:600;letter-spacing:.01em;
+    padding:8px 14px;border-radius:99px;cursor:pointer;transition:.18s;
+  }
+  .next-q:active{transform:scale(.97);background:rgba(255,255,255,.1)}
+  .next-q svg{opacity:.85}
+
+  /* ---------- hero / 오늘의 명상 ---------- */
+  .hero{
+    position:relative;border-radius:26px;overflow:hidden;
+    aspect-ratio:4/5;
+    background:#151129;
+    box-shadow:0 26px 60px -30px rgba(0,0,0,.95), 0 0 0 1px rgba(255,255,255,.07);
+  }
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;display:block}
+  .hero .shade{
+    position:absolute;inset:0;
+    background:
+      linear-gradient(180deg, rgba(10,8,24,.55) 0%, rgba(10,8,24,0) 26%, rgba(10,8,24,0) 40%, rgba(8,6,20,.72) 72%, rgba(8,6,20,.95) 100%);
+  }
+  .hero-top{position:absolute;top:16px;left:16px;right:16px;display:flex;gap:7px}
+  .chip{
+    font-size:10.5px;font-weight:700;letter-spacing:.1em;color:#0E0A20;
+    background:linear-gradient(135deg,#F4DCA6,#DDB86A);
+    padding:6px 11px;border-radius:99px;line-height:1;
+  }
+  .chip.ghost{
+    color:var(--text);background:rgba(20,14,44,.5);border:1px solid rgba(255,255,255,.22);
+    backdrop-filter:blur(8px);font-weight:600;letter-spacing:.06em;
+  }
+  .hero-body{position:absolute;left:20px;right:24px;bottom:74px}
+  .hero-eyebrow{
+    margin:0 0 8px;font-size:11px;letter-spacing:.18em;color:var(--gold);font-weight:700;
+  }
+  .hero-title{
+    font-family:var(--serif);margin:0;font-weight:600;font-size:25px;line-height:1.42;
+    letter-spacing:-.02em;text-shadow:0 2px 18px rgba(0,0,0,.55);
+  }
+  .hero-by{margin:11px 0 0;font-size:11.5px;color:rgba(255,255,255,.72);letter-spacing:.02em}
+  .hero-play{
+    position:absolute;right:18px;bottom:70px;
+    width:66px;height:66px;border-radius:50%;border:0;cursor:pointer;
+    display:grid;place-items:center;
+    background:linear-gradient(140deg,#F6E2B4,#E0BC72 55%,#C79D51);
+    box-shadow:0 12px 28px -8px rgba(0,0,0,.75), 0 0 0 0 rgba(233,201,127,.55);
+    transition:transform .18s ease, box-shadow .3s ease;
+    color:#1A1230;
+  }
+  .hero-play:active{transform:scale(.94)}
+  .hero-play.playing{animation:pulse 2.6s ease-out infinite}
+  @keyframes pulse{
+    0%{box-shadow:0 12px 28px -8px rgba(0,0,0,.75), 0 0 0 0 rgba(233,201,127,.42)}
+    70%{box-shadow:0 12px 28px -8px rgba(0,0,0,.75), 0 0 0 18px rgba(233,201,127,0)}
+    100%{box-shadow:0 12px 28px -8px rgba(0,0,0,.75), 0 0 0 0 rgba(233,201,127,0)}
+  }
+  .hero-play svg{width:24px;height:24px;margin-left:2px}
+  .hero-play.playing svg{margin-left:0}
+  .hero-timeline{
+    position:absolute;left:20px;right:20px;bottom:26px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .hero-timeline .t{font-size:10.5px;color:rgba(255,255,255,.7);font-variant-numeric:tabular-nums;min-width:30px}
+  .hero-timeline .t.right{text-align:right}
+  .hero-timeline .bar{flex:1}
+
+  input[type=range].bar{
+    -webkit-appearance:none;appearance:none;width:100%;height:16px;background:transparent;cursor:pointer;margin:0;
+  }
+  input[type=range].bar::-webkit-slider-runnable-track{
+    height:3px;border-radius:3px;
+    background:linear-gradient(90deg, var(--gold) var(--p,0%), rgba(255,255,255,.22) var(--p,0%));
+  }
+  input[type=range].bar::-moz-range-track{height:3px;border-radius:3px;background:rgba(255,255,255,.22)}
+  input[type=range].bar::-moz-range-progress{height:3px;border-radius:3px;background:var(--gold)}
+  input[type=range].bar::-webkit-slider-thumb{
+    -webkit-appearance:none;width:11px;height:11px;border-radius:50%;background:#fff;
+    margin-top:-4px;box-shadow:0 1px 6px rgba(0,0,0,.6);
+  }
+  input[type=range].bar::-moz-range-thumb{width:11px;height:11px;border:0;border-radius:50%;background:#fff}
+
+  /* ---------- 뉴로테라피 음원 ---------- */
+  .sounds-card{
+    border-radius:22px;overflow:hidden;
+    background:linear-gradient(165deg, rgba(30,23,70,.75), rgba(15,12,36,.92));
+    border:1px solid rgba(255,255,255,.08);
+    box-shadow:0 18px 44px -26px rgba(0,0,0,.9);
+  }
+  .sound-row{
+    display:flex;align-items:center;gap:14px;width:100%;
+    padding:15px 16px;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.06);
+    color:var(--text);font-family:inherit;text-align:left;cursor:pointer;transition:background .18s;
+  }
+  .sound-row:last-child{border-bottom:0}
+  .sound-row:active{background:rgba(255,255,255,.04)}
+  .sound-row.active{background:rgba(233,201,127,.055)}
+  .tk-btn{
+    width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:var(--text);
+    transition:.18s;
+  }
+  .sound-row.active .tk-btn{
+    background:linear-gradient(140deg,#F6E2B4,#DDB86A);color:#171030;border-color:transparent;
+  }
+  .tk-btn svg{width:15px;height:15px;margin-left:2px}
+  .sound-row.active .tk-btn svg{margin-left:0}
+  .tk-meta{flex:1;min-width:0}
+  .tk-meta b{display:block;font-size:14.5px;font-weight:700;letter-spacing:-.01em}
+  .tk-meta small{display:block;font-size:11.5px;color:var(--lav-dim);margin-top:4px;line-height:1.4}
+  .tk-dur{font-size:11px;color:var(--lav-dim);font-variant-numeric:tabular-nums;flex:none}
+  .eq{display:none;gap:2.5px;align-items:flex-end;height:13px;flex:none}
+  .sound-row.active .eq{display:flex}
+  .sound-row.active .tk-dur{display:none}
+  .eq i{width:2.5px;background:var(--gold);border-radius:2px;animation:eq 1s ease-in-out infinite}
+  .eq i:nth-child(2){animation-delay:.18s}
+  .eq i:nth-child(3){animation-delay:.36s}
+  @keyframes eq{0%,100%{height:4px}50%{height:13px}}
+  .sounds-note{
+    margin:11px 4px 0;font-size:11px;color:var(--lav-dim);line-height:1.6;
+  }
+
+  /* ---------- tools ---------- */
+  .tools{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:26px}
+  .tool{
+    border-radius:20px;padding:16px 15px 15px;text-align:left;
+    background:var(--glass);border:1px solid var(--line);
+    color:var(--text);font-family:inherit;cursor:pointer;transition:.18s;
+    display:flex;flex-direction:column;gap:9px;min-height:104px;
+  }
+  .tool:active{transform:scale(.985);background:rgba(255,255,255,.07)}
+  .tool .ico{font-size:16px;line-height:1}
+  .tool b{font-size:13px;font-weight:700;letter-spacing:-.01em}
+  .tool small{font-size:10.5px;color:var(--lav-dim);line-height:1.45}
+  .tool .mini-line{
+    margin-top:auto;font-size:10px;color:var(--gold);letter-spacing:.02em;
+  }
+
+  /* ---------- footer ---------- */
+  footer{
+    padding:6px 2px 0;border-top:1px solid rgba(255,255,255,.07);
+    margin-top:6px;
+  }
+  footer .brandline{
+    font-size:11px;color:var(--lav);letter-spacing:.02em;line-height:1.7;padding-top:16px;
+  }
+  footer .brandline b{color:rgba(255,255,255,.9);font-weight:600}
+  footer .fine{margin:8px 0 0;font-size:10px;color:rgba(183,176,220,.55);line-height:1.7}
+
+  /* ---------- mini player ---------- */
+  .player{
+    position:fixed;left:0;right:0;bottom:0;z-index:60;
+    padding:0 14px calc(12px + env(safe-area-inset-bottom));
+    transform:translateY(130%);transition:transform .38s cubic-bezier(.22,.9,.28,1);
+    pointer-events:none;
+  }
+  .player.show{transform:translateY(0);pointer-events:auto}
+  .player-in{
+    max-width:480px;margin:0 auto;
+    display:flex;align-items:center;gap:12px;
+    padding:12px 14px;border-radius:20px;
+    background:rgba(22,17,50,.86);
+    border:1px solid rgba(233,201,127,.22);
+    backdrop-filter:blur(18px) saturate(140%);
+    box-shadow:0 18px 44px -16px rgba(0,0,0,.9);
+  }
+  .p-btn{
+    width:40px;height:40px;flex:none;border-radius:50%;border:0;cursor:pointer;
+    display:grid;place-items:center;color:#191031;
+    background:linear-gradient(140deg,#F6E2B4,#DDB86A);
+  }
+  .p-btn svg{width:14px;height:14px}
+  .p-body{flex:1;min-width:0}
+  .p-title{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .p-sub{font-size:10px;color:var(--lav-dim);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .p-bar{margin-top:7px}
+  .p-bar input[type=range].bar::-webkit-slider-runnable-track{height:2px}
+  .p-bar input[type=range].bar::-webkit-slider-thumb{width:9px;height:9px;margin-top:-3.5px}
+  .p-close{
+    width:28px;height:28px;flex:none;border-radius:50%;border:0;cursor:pointer;
+    background:rgba(255,255,255,.07);color:var(--lav);display:grid;place-items:center;font-size:13px;
+  }
+
+  /* ---------- sheet ---------- */
+  .backdrop{
+    position:fixed;inset:0;z-index:80;background:rgba(4,3,12,.62);
+    opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(3px);
+  }
+  .backdrop.show{opacity:1;pointer-events:auto}
+  .sheet{
+    position:fixed;left:0;right:0;bottom:0;z-index:90;
+    transform:translateY(102%);transition:transform .4s cubic-bezier(.22,.9,.28,1);
+    padding:0 0 env(safe-area-inset-bottom);
+  }
+  .sheet.show{transform:translateY(0)}
+  .sheet-in{
+    max-width:480px;margin:0 auto;
+    background:linear-gradient(180deg,#191340,#0E0B24 90%);
+    border-radius:26px 26px 0 0;border:1px solid rgba(255,255,255,.1);border-bottom:0;
+    padding:10px 20px 26px;box-shadow:0 -20px 60px -10px rgba(0,0,0,.9);
+    max-height:88vh;overflow:auto;
+  }
+  .grab{width:38px;height:4px;border-radius:99px;background:rgba(255,255,255,.22);margin:4px auto 16px}
+  .sheet h3{margin:0 0 6px;font-size:17px;font-weight:700;letter-spacing:-.02em}
+  .sheet .lead{margin:0 0 20px;font-size:12px;color:var(--lav-dim);line-height:1.6}
+
+  .clock{font-family:var(--serif);font-size:52px;text-align:center;letter-spacing:.02em;margin:6px 0 20px;font-variant-numeric:tabular-nums}
+  .clock.done{color:var(--gold)}
+  .dur-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:18px}
+  .dur{
+    padding:13px 0;border-radius:14px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;
+    background:rgba(255,255,255,.055);border:1px solid var(--line);color:var(--text);transition:.18s;
+  }
+  .dur.on{background:linear-gradient(140deg,#F6E2B4,#DDB86A);color:#171030;border-color:transparent}
+  .dur.ghost{opacity:.45}
+  .sheet-actions{display:flex;gap:10px}
+  .btn{
+    flex:1;padding:15px 0;border-radius:15px;font-family:inherit;font-size:13.5px;font-weight:700;
+    cursor:pointer;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--text);transition:.18s;
+  }
+  .btn.primary{background:linear-gradient(140deg,#F6E2B4,#DDB86A);color:#171030;border-color:transparent}
+  .btn:active{transform:scale(.985)}
+
+  .moods{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:16px}
+  .mood{
+    padding:13px 4px 11px;border-radius:16px;cursor:pointer;font-family:inherit;
+    background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--text);
+    display:flex;flex-direction:column;align-items:center;gap:6px;transition:.18s;
+  }
+  .mood span{font-size:22px;line-height:1}
+  .mood em{font-style:normal;font-size:10.5px;color:var(--lav)}
+  .mood.on{background:rgba(233,201,127,.14);border-color:rgba(233,201,127,.6)}
+  .mood.on em{color:var(--gold)}
+  #memo{
+    width:100%;min-height:78px;resize:none;border-radius:14px;padding:13px 14px;
+    background:rgba(0,0,0,.28);border:1px solid var(--line);color:var(--text);
+    font-family:inherit;font-size:13px;line-height:1.6;margin-bottom:16px;
+  }
+  #memo::placeholder{color:rgba(183,176,220,.45)}
+  #memo:focus{outline:none;border-color:rgba(233,201,127,.45)}
+  .log-title{display:flex;align-items:center;gap:8px;margin:22px 0 10px;font-size:11px;letter-spacing:.12em;color:var(--lav-dim)}
+  .log-title::after{content:'';flex:1;height:1px;background:var(--line)}
+  .log-list{display:flex;flex-direction:column;gap:8px;max-height:210px;overflow:auto}
+  .log-item{
+    display:flex;gap:10px;padding:11px 13px;border-radius:14px;background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.06);
+  }
+  .log-item .e{font-size:18px;line-height:1.2}
+  .log-item .c{flex:1;min-width:0}
+  .log-item b{font-size:12px;font-weight:600}
+  .log-item .when{font-size:10px;color:var(--lav-dim);margin-left:6px;font-weight:400}
+  .log-item p{margin:4px 0 0;font-size:11.5px;color:var(--lav);line-height:1.5;word-break:break-word}
+  .empty{font-size:11.5px;color:rgba(183,176,220,.5);text-align:center;padding:16px 0}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,14px);
+    background:rgba(233,201,127,.95);color:#171030;font-size:12px;font-weight:700;
+    padding:10px 18px;border-radius:99px;z-index:120;opacity:0;pointer-events:none;
+    transition:.28s ease;white-space:nowrap;box-shadow:0 10px 26px -10px rgba(0,0,0,.8);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <div class="mark" aria-hidden="true">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
+        <path d="M3 13.2c2.1 0 2.6-3.4 3.7-3.4 1.2 0 1.6 5.6 2.8 5.6 1.3 0 1.7-8 3-8 1.2 0 1.6 6.6 2.7 6.6 1 0 1.4-2.6 2.4-2.6 1 0 1.3 1.8 2.4 1.8" stroke="#E9C97F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="brand-txt">
+      <b>뉴로필링 명상</b>
+      <span>NEUROFEELING · NEUROTHERAPY</span>
+    </div>
+  </header>
+
+  <div class="intro">
+    <h1>하루 세 번,<br><em>뇌를 쉬게 하는</em> 시간</h1>
+    <p>오늘의 명언 · 3분 호흡 가이드 · 뉴로테라피 수면 사운드</p>
+  </div>
+
+  <!-- ① 오늘의 명언 -->
+  <section class="sec">
+    <div class="sec-head">
+      <span class="num">01</span>
+      <h2>오늘의 명언</h2>
+      <span class="tag">하루 한 줄</span>
+    </div>
+    <div class="quote-card">
+      <svg class="qmark" width="26" height="20" viewBox="0 0 26 20" fill="none" aria-hidden="true">
+        <path d="M0 20V11.6C0 5.2 3.6 1.2 9.4 0l1.2 2.6C7 4 5 6.3 5 9.2h4.6V20H0Zm15 0V11.6C15 5.2 18.6 1.2 24.4 0L25.6 2.6C22 4 20 6.3 20 9.2h4.6V20H15Z" fill="currentColor"/>
+      </svg>
+      <p class="quote-text" id="quoteText">고통은 상황 때문이 아니라, 상황을 바라보는 생각 때문이다.</p>
+      <p class="quote-by" id="quoteBy">— 마르쿠스 아우렐리우스</p>
+      <div class="quote-foot">
+        <div class="dots" id="quoteDots" aria-hidden="true"></div>
+        <button class="next-q" id="nextQuote" type="button">
+          다음 명언
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ② 오늘의 명상 -->
+  <section class="sec">
+    <div class="sec-head">
+      <span class="num">02</span>
+      <h2>오늘의 명상</h2>
+      <span class="tag">3분 호흡 가이드</span>
+    </div>
+    <article class="hero">
+      <img src="assets/hero.jpg" alt="달빛과 노을이 번지는 산등성이에서 고요히 앉아 호흡하는 모습" width="900" height="1124">
+      <div class="shade"></div>
+      <div class="hero-top">
+        <span class="chip">오늘의 명상</span>
+        <span class="chip ghost">뉴로테라피</span>
+      </div>
+      <div class="hero-body">
+        <p class="hero-eyebrow">3분 호흡 가이드</p>
+        <h2 class="hero-title">남이 아닌<br>나만의 호흡에</h2>
+        <p class="hero-by">안내 · AI뇌인지융합연구원</p>
+      </div>
+      <button class="hero-play" id="heroPlay" type="button" aria-label="3분 호흡 가이드 재생">
+        <svg id="heroIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6c0 .9 1 1.4 1.7.9l10.2-6.8c.7-.4.7-1.4 0-1.8L9.7 4.3C9 3.8 8 4.3 8 5.2Z"/></svg>
+      </button>
+      <div class="hero-timeline">
+        <span class="t" id="heroNow">0:00</span>
+        <input class="bar" id="heroBar" type="range" min="0" max="1000" value="0" step="1" aria-label="호흡 가이드 재생 위치">
+        <span class="t right" id="heroTotal">2:58</span>
+      </div>
+    </article>
+  </section>
+
+  <!-- ③ 수면 사운드 -->
+  <section class="sec">
+    <div class="sec-head">
+      <span class="num">03</span>
+      <h2>수면 사운드</h2>
+      <span class="tag">뉴로테라피 음원</span>
+    </div>
+    <div class="sounds-card">
+      <button class="sound-row" data-track="calm" type="button">
+        <span class="tk-btn" aria-hidden="true"></span>
+        <span class="tk-meta">
+          <b>잔잔한 수면</b>
+          <small>따뜻한 피아노와 패드가 감싸는 이완 사운드</small>
+        </span>
+        <span class="tk-dur" data-dur="calm">1:37</span>
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+      <button class="sound-row" data-track="night" type="button">
+        <span class="tk-btn" aria-hidden="true"></span>
+        <span class="tk-meta">
+          <b>깊은 밤의 고요</b>
+          <small>낮게 깔리는 드론과 은은한 피아노</small>
+        </span>
+        <span class="tk-dur" data-dur="night">1:29</span>
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+    </div>
+    <p class="sounds-note">이어폰 볼륨은 작게, 편안한 자세에서 들어 보세요. 두 음원은 반복 재생됩니다.</p>
+  </section>
+
+  <!-- 작은 도구 -->
+  <section class="tools">
+    <button class="tool" id="timerOpen" type="button">
+      <span class="ico">⏰</span>
+      <b>수면·명상 타이머</b>
+      <small id="timerHint">1분 · 3분 · 10분 · 30분</small>
+      <span class="mini-line">두뇌휴식 루틴 →</span>
+    </button>
+    <button class="tool" id="moodOpen" type="button">
+      <span class="ico">📊</span>
+      <b>감정 기록</b>
+      <small id="moodHint">오늘 기분을 한 줄로</small>
+      <span class="mini-line" id="moodLatest">기록하기 →</span>
+    </button>
+  </section>
+
+  <footer>
+    <div class="brandline">
+      <b>AI뇌인지융합연구원</b> · (주)에이아이브레인솔루션<br>
+      파워냅 뇌건강센터 · 서초구 우면종합상가
+    </div>
+    <p class="fine">
+      본 콘텐츠는 일상 속 이완과 휴식을 돕기 위한 사운드·호흡 안내입니다. 의학적 판단이나 전문 상담을 대신하지 않습니다.
+      몸이 불편하거나 불안이 지속되면 전문가와 상담해 주세요.
+    </p>
+  </footer>
+</div>
+
+<!-- 미니 플레이어 -->
+<div class="player" id="player" aria-hidden="true">
+  <div class="player-in">
+    <button class="p-btn" id="pToggle" type="button" aria-label="재생/일시정지">
+      <svg id="pIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6c0 .9 1 1.4 1.7.9l10.2-6.8c.7-.4.7-1.4 0-1.8L9.7 4.3C9 3.8 8 4.3 8 5.2Z"/></svg>
+    </button>
+    <div class="p-body">
+      <div class="p-title" id="pTitle">3분 호흡 가이드</div>
+      <div class="p-sub" id="pSub">뉴로테라피</div>
+      <div class="p-bar"><input class="bar" id="pBar" type="range" min="0" max="1000" value="0" step="1" aria-label="재생 위치"></div>
+    </div>
+    <button class="p-close" id="pClose" type="button" aria-label="플레이어 닫기">✕</button>
+  </div>
+</div>
+
+<!-- 타이머 -->
+<div class="backdrop" id="backdrop"></div>
+<div class="sheet" id="timerSheet" role="dialog" aria-modal="true" aria-labelledby="timerTitle">
+  <div class="sheet-in">
+    <div class="grab"></div>
+    <h3 id="timerTitle">수면·명상 타이머</h3>
+    <p class="lead">시간을 고르면 조용히 세어 드리고, 끝나면 부드러운 종소리가 울립니다.</p>
+    <div class="dur-row" id="durRow">
+      <button class="dur" data-min="1" type="button">1분</button>
+      <button class="dur" data-min="3" type="button">3분</button>
+      <button class="dur" data-min="10" type="button">10분</button>
+      <button class="dur" data-min="30" type="button">30분</button>
+    </div>
+    <div class="clock" id="clock">00:00</div>
+    <div class="sheet-actions">
+      <button class="btn" id="timerStop" type="button">그만두기</button>
+      <button class="btn primary" id="timerClose" type="button">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 감정 기록 -->
+<div class="sheet" id="moodSheet" role="dialog" aria-modal="true" aria-labelledby="moodTitle">
+  <div class="sheet-in">
+    <div class="grab"></div>
+    <h3 id="moodTitle">오늘의 감정 기록</h3>
+    <p class="lead">지금 기분에 가까운 것을 고르고, 한 줄만 남겨 보세요.</p>
+    <div class="moods" id="moods"></div>
+    <textarea id="memo" maxlength="120" placeholder="오늘 마음에 남은 한 줄 (선택)"></textarea>
+    <div class="sheet-actions">
+      <button class="btn" id="moodClose" type="button">닫기</button>
+      <button class="btn primary" id="moodSave" type="button">저장하기</button>
+    </div>
+    <div class="log-title">최근 기록</div>
+    <div class="log-list" id="logList"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<audio id="audio" preload="metadata" playsinline></audio>
+<audio id="chime" preload="auto" src="assets/chime.mp3"></audio>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------------- data ---------------- */
+  var QUOTES = [
+    { t:'고통은 상황 때문이 아니라, 상황을 바라보는 생각 때문이다.', a:'마르쿠스 아우렐리우스' },
+    { t:'우리가 두려워해야 할 것은 두려움 그 자체뿐이다.', a:'프랭클린 D. 루스벨트' },
+    { t:'행복은 이미 만들어진 것이 아니라, 자신의 행동에서 비롯된다.', a:'달라이 라마' },
+    { t:'우리는 반복하는 행동의 결과다. 그러므로 탁월함은 행동이 아니라 습관이다.', a:'아리스토텔레스' },
+    { t:'모든 시작에는 마법 같은 힘이 깃들어 있다.', a:'헤르만 헤세' },
+    { t:'상처는 빛이 들어오는 자리입니다.', a:'루미' }
+  ];
+
+  var TRACKS = {
+    guide:{ src:'assets/guide.mp3', title:'3분 호흡 가이드', sub:'뉴로테라피 · 호흡 이완', loop:false },
+    calm: { src:'assets/sleep_calm.mp3', title:'잔잔한 수면', sub:'뉴로테라피 · 이완 사운드', loop:true },
+    night:{ src:'assets/sleep_night.mp3', title:'깊은 밤의 고요', sub:'뉴로테라피 · 수면 사운드', loop:true }
+  };
+
+  var ICON_PLAY = '<path d="M8 5.2v13.6c0 .9 1 1.4 1.7.9l10.2-6.8c.7-.4.7-1.4 0-1.8L9.7 4.3C9 3.8 8 4.3 8 5.2Z"/>';
+  var ICON_PAUSE = '<rect x="7" y="5" width="3.6" height="14" rx="1.4"/><rect x="13.4" y="5" width="3.6" height="14" rx="1.4"/>';
+
+  var $ = function(id){ return document.getElementById(id); };
+  var audio = $('audio'), chime = $('chime');
+  var current = null, fadeRAF = null, userSeeking = false;
+
+  function fmt(s){
+    if(!isFinite(s) || s < 0) s = 0;
+    s = Math.round(s);
+    return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0');
+  }
+  function toast(msg){
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ el.classList.remove('show'); }, 1900);
+  }
+
+  /* ---------------- quote ---------------- */
+  var qIndex = 0;
+  var dots = $('quoteDots');
+  QUOTES.forEach(function(_, i){
+    var d = document.createElement('i');
+    if(i === 0) d.className = 'on';
+    dots.appendChild(d);
+  });
+  function dayIndex(){
+    var d = new Date();
+    var n = Math.floor((d - new Date(d.getFullYear(),0,0)) / 86400000);
+    return n % QUOTES.length;
+  }
+  qIndex = dayIndex();
+  function renderQuote(fade){
+    var q = QUOTES[qIndex];
+    var tx = $('quoteText'), by = $('quoteBy');
+    if(fade){
+      tx.style.opacity = 0; by.style.opacity = 0;
+      setTimeout(function(){
+        tx.textContent = q.t; by.textContent = '— ' + q.a;
+        tx.style.opacity = 1; by.style.opacity = 1;
+      }, 180);
+    } else {
+      tx.textContent = q.t; by.textContent = '— ' + q.a;
+    }
+    Array.prototype.forEach.call(dots.children, function(el, i){
+      el.className = (i === qIndex % QUOTES.length) ? 'on' : '';
+    });
+  }
+  renderQuote(false);
+  $('nextQuote').addEventListener('click', function(){
+    qIndex = (qIndex + 1) % QUOTES.length;
+    renderQuote(true);
+  });
+
+  /* ---------------- audio ---------------- */
+  function setRangeFill(el){
+    var v = el.value, max = +el.max || 1000;
+    el.style.setProperty('--p', (v / max * 100) + '%');
+  }
+
+  function fadeTo(target, ms){
+    if(fadeRAF) cancelAnimationFrame(fadeRAF);
+    var start = audio.volume, t0 = performance.now();
+    function step(now){
+      var k = Math.min(1, (now - t0) / ms);
+      audio.volume = Math.max(0, Math.min(1, start + (target - start) * k));
+      if(k < 1) fadeRAF = requestAnimationFrame(step);
+    }
+    fadeRAF = requestAnimationFrame(step);
+  }
+
+  function render(){
+    var playing = current && !audio.paused;
+    var t = current ? audio.currentTime : 0;
+    var d = current ? (isFinite(audio.duration) ? audio.duration : 0) : 0;
+
+    // mini player
+    var p = $('player');
+    if(current){
+      p.classList.add('show');
+      p.setAttribute('aria-hidden','false');
+      $('pTitle').textContent = TRACKS[current].title;
+      $('pSub').textContent = TRACKS[current].sub;
+      $('pIcon').innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
+      var pb = $('pBar');
+      pb.value = d ? Math.round(t / d * 1000) : 0;
+      setRangeFill(pb);
+    } else {
+      p.classList.remove('show');
+      p.setAttribute('aria-hidden','true');
+    }
+
+    // hero
+    var heroBtn = $('heroPlay');
+    var heroPlaying = (current === 'guide') && playing;
+    heroBtn.classList.toggle('playing', !!heroPlaying);
+    $('heroIcon').innerHTML = heroPlaying ? ICON_PAUSE : ICON_PLAY;
+    heroBtn.setAttribute('aria-label', heroPlaying ? '3분 호흡 가이드 일시정지' : '3분 호흡 가이드 재생');
+
+    var guideDur = 0;
+    if(current === 'guide' && isFinite(audio.duration)) guideDur = audio.duration;
+    $('heroTotal').textContent = guideDur ? fmt(guideDur) : '2:58';
+    var hn = (current === 'guide') ? t : 0;
+    $('heroNow').textContent = fmt(hn);
+    var hb = $('heroBar');
+    if(!userSeeking){
+      hb.value = guideDur ? Math.round(hn / guideDur * 1000) : 0;
+      setRangeFill(hb);
+    }
+
+    // rows
+    Array.prototype.forEach.call(document.querySelectorAll('.sound-row'), function(row){
+      var id = row.getAttribute('data-track');
+      var act = (current === id) && playing;
+      row.classList.toggle('active', act);
+      var btn = row.querySelector('.tk-btn');
+      btn.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + (act ? ICON_PAUSE : ICON_PLAY) + '</svg>';
+      row.setAttribute('aria-pressed', act ? 'true' : 'false');
+    });
+
+    // durations from metadata
+    if(current && isFinite(audio.duration)){
+      var dl = document.querySelector('[data-dur="' + current + '"]');
+      if(dl) dl.textContent = fmt(audio.duration);
+    }
+  }
+
+  function playTrack(id){
+    if(current === id){
+      if(audio.paused){ fadeTo(0.9, 700); audio.play().catch(function(){ toast('재생을 시작할 수 없어요'); }); }
+      else { audio.pause(); }
+      return;
+    }
+    current = id;
+    audio.src = TRACKS[id].src;
+    audio.loop = !!TRACKS[id].loop;
+    audio.volume = 0;
+    try { audio.currentTime = 0; } catch(e){}
+    var pr = audio.play();
+    if(pr && pr.catch){
+      pr.then(function(){ fadeTo(0.9, 900); }).catch(function(){
+        current && toast('재생을 시작할 수 없어요');
+      });
+    } else { fadeTo(0.9, 900); }
+  }
+
+  $('heroPlay').addEventListener('click', function(){ playTrack('guide'); });
+  Array.prototype.forEach.call(document.querySelectorAll('.sound-row'), function(row){
+    row.addEventListener('click', function(){ playTrack(row.getAttribute('data-track')); });
+  });
+
+  audio.addEventListener('play', render);
+  audio.addEventListener('pause', function(){ fadeTo(0.9, 1); render(); });
+  audio.addEventListener('timeupdate', render);
+  audio.addEventListener('loadedmetadata', render);
+  audio.addEventListener('ended', function(){
+    if(current && !TRACKS[current].loop){
+      audio.currentTime = 0;
+      render();
+    }
+  });
+
+  $('pToggle').addEventListener('click', function(){
+    if(!current) return;
+    if(audio.paused){ audio.play().catch(function(){}); } else { audio.pause(); }
+  });
+  $('pClose').addEventListener('click', function(){
+    audio.pause();
+    current = null;
+    audio.removeAttribute('src');
+    audio.load();
+    render();
+  });
+
+  function seekFrom(el){
+    if(!current) return;
+    var d = isFinite(audio.duration) ? audio.duration : 0;
+    if(!d) return;
+    audio.currentTime = (+el.value / 1000) * d;
+    render();
+  }
+  $('pBar').addEventListener('input', function(){ seekFrom(this); });
+  $('heroBar').addEventListener('input', function(){ userSeeking = true; seekFrom(this); });
+  ['change','touchend','mouseup'].forEach(function(ev){
+    $('heroBar').addEventListener(ev, function(){ userSeeking = false; });
+  });
+
+  /* ---------------- sheets ---------------- */
+  var sheets = [$('timerSheet'), $('moodSheet')];
+  function openSheet(el){
+    $('backdrop').classList.add('show');
+    el.classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeSheets(){
+    $('backdrop').classList.remove('show');
+    sheets.forEach(function(s){ s.classList.remove('show'); });
+    document.body.style.overflow = '';
+  }
+  $('backdrop').addEventListener('click', closeSheets);
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeSheets(); });
+  $('timerOpen').addEventListener('click', function(){ openSheet($('timerSheet')); });
+  $('moodOpen').addEventListener('click', function(){ openSheet($('moodSheet')); renderLog(); });
+  $('timerClose').addEventListener('click', closeSheets);
+  $('moodClose').addEventListener('click', closeSheets);
+
+  /* ---------------- timer ---------------- */
+  var tRemain = 0, tTotal = 0, tId = null;
+  function paintClock(){
+    var m = Math.floor(Math.max(0,tRemain) / 60), s = Math.max(0,tRemain) % 60;
+    $('clock').textContent = String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+    $('clock').classList.toggle('done', tRemain <= 0 && tTotal > 0);
+  }
+  function timerStop(silent){
+    if(tId) clearInterval(tId);
+    tId = null; tRemain = 0; tTotal = 0;
+    paintClock();
+    Array.prototype.forEach.call(document.querySelectorAll('.dur'), function(b){ b.classList.remove('on','ghost'); });
+    $('timerHint').textContent = '1분 · 3분 · 10분 · 30분';
+    if(!silent) toast('타이머를 멈췄습니다');
+  }
+  function startTimer(min){
+    if(tId) clearInterval(tId);
+    tTotal = min*60; tRemain = tTotal;
+    paintClock();
+    Array.prototype.forEach.call(document.querySelectorAll('.dur'), function(b){
+      b.classList.toggle('on', +b.getAttribute('data-min') === min);
+    });
+    $('timerHint').textContent = min + '분 타이머 진행 중';
+    toast(min + '분 타이머를 시작합니다');
+    tId = setInterval(function(){
+      tRemain--;
+      paintClock();
+      if(tRemain <= 0){
+        clearInterval(tId); tId = null;
+        try { chime.currentTime = 0; chime.volume = 1; chime.play().catch(function(){}); } catch(e){}
+        toast('타이머가 끝났습니다. 천천히 숨을 골라 보세요');
+        $('timerHint').textContent = '타이머 완료';
+      }
+    }, 1000);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.dur'), function(b){
+    b.addEventListener('click', function(){ startTimer(+b.getAttribute('data-min')); });
+  });
+  $('timerStop').addEventListener('click', function(){ timerStop(false); });
+
+  /* ---------------- mood ---------------- */
+  var MOODS = [
+    { e:'😌', l:'편안해요' }, { e:'🙂', l:'좋아요' }, { e:'😐', l:'보통이에요' },
+    { e:'😔', l:'가라앉아요' }, { e:'😣', l:'긴장돼요' }, { e:'😴', l:'지쳐요' }
+  ];
+  var picked = null;
+  var moodWrap = $('moods');
+  MOODS.forEach(function(m, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'mood';
+    b.innerHTML = '<span>' + m.e + '</span><em>' + m.l + '</em>';
+    b.addEventListener('click', function(){
+      picked = i;
+      Array.prototype.forEach.call(moodWrap.children, function(c, j){
+        c.classList.toggle('on', j === i);
+      });
+    });
+    moodWrap.appendChild(b);
+  });
+
+  function store(){
+    try { return window.localStorage; } catch(e){ return null; }
+  }
+  function moodKeys(){
+    var ls = store(); if(!ls) return [];
+    var out = [];
+    for(var i=0;i<ls.length;i++){
+      var k = ls.key(i);
+      if(k && k.indexOf('mood.') === 0) out.push(k);
+    }
+    return out.sort().reverse();
+  }
+  function readEntry(k){
+    try { return JSON.parse(store().getItem(k)); } catch(e){ return null; }
+  }
+  function renderLog(){
+    var list = $('logList');
+    var keys = moodKeys().slice(0, 20);
+    list.innerHTML = '';
+    if(!keys.length){
+      list.innerHTML = '<div class="empty">아직 기록이 없습니다. 오늘의 기분을 남겨 보세요.</div>';
+      return;
+    }
+    keys.forEach(function(k){
+      var d = readEntry(k); if(!d) return;
+      var dt = new Date(d.t);
+      var when = (dt.getMonth()+1) + '.' + String(dt.getDate()).padStart(2,'0') + ' ' +
+                 String(dt.getHours()).padStart(2,'0') + ':' + String(dt.getMinutes()).padStart(2,'0');
+      var item = document.createElement('div');
+      item.className = 'log-item';
+      var note = d.n ? '<p>' + escapeHtml(d.n) + '</p>' : '';
+      item.innerHTML = '<div class="e">' + d.e + '</div><div class="c"><b>' + escapeHtml(d.l) +
+                       '</b><span class="when">' + when + '</span>' + note + '</div>';
+      list.appendChild(item);
+    });
+  }
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  $('moodSave').addEventListener('click', function(){
+    if(picked === null){ toast('지금 기분을 먼저 골라 주세요'); return; }
+    var ls = store();
+    if(!ls){ toast('이 화면에서는 저장할 수 없어요'); return; }
+    var m = MOODS[picked];
+    var now = Date.now();
+    var entry = { e:m.e, l:m.l, n:($('memo').value || '').trim(), t:now };
+    try { ls.setItem('mood.' + now, JSON.stringify(entry)); } catch(e){ toast('저장하지 못했어요'); return; }
+    $('memo').value = '';
+    picked = null;
+    Array.prototype.forEach.call(moodWrap.children, function(c){ c.classList.remove('on'); });
+    renderLog();
+    toast('오늘의 감정을 기록했습니다');
+    updateMoodHint();
+  });
+  function updateMoodHint(){
+    var keys = moodKeys();
+    if(!keys.length){ $('moodHint').textContent = '오늘 기분을 한 줄로'; $('moodLatest').textContent = '기록하기 →'; return; }
+    var d = readEntry(keys[0]);
+    if(d){
+      $('moodHint').textContent = d.e + ' ' + d.l;
+      $('moodLatest').textContent = '기록 ' + keys.length + '개 →';
+    }
+  }
+  renderLog();
+  updateMoodHint();
+
+  render();
+  window.addEventListener('pagehide', function(){ try{ audio.pause(); }catch(e){} });
+})();
+</script>
+</body>
+</html>
