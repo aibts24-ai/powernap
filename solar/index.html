@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>태양광 FRP 워크플로우</title>
+<style>
+  :root{
+    --bg:#FAF6F0;
+    --card:#FFFFFF;
+    --ink:#111827;
+    --ink2:#4B5563;
+    --muted:#6B7280;
+    --navy:#0E2650;
+    --ok:#059669;
+    --ok-bg:#ECFDF5;
+    --wait:#D97706;
+    --wait-bg:#FFFBEB;
+    --todo:#1D4ED8;
+    --todo-bg:#EFF6FF;
+    --line:#E5E7EB;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#0B1120;
+      --card:#111A2E;
+      --ink:#F3F4F6;
+      --ink2:#D1D5DB;
+      --muted:#9CA3AF;
+      --navy:#1E3A70;
+      --ok:#34D399;
+      --ok-bg:rgba(16,185,129,.14);
+      --wait:#FBBF24;
+      --wait-bg:rgba(245,158,11,.14);
+      --todo:#60A5FA;
+      --todo-bg:rgba(59,130,246,.14);
+      --line:#1F2937;
+    }
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{
+    font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.45;
+    padding:14px 14px calc(28px + env(safe-area-inset-bottom));
+  }
+  .wrap{max-width:760px;margin:0 auto}
+  .hero{
+    background:#0E2650;
+    color:#fff;border-radius:16px;padding:18px 18px 16px;
+    box-shadow:0 8px 24px rgba(15,30,61,.16);margin-bottom:14px;
+  }
+  .hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .eyebrow{font-size:11px;letter-spacing:.06em;opacity:.78;font-weight:600;margin-bottom:4px}
+  h1{font-size:clamp(16px,4.6vw,22px);font-weight:700;letter-spacing:-.03em;white-space:nowrap}
+  .badge{
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.24);
+    border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:600;white-space:nowrap;
+  }
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+  .stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:8px 10px}
+  .stat b{display:block;font-size:16px;font-weight:700}
+  .stat span{font-size:11px;opacity:.8}
+  .pbar{height:6px;background:rgba(255,255,255,.18);border-radius:999px;overflow:hidden;margin-top:12px}
+  .pbar i{display:block;height:100%;background:#34D399;border-radius:999px;transition:width .25s ease}
+
+  .tabs{
+    display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;
+    scrollbar-width:none;
+  }
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    border:1px solid var(--line);background:var(--card);color:var(--ink2);
+    border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;
+    cursor:pointer;white-space:nowrap;flex:0 0 auto;
+  }
+  .tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+  .share-bar{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:12px 14px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  }
+  .share-bar p{font-size:13.5px;color:var(--ink2)}
+  .share-bar b{color:var(--ink);display:block;font-size:15px;margin-bottom:2px}
+  .btn-copy{
+    background:#059669;color:#fff;border:none;border-radius:10px;
+    padding:10px 14px;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;
+  }
+  .btn-copy:active{opacity:.85}
+
+  .sec{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:14px;margin-bottom:12px;
+  }
+  .sec-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}
+  .sec-t{font-size:16px;font-weight:700}
+  .pill{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px}
+  .pill.ok{background:var(--ok-bg);color:var(--ok)}
+  .pill.wait{background:var(--wait-bg);color:var(--wait)}
+  .pill.todo{background:var(--todo-bg);color:var(--todo)}
+
+  .item{
+    display:flex;align-items:flex-start;gap:10px;
+    padding:10px 8px;border-top:1px solid var(--line);cursor:pointer;
+    border-radius:8px;transition:background .15s;
+  }
+  .item:first-of-type{border-top:none}
+  .item:active{background:rgba(128,128,128,.08)}
+  .chk{
+    width:22px;height:22px;border-radius:6px;border:2px solid var(--muted);
+    flex:0 0 22px;margin-top:2px;display:flex;align-items:center;justify-content:center;
+    font-size:12px;font-weight:800;color:#fff;transition:all .15s;
+  }
+  .item.done .chk{background:var(--ok);border-color:var(--ok)}
+  .item-b{flex:1;min-width:0}
+  .item-title{font-size:15.5px;font-weight:600;color:var(--ink)}
+  .item.done .item-title{text-decoration:line-through;color:var(--muted)}
+  .item-sub{font-size:13.5px;color:var(--ink2);margin-top:2px}
+  .item-zh{font-size:13px;color:var(--todo);margin-top:3px}
+
+  .add-box{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:12px 14px;margin-bottom:12px;
+  }
+  .add-row{display:flex;gap:8px;margin-top:8px}
+  .add-row input{
+    flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);color:var(--ink);
+    border-radius:10px;padding:9px 11px;font-size:13px;outline:none;
+  }
+  .add-row button{
+    background:var(--navy);color:#fff;border:none;border-radius:10px;
+    padding:0 14px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;
+  }
+  .foot-note{font-size:11.5px;color:var(--muted);text-align:center;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="eyebrow">AI BRAIN SOLUTION · PROJECT WORKFLOW</div>
+        <h1>해수면 태양광 FRP 체크리스트</h1>
+      </div>
+      <span class="badge">업데이트 12/07</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="stDone">0</b><span>완료</span></div>
+      <div class="stat"><b id="stWait">0</b><span>난징 회신 대기</span></div>
+      <div class="stat"><b id="stClient">0</b><span>발주처 확인 필요</span></div>
+    </div>
+    <div id="pMeta" style="font-size:13px;font-weight:600;margin-top:12px;opacity:.92">전체 0건 · 완료 0건</div>
+    <div class="pbar" style="margin-top:6px"><i id="pFill" style="width:0%"></i></div>
+  </header>
+
+  <div class="share-bar" style="flex-direction:column;align-items:stretch;gap:10px;padding:14px 16px">
+    <div style="font-size:15px;font-weight:700;color:var(--ink)">음성 안내 브리핑</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <button class="btn-copy" id="btnKoVoice" type="button" style="background:#0E2650;padding:11px 10px;font-size:14.5px;border-radius:11px">🔊 한국어 음성 (韩语)</button>
+      <button class="btn-copy" id="btnZhVoice" type="button" style="background:#059669;padding:11px 10px;font-size:14.5px;border-radius:11px">🔊 中文语音 (중국어)</button>
+    </div>
+    <audio id="audioKo" src="briefing_ko.mp3" preload="none"></audio>
+    <audio id="audioZh" src="briefing_zh.mp3" preload="none"></audio>
+  </div>
+
+  <div class="share-bar" style="flex-direction:column;align-items:stretch;gap:10px;padding:16px">
+    <div>
+      <b style="font-size:16px;margin-bottom:4px">난징과 함께 보는 공동 체크리스트</b>
+      <p style="font-size:14px">버튼을 누르면 위챗에 보낼 중국어 목록이 펼쳐집니다.</p>
+    </div>
+    <button class="btn-copy" id="btnCopyZh" type="button" style="width:100%;background:#1356B5;padding:12px 16px;font-size:15.5px;border-radius:12px">중국어 보기</button>
+    <pre id="zhBox" style="display:none;margin-top:4px;padding:12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:13.5px;line-height:1.55;white-space:pre-wrap;user-select:text;-webkit-user-select:text;color:var(--ink)"></pre>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-f="all">전체 보기</button>
+    <button class="tab" data-f="wait">난징 대기</button>
+    <button class="tab" data-f="client">발주처 확인</button>
+    <button class="tab" data-f="trip">중국 일정·발주</button>
+    <button class="tab" data-f="done">완료됨</button>
+  </div>
+
+  <div id="board"></div>
+
+  <div class="add-box">
+    <div style="font-size:13px;font-weight:700">새 확인 항목 메모 추가</div>
+    <div class="add-row">
+      <input id="newTitle" type="text" placeholder="예: 소켓 볼트 규격 M16 확인 필요">
+      <button id="btnAdd" type="button">추가</button>
+    </div>
+  </div>
+  <p class="foot-note">항목을 누르면 완료 체크가 저장되며, 난징·발주처 회신에 맞춰 우박사가 계속 업데이트합니다.</p>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var ITEMS = [
+    { id:"c1", stage:"done", stageLabel:"1단계 · 계약 체결", title:"주 기둥 계약서 쌍방 직인 완료", sub:"305×305×20mm 74,304m · EXW USD 117.20/m · 70,000m 금형비 환불 조건", zh:"销售代理协议及附件1双方法人盖章确认", defaultDone:true },
+    { id:"c2", stage:"done", stageLabel:"1단계 · 계약 체결", title:"주 기둥 도면(36.75kg/m) · M30 물성표 수령", sub:"총중량 약 2,731톤 확정 · 회의용 비교 분석 표 정리 완료", zh:"305×305×20mm截面图纸(36.75kg/m)及M30物性表已收悉", defaultDone:true },
+
+    { id:"n1", stage:"wait", stageLabel:"2단계 · 난징(제조사) 회신 대기", title:"305 분할 선적 최소 컨테이너(40HQ) 및 월별 납기", sub:"오늘 오후 난징 신제품 회의 후 회신 예정", zh:"305型材分批发货最小40HQ柜数及月度交货期安排", defaultDone:false },
+    { id:"n2", stage:"wait", stageLabel:"2단계 · 난징(제조사) 회신 대기", title:"추가 부자재(트러스 H-200·150·125·100, 레일 C-200) 기존 금형 유무", sub:"신규 금형비 및 305처럼 면제·환불되는 최소 주문량 기준", zh:"配套型材(H-200/150/125/100及C-200×75×20×3.2)现有模具情况及模具费减免/返还标准", defaultDone:false },
+    { id:"n3", stage:"wait", stageLabel:"2단계 · 난징(제조사) 회신 대기", title:"제품 기본 색상 및 색상별 단가·납기 차이 여부", sub:"오후 5:10 난징 질의에 대한 회신 대기", zh:"贵司常规默认颜色及不同颜色对单价/交期的影响", defaultDone:false },
+
+    { id:"k1", stage:"client", stageLabel:"3단계 · 발주처(한국 측) 확인", title:"소켓(연결구) 상세 도면 확보", sub:"12m가 40HQ에 안 들어가 8m+4m 등 분할 연결용 소켓 치수·모양 도면", zh:"连接套筒(Socket)详细图纸（韩国客户方确认中）", defaultDone:false },
+    { id:"k2", stage:"client", stageLabel:"3단계 · 발주처(한국 측) 확인", title:"하부 가공(타공·샌딩) 위치 도면 확보", sub:"볼트 구멍(타공) 위치·크기 및 표면 거칠게 갈기(샌딩) 구간 도면", zh:"立柱下部打孔及打毛加工位置图纸（韩国客户方确认中）", defaultDone:false },
+    { id:"k3", stage:"client", stageLabel:"3단계 · 발주처(한국 측) 확인", title:"한국 측 기둥 필요 하중 수치 확인", sub:"풍하중·파랑·패널 무게 포함 한국 구조계산 결과(난징은 M30 물성만 제공)", zh:"韩国海上项目立柱受力载荷要求数据（韩国设计方确认中）", defaultDone:false },
+    { id:"k4", stage:"client", stageLabel:"3단계 · 발주처(한국 측) 확인", title:"36.75kg/m (총 약 2,731톤) 기준 부력·운송 반영", sub:"도면 확정 중량(총 약 2,731톤) 기준 선적·하역 물량 반영", zh:"", defaultDone:false },
+    { id:"k5", stage:"client", stageLabel:"3단계 · 발주처(한국 측) 확인", title:"제품 지정 색상 확인 및 추가 부자재 수량 확정", sub:"표준 회색 등 지정 색상 여부 · 트러스 H형강 및 모듈 레일 C형강 필요 수량", zh:"确认指定颜色及配套型材具体采购数量", defaultDone:false },
+
+    { id:"t1", stage:"trip", stageLabel:"4단계 · 중국 방문 일정 및 발주", title:"중국 공장 방문 일정 확정 (약 2주 뒤 목표)", sub:"한국 방문단 일정 확정 후 난징에 정확한 날짜 사전 통지", zh:"中国工厂考察具体日期确认（预计两周后左右）", defaultDone:false },
+    { id:"t2", stage:"trip", stageLabel:"4단계 · 중국 방문 일정 및 발주", title:"방문 전 항공·숙소 및 공장 픽업 일정 조율", sub:"인천→난징 직항 및 난징 공항~양저우 공장 픽업 조율", zh:"确认访厂接机及现场考察日程对接", defaultDone:false },
+    { id:"t3", stage:"trip", stageLabel:"4단계 · 중국 방문 일정 및 발주", title:"공장 실사 · 생산라인 확인 및 12월 내 최종 발주", sub:"현장 실사 확인 후 12월 내 정식 발주 진행", zh:"工厂实地考察确认并推进12月正式下单", defaultDone:false }
+  ];
+
+  var curFilter = "all";
+
+  function isDone(item){
+    var v = localStorage.getItem("wf_done_" + item.id);
+    if (v === "1") return true;
+    if (v === "0") return false;
+    return !!item.defaultDone;
+  }
+  function setDone(id, val){
+    localStorage.setItem("wf_done_" + id, val ? "1" : "0");
+  }
+  function getCustom(){
+    try{ return JSON.parse(localStorage.getItem("wf_custom_list") || "[]"); }catch(e){ return []; }
+  }
+  function saveCustom(arr){
+    localStorage.setItem("wf_custom_list", JSON.stringify(arr));
+  }
+
+  function render(){
+    var custom = getCustom();
+    var all = ITEMS.concat(custom);
+    var doneCnt = 0, waitCnt = 0, clientCnt = 0;
+    all.forEach(function(it){
+      var d = isDone(it);
+      if (d) doneCnt++;
+      else if (it.stage === "wait") waitCnt++;
+      else if (it.stage === "client") clientCnt++;
+    });
+
+    document.getElementById("stDone").textContent = doneCnt;
+    document.getElementById("stWait").textContent = waitCnt;
+    document.getElementById("stClient").textContent = clientCnt;
+    var pct = all.length ? Math.round(doneCnt / all.length * 100) : 0;
+    document.getElementById("pMeta").textContent = "전체 " + all.length + "건 · 완료 " + doneCnt + "건";
+    document.getElementById("pFill").style.width = pct + "%";
+
+    var groups = {};
+    var order = [];
+    all.forEach(function(it){
+      var d = isDone(it);
+      if (curFilter === "done" && !d) return;
+      if (curFilter !== "all" && curFilter !== "done" && it.stage !== curFilter) return;
+      if (!groups[it.stageLabel]){
+        groups[it.stageLabel] = { label:it.stageLabel, stage:it.stage, items:[] };
+        order.push(it.stageLabel);
+      }
+      groups[it.stageLabel].items.push(it);
+    });
+
+    var board = document.getElementById("board");
+    if (!order.length){
+      board.innerHTML = '<div class="sec" style="text-align:center;color:var(--muted);padding:24px">해당하는 항목이 없습니다.</div>';
+      return;
+    }
+
+    var html = "";
+    order.forEach(function(k){
+      var g = groups[k];
+      var pillCls = g.stage === "wait" ? "wait" : (g.stage === "done" ? "ok" : "todo");
+      var pillTxt = g.stage === "wait" ? "회신 대기" : (g.stage === "done" ? "완료" : "진행 체크");
+      html += '<section class="sec">';
+      html += '<div class="sec-h"><h2 class="sec-t">' + esc(g.label) + '</h2><span class="pill ' + pillCls + '">' + pillTxt + '</span></div>';
+      g.items.forEach(function(it){
+        var d = isDone(it);
+        html += '<div class="item' + (d ? ' done' : '') + '" data-id="' + esc(it.id) + '">';
+        html += '<div class="chk">' + (d ? '✓' : '') + '</div>';
+        html += '<div class="item-b"><div class="item-title">' + esc(it.title) + '</div>';
+        if (it.sub) html += '<div class="item-sub">' + esc(it.sub) + '</div>';
+        if (it.zh) html += '<div class="item-zh">中文: ' + esc(it.zh) + '</div>';
+        html += '</div></div>';
+      });
+      html += '</section>';
+    });
+    board.innerHTML = html;
+
+    board.querySelectorAll(".item").forEach(function(el){
+      el.addEventListener("click", function(){
+        var id = el.getAttribute("data-id");
+        var target = all.find(function(x){ return x.id === id; });
+        if (!target) return;
+        setDone(id, !isDone(target));
+      
+  var aKo = document.getElementById("audioKo");
+  var aZh = document.getElementById("audioZh");
+  var bKo = document.getElementById("btnKoVoice");
+  var bZh = document.getElementById("btnZhVoice");
+
+  function resetVoiceBtns(){
+    bKo.textContent = "🔊 한국어 음성 (韩语)";
+    bZh.textContent = "🔊 中文语音 (중국어)";
+  }
+  aKo.addEventListener("ended", resetVoiceBtns);
+  aZh.addEventListener("ended", resetVoiceBtns);
+
+  bKo.addEventListener("click", function(){
+    if (!aKo.paused){
+      aKo.pause();
+      aKo.currentTime = 0;
+      resetVoiceBtns();
+    } else {
+      aZh.pause(); aZh.currentTime = 0;
+      resetVoiceBtns();
+      aKo.play();
+      bKo.textContent = "⏹ 정지 (停止)";
+    }
+  });
+  bZh.addEventListener("click", function(){
+    if (!aZh.paused){
+      aZh.pause();
+      aZh.currentTime = 0;
+      resetVoiceBtns();
+    } else {
+      aKo.pause(); aKo.currentTime = 0;
+      resetVoiceBtns();
+      aZh.play();
+      bZh.textContent = "⏹ 停止 (정지)";
+    }
+  });
+
+  render();
+      });
+    });
+  }
+
+  function esc(s){
+    return String(s).replace(/[&<>"]/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];
+    });
+  }
+
+  document.getElementById("btnCopyZh").addEventListener("click", function(){
+    var box = document.getElementById("zhBox");
+    var btn = document.getElementById("btnCopyZh");
+    if (box.style.display === "block"){
+      box.style.display = "none";
+      btn.textContent = "중국어 보기";
+      return;
+    }
+    var all = ITEMS.concat(getCustom());
+    var lines = ["【海上光伏FRP项目 双方确认清单】"];
+    all.forEach(function(it){
+      if (!it.zh) return;
+      var mark = isDone(it) ? "[已完成]" : "[待确认]";
+      lines.push(mark + " " + it.zh);
+    });
+    box.textContent = lines.join("\n");
+    box.style.display = "block";
+    btn.textContent = "접기";
+  });
+
+  document.getElementById("tabs").addEventListener("click", function(e){
+    var btn = e.target.closest(".tab");
+    if (!btn) return;
+    curFilter = btn.getAttribute("data-f");
+    document.querySelectorAll(".tab").forEach(function(b){ b.classList.toggle("active", b === btn); });
+  
+  var aKo = document.getElementById("audioKo");
+  var aZh = document.getElementById("audioZh");
+  var bKo = document.getElementById("btnKoVoice");
+  var bZh = document.getElementById("btnZhVoice");
+
+  function resetVoiceBtns(){
+    bKo.textContent = "🔊 한국어 음성 (韩语)";
+    bZh.textContent = "🔊 中文语音 (중국어)";
+  }
+  aKo.addEventListener("ended", resetVoiceBtns);
+  aZh.addEventListener("ended", resetVoiceBtns);
+
+  bKo.addEventListener("click", function(){
+    if (!aKo.paused){
+      aKo.pause();
+      aKo.currentTime = 0;
+      resetVoiceBtns();
+    } else {
+      aZh.pause(); aZh.currentTime = 0;
+      resetVoiceBtns();
+      aKo.play();
+      bKo.textContent = "⏹ 정지 (停止)";
+    }
+  });
+  bZh.addEventListener("click", function(){
+    if (!aZh.paused){
+      aZh.pause();
+      aZh.currentTime = 0;
+      resetVoiceBtns();
+    } else {
+      aKo.pause(); aKo.currentTime = 0;
+      resetVoiceBtns();
+      aZh.play();
+      bZh.textContent = "⏹ 停止 (정지)";
+    }
+  });
+
+  render();
+  });
+
+  document.getElementById("btnAdd").addEventListener("click", function(){
+    var inp = document.getElementById("newTitle");
+    var txt = inp.value.trim();
+    if (!txt) return;
+    var custom = getCustom();
+    var id = "m" + Date.now();
+    custom.push({
+      id: id, stage: "client", stageLabel: "3단계 · 발주처(한국 측) 확인",
+      title: txt, sub: "직접 추가한 확인 항목", defaultDone: false
+    });
+    saveCustom(custom);
+    setDone(id, false);
+    inp.value = "";
+  
+  var aKo = document.getElementById("audioKo");
+  var aZh = document.getElementById("audioZh");
+  var bKo = document.getElementById("btnKoVoice");
+  var bZh = document.getElementById("btnZhVoice");
+
+  function resetVoiceBtns(){
+    bKo.textContent = "🔊 한국어 음성 (韩语)";
+    bZh.textContent = "🔊 中文语音 (중국어)";
+  }
+  aKo.addEventListener("ended", resetVoiceBtns);
+  aZh.addEventListener("ended", resetVoiceBtns);
+
+  bKo.addEventListener("click", function(){
+    if (!aKo.paused){
+      aKo.pause();
+      aKo.currentTime = 0;
+      resetVoiceBtns();
+    } else {
+      aZh.pause(); aZh.currentTime = 0;
+      resetVoiceBtns();
+      aKo.play();
+      bKo.textContent = "⏹ 정지 (停止)";
+    }
+  });
+  bZh.addEventListener("click", function(){
+    if (!aZh.paused){
+      aZh.pause();
+      aZh.currentTime = 0;
+      resetVoiceBtns();
+    } else {
+      aKo.pause(); aKo.currentTime = 0;
+      resetVoiceBtns();
+      aZh.play();
+      bZh.textContent = "⏹ 停止 (정지)";
+    }
+  });
+
+  render();
+  });
+
+
+  var aKo = document.getElementById("audioKo");
+  var aZh = document.getElementById("audioZh");
+  var bKo = document.getElementById("btnKoVoice");
+  var bZh = document.getElementById("btnZhVoice");
+
+  function resetVoiceBtns(){
+    bKo.textContent = "🔊 한국어 음성 (韩语)";
+    bZh.textContent = "🔊 中文语音 (중국어)";
+  }
+  aKo.addEventListener("ended", resetVoiceBtns);
+  aZh.addEventListener("ended", resetVoiceBtns);
+
+  bKo.addEventListener("click", function(){
+    if (!aKo.paused){
+      aKo.pause();
+      aKo.currentTime = 0;
+      resetVoiceBtns();
+    } else {
+      aZh.pause(); aZh.currentTime = 0;
+      resetVoiceBtns();
+      aKo.play();
+      bKo.textContent = "⏹ 정지 (停止)";
+    }
+  });
+  bZh.addEventListener("click", function(){
+    if (!aZh.paused){
+      aZh.pause();
+      aZh.currentTime = 0;
+      resetVoiceBtns();
+    } else {
+      aKo.pause(); aKo.currentTime = 0;
+      resetVoiceBtns();
+      aZh.play();
+      bZh.textContent = "⏹ 停止 (정지)";
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
