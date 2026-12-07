@@ -131,6 +131,16 @@
     padding:0 14px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;
   }
   .foot-note{font-size:11.5px;color:var(--muted);text-align:center;margin-top:6px}
+
+  .pcard{border-top:1px solid var(--line);padding:12px 4px}
+  .pcard:first-of-type{border-top:none}
+  .ptag{display:inline-block;font-size:11.5px;font-weight:700;color:var(--todo);background:var(--todo-bg);padding:2px 8px;border-radius:999px;margin-bottom:5px}
+  .pko{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:3px}
+  .pzh{font-size:14px;color:var(--navy);font-weight:600;margin-bottom:2px}
+  .pen{font-size:13px;color:var(--ink2);margin-bottom:8px}
+  .pbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .pbtn{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:9px;padding:8px 4px;font-size:13px;font-weight:700;cursor:pointer}
+  .pbtn.playing{background:#1356B5;color:#fff;border-color:#1356B5}
 </style>
 </head>
 <body>
@@ -177,6 +187,7 @@
     <button class="tab" data-f="client">발주처 확인</button>
     <button class="tab" data-f="trip">중국 일정·발주</button>
     <button class="tab" data-f="done">완료됨</button>
+    <button class="tab" data-f="phrases">🗣️ 현장 회화</button>
   </div>
 
   <div id="board"></div>
@@ -212,6 +223,37 @@
     { id:"t2", stage:"trip", stageLabel:"4단계 · 중국 방문 일정 및 발주", title:"방문 전 항공·숙소 및 공장 픽업 일정 조율", sub:"인천→난징 직항 및 난징 공항~양저우 공장 픽업 조율", zh:"确认访厂接机及现场考察日程对接", defaultDone:false },
     { id:"t3", stage:"trip", stageLabel:"4단계 · 중국 방문 일정 및 발주", title:"공장 실사 · 생산라인 확인 및 12월 내 최종 발주", sub:"현장 실사 확인 후 12월 내 정식 발주 진행", zh:"工厂实地考察确认并推进12月正式下单", defaultDone:false }
   ];
+
+
+  var PHRASES = [
+    { id:1, tag:"1. 인사", ko:"안녕하세요, 한국에서 온 우수미 대표입니다. 만나서 반갑습니다.", zh:"您好，我是来自韩国的禹秀美代表，很高兴见到您。", en:"Hello, I am Sumi Woo from Korea. Nice to meet you." },
+    { id:2, tag:"2. 생산라인", ko:"305×305×20mm H빔 생산 라인을 직접 볼 수 있을까요?", zh:"可以带我们参观一下305×305×20毫米H型材的生产线吗？", en:"Could you show us the production line for the 305×305×20mm H-beam?" },
+    { id:3, tag:"3. 샘플·치수", ko:"완성된 샘플의 두께와 치수를 직접 측정해 볼 수 있나요?", zh:"可以现场测量一下成品样品的厚度和尺寸吗？", en:"May we measure the thickness and dimensions of the finished sample?" },
+    { id:4, tag:"4. 수지·성적서", ko:"비닐에스터 수지 원료와 시험성적서를 확인하고 싶습니다.", zh:"我想确认一下乙烯基酯树脂原料和检测报告。", en:"We would like to check the vinyl ester resin material and test report." },
+    { id:5, tag:"5. 소켓·타공", ko:"12m 연결용 소켓과 하부 타공·샌딩 작업은 어떻게 진행되나요?", zh:"12米连接套筒和下部打孔、打毛加工是如何进行的？", en:"How will the 12m socket joint, bottom drilling, and sanding be processed?" },
+    { id:6, tag:"6. 색상 확인", ko:"기본 생산 색상 샘플을 보여 주세요. 색상별로 납기 차이가 있나요?", zh:"请给我看一下标准颜色的样品，不同颜色交期有区别吗？", en:"Please show us the standard color samples. Does color affect lead time?" },
+    { id:7, tag:"7. 포장·적재", ko:"40HQ 컨테이너에 8m·10m 제품을 어떻게 포장해 적재하나요?", zh:"8米和10米的产品在40尺高柜里是如何打包和装柜的？", en:"How are the 8m and 10m beams packed and loaded into a 40HQ container?" },
+    { id:8, tag:"8. 월별 납기", ko:"첫 선적은 언제 가능하고, 한 달에 몇 컨테이너까지 출하되나요?", zh:"第一批什么时候可以发货？每个月最多可以发几个柜？", en:"When can the first shipment leave, and how many containers per month?" },
+    { id:9, tag:"9. 추가 부자재", ko:"트러스 H형강과 모듈 레일 C형강의 기존 금형과 제작 기간이 궁금합니다.", zh:"请问配套H型钢和C型钢有现有模具吗？制作周期是多久？", en:"Do you have existing molds for the H-beams and C-channels, and what is the lead time?" },
+    { id:10, tag:"10. 마무리 인사", ko:"오늘 친절한 안내 감사합니다. 한국 팀과 확인 후 곧 연락드리겠습니다.", zh:"感谢您今天的热情接待，我们和韩国团队确认后会尽快联系您。", en:"Thank you for your hospitality today. We will follow up with our team." }
+  ];
+
+  var curAudio = null;
+  var curBtn = null;
+  function playPhrase(idx, lang, btn){
+    if (curAudio){ curAudio.pause(); curAudio = null; }
+    if (curBtn){ curBtn.classList.remove("playing"); }
+    if (curBtn === btn){ curBtn = null; return; }
+    var a = new Audio("phrases/p" + idx + "_" + lang + ".mp3");
+    curAudio = a;
+    curBtn = btn;
+    btn.classList.add("playing");
+    a.addEventListener("ended", function(){
+      btn.classList.remove("playing");
+      curBtn = null; curAudio = null;
+    });
+    a.play();
+  }
 
   var curFilter = "all";
 
@@ -263,6 +305,29 @@
     });
 
     var board = document.getElementById("board");
+    if (curFilter === "phrases"){
+      var phHtml = '<section class="sec"><div class="sec-h"><h2 class="sec-t">🗣️ 공장 실사 현장 회화 10선</h2><span class="pill todo">한·중·영 음성</span></div>';
+      PHRASES.forEach(function(p){
+        phHtml += '<div class="pcard">';
+        phHtml += '<span class="ptag">' + esc(p.tag) + '</span>';
+        phHtml += '<div class="pko">' + esc(p.ko) + '</div>';
+        phHtml += '<div class="pzh">' + esc(p.zh) + '</div>';
+        phHtml += '<div class="pen">' + esc(p.en) + '</div>';
+        phHtml += '<div class="pbtns">';
+        phHtml += '<button class="pbtn" data-p="' + p.id + '" data-l="ko">🔊 한국어</button>';
+        phHtml += '<button class="pbtn" data-p="' + p.id + '" data-l="zh">🔊 中文</button>';
+        phHtml += '<button class="pbtn" data-p="' + p.id + '" data-l="en">🔊 English</button>';
+        phHtml += '</div></div>';
+      });
+      phHtml += '</section>';
+      board.innerHTML = phHtml;
+      board.querySelectorAll(".pbtn").forEach(function(b){
+        b.addEventListener("click", function(){
+          playPhrase(b.getAttribute("data-p"), b.getAttribute("data-l"), b);
+        });
+      });
+      return;
+    }
     if (!order.length){
       board.innerHTML = '<div class="sec" style="text-align:center;color:var(--muted);padding:24px">해당하는 항목이 없습니다.</div>';
       return;
@@ -286,7 +351,28 @@
       });
       html += '</section>';
     });
+    if (curFilter === "all"){
+      html += '<section class="sec"><div class="sec-h"><h2 class="sec-t">🗣️ 공장 실사 현장 회화 10선</h2><span class="pill todo">한·중·영 음성</span></div>';
+      PHRASES.forEach(function(p){
+        html += '<div class="pcard">';
+        html += '<span class="ptag">' + esc(p.tag) + '</span>';
+        html += '<div class="pko">' + esc(p.ko) + '</div>';
+        html += '<div class="pzh">' + esc(p.zh) + '</div>';
+        html += '<div class="pen">' + esc(p.en) + '</div>';
+        html += '<div class="pbtns">';
+        html += '<button class="pbtn" data-p="' + p.id + '" data-l="ko">🔊 한국어</button>';
+        html += '<button class="pbtn" data-p="' + p.id + '" data-l="zh">🔊 中文</button>';
+        html += '<button class="pbtn" data-p="' + p.id + '" data-l="en">🔊 English</button>';
+        html += '</div></div>';
+      });
+      html += '</section>';
+    }
     board.innerHTML = html;
+    board.querySelectorAll(".pbtn").forEach(function(b){
+      b.addEventListener("click", function(){
+        playPhrase(b.getAttribute("data-p"), b.getAttribute("data-l"), b);
+      });
+    });
 
     board.querySelectorAll(".item").forEach(function(el){
       el.addEventListener("click", function(){
