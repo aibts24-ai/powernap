@@ -330,6 +330,18 @@
   .clock{font-family:var(--serif);font-size:52px;text-align:center;letter-spacing:.02em;margin:6px 0 20px;font-variant-numeric:tabular-nums}
   .clock.done{color:var(--gold)}
   .dur-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:18px}
+  .routines{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:18px}
+  .routine{
+    padding:13px 6px 11px;border-radius:16px;cursor:pointer;font-family:inherit;text-align:center;
+    background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--text);
+    display:flex;flex-direction:column;align-items:center;gap:3px;transition:.18s;
+  }
+  .routine span{font-size:19px;line-height:1.2}
+  .routine b{font-size:12px;font-weight:700}
+  .routine small{font-size:9.5px;color:var(--lav-dim);line-height:1.35}
+  .routine.on{background:rgba(233,201,127,.14);border-color:rgba(233,201,127,.6)}
+  .routine.on b{color:var(--gold)}
+  .sub-label{font-size:10.5px;letter-spacing:.12em;color:var(--lav-dim);margin:0 0 9px}
   .dur{
     padding:13px 0;border-radius:14px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;
     background:rgba(255,255,255,.055);border:1px solid var(--line);color:var(--text);transition:.18s;
@@ -543,6 +555,19 @@
     <div class="grab"></div>
     <h3 id="timerTitle">수면·명상 타이머</h3>
     <p class="lead">시간을 고르면 조용히 세어 드리고, 끝나면 부드러운 종소리가 울립니다.</p>
+    <p class="sub-label">두뇌휴식 루틴</p>
+    <div class="routines" id="routines">
+      <button class="routine" data-min="1" data-label="아침 1분 호흡" type="button">
+        <span>🌅</span><b>아침 1분</b><small>몸 깨우기</small>
+      </button>
+      <button class="routine" data-min="10" data-label="낮 10분 리셋" type="button">
+        <span>☀️</span><b>낮 10분</b><small>호흡 리셋</small>
+      </button>
+      <button class="routine" data-min="30" data-label="밤 30분 수면" type="button">
+        <span>🌙</span><b>밤 30분</b><small>수면 준비</small>
+      </button>
+    </div>
+    <p class="sub-label">직접 고르기</p>
     <div class="dur-row" id="durRow">
       <button class="dur" data-min="1" type="button">1분</button>
       <button class="dur" data-min="3" type="button">3분</button>
@@ -832,19 +857,22 @@
     if(tId) clearInterval(tId);
     tId = null; tRemain = 0; tTotal = 0;
     paintClock();
-    Array.prototype.forEach.call(document.querySelectorAll('.dur'), function(b){ b.classList.remove('on','ghost'); });
+    Array.prototype.forEach.call(document.querySelectorAll('.dur, .routine'), function(b){ b.classList.remove('on','ghost'); });
     $('timerHint').textContent = '1분 · 3분 · 10분 · 30분';
     if(!silent) toast('타이머를 멈췄습니다');
   }
-  function startTimer(min){
+  function startTimer(min, label){
     if(tId) clearInterval(tId);
     tTotal = min*60; tRemain = tTotal;
     paintClock();
     Array.prototype.forEach.call(document.querySelectorAll('.dur'), function(b){
-      b.classList.toggle('on', +b.getAttribute('data-min') === min);
+      b.classList.toggle('on', !label && +b.getAttribute('data-min') === min);
     });
-    $('timerHint').textContent = min + '분 타이머 진행 중';
-    toast(min + '분 타이머를 시작합니다');
+    Array.prototype.forEach.call(document.querySelectorAll('.routine'), function(b){
+      b.classList.toggle('on', !!label && +b.getAttribute('data-min') === min);
+    });
+    $('timerHint').textContent = (label || (min + '분')) + ' 타이머 진행 중';
+    toast((label || (min + '분')) + ' 타이머를 시작합니다');
     tId = setInterval(function(){
       tRemain--;
       paintClock();
@@ -858,6 +886,11 @@
   }
   Array.prototype.forEach.call(document.querySelectorAll('.dur'), function(b){
     b.addEventListener('click', function(){ startTimer(+b.getAttribute('data-min')); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.routine'), function(b){
+    b.addEventListener('click', function(){
+      startTimer(+b.getAttribute('data-min'), b.getAttribute('data-label'));
+    });
   });
   $('timerStop').addEventListener('click', function(){ timerStop(false); });
 
