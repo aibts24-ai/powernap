@@ -193,9 +193,14 @@
   <div id="board"></div>
 
   <div class="add-box">
-    <div style="font-size:13px;font-weight:700">새 확인 항목 메모 추가</div>
-    <div class="add-row">
-      <input id="newTitle" type="text" placeholder="예: 소켓 볼트 규격 M16 확인 필요">
+    <div style="font-size:14px;font-weight:700;margin-bottom:8px">새 확인 항목 · 리스크 추가</div>
+    <select id="newStage" style="width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:9px 11px;font-size:13.5px;margin-bottom:8px">
+      <option value="wait|2단계 · 난징(제조사) 회신 대기">2단계 · 난징(제조사) 회신 대기</option>
+      <option value="client|3단계 · 발주처(한국 측) 확인">3단계 · 발주처(한국 측) 확인</option>
+      <option value="trip|4단계 · 중국 방문 일정 및 발주">4단계 · 중국 방문 일정 및 발주</option>
+    </select>
+    <div class="add-row" style="margin-top:0">
+      <input id="newTitle" type="text" placeholder="새 확인 항목이나 리스크 메모 입력">
       <button id="btnAdd" type="button">추가</button>
     </div>
   </div>
@@ -497,14 +502,20 @@
 
   document.getElementById("btnAdd").addEventListener("click", function(){
     var inp = document.getElementById("newTitle");
+    var sel = document.getElementById("newStage").value.split("|");
     var txt = inp.value.trim();
     if (!txt) return;
     var custom = getCustom();
     var id = "m" + Date.now();
     custom.push({
-      id: id, stage: "client", stageLabel: "3단계 · 발주처(한국 측) 확인",
-      title: txt, sub: "직접 추가한 확인 항목", defaultDone: false
+      id: id, stage: sel[0], stageLabel: sel[1],
+      title: txt, sub: "추가 확인 항목", zh: txt, defaultDone: false
     });
+    saveCustom(custom);
+    setDone(id, false);
+    inp.value = "";
+    render();
+  });
     saveCustom(custom);
     setDone(id, false);
     inp.value = "";
