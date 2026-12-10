@@ -1,0 +1,41 @@
+{
+  "name": "일원중앙교회 말씀·찬송가 통독방",
+  "short_name": "일원중앙교회 통독",
+  "description": "일원중앙교회 말씀·찬송가 통독방 — 창세기 1장부터 185일 · 하루 구약 5장 · 신약 2장으로 읽는 성경 통독표와 추천 찬송, 통독 전·후 기도",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "/powernap/bible/",
+  "start_url": "/powernap/bible/",
+  "scope": "/powernap/bible/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#FAF7F2",
+  "theme_color": "#0E1F3D",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
