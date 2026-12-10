@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FAF7F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1626" media="(prefers-color-scheme: dark)">
+<title>말씀·찬송가 통독방</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="말씀·찬송가 통독방">
+<meta property="og:title" content="말씀·찬송가 통독방">
+<meta property="og:description" content="창세기 1장부터 185일 · 하루 구약 5장 · 신약 2장">
+<meta property="og:url" content="https://aibts24-ai.github.io/powernap/bible/">
+<meta property="og:image" content="https://aibts24-ai.github.io/powernap/bible/icon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta name="twitter:card" content="summary">
+<meta name="application-name" content="말씀·찬송가 통독방">
+<style>
+:root{
+  --paper:#FAF7F2;
+  --paper-2:#F2EADE;
+  --card:#FFFFFF;
+  --ink:#0E1F3D;
+  --ink-soft:#5C6880;
+  --gold:#B8964C;
+  --gold-text:#8A6A2A;
+  --gold-line:rgba(184,150,76,.45);
+  --line:rgba(14,31,61,.10);
+  --navy:#0E1F3D;
+  --bar:rgba(250,247,242,.94);
+  --shadow:0 14px 30px -22px rgba(14,31,61,.55);
+  --bar-track:rgba(14,31,61,.10);
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#0B1626;
+    --paper-2:#17263E;
+    --card:#12203A;
+    --ink:#F3EFE6;
+    --ink-soft:#A8B4C8;
+    --gold:#D6B36A;
+    --gold-text:#E2C489;
+    --gold-line:rgba(214,179,106,.42);
+    --line:rgba(243,239,230,.13);
+    --navy:#1C3459;
+    --bar:rgba(11,22,38,.94);
+    --shadow:0 14px 30px -22px rgba(0,0,0,.9);
+    --bar-track:rgba(243,239,230,.14);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none !important}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;
+  font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23g)' opacity='0.3'/%3E%3C/svg%3E");
+  opacity:.16;mix-blend-mode:multiply;
+}
+@media (prefers-color-scheme: dark){
+  body::before{opacity:.09;mix-blend-mode:screen}
+}
+.app{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column}
+.wrap{width:100%;max-width:780px;margin:0 auto;padding-left:18px;padding-right:18px}
+
+/* ── header ─────────────────────────────── */
+header.top{padding:24px 0 0}
+.orn{display:flex;align-items:center;gap:9px;color:var(--gold)}
+.orn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.orn i{display:block;height:1px;flex:1;background:linear-gradient(90deg,var(--gold-line),transparent)}
+h1{
+  font-family:"Hahmlet",serif;font-size:23px;font-weight:600;letter-spacing:-.015em;
+  margin:10px 0 5px;line-height:1.3;
+}
+.sub{margin:0;font-size:12px;color:var(--ink-soft);letter-spacing:.02em}
+
+/* ── progress card ──────────────────────── */
+.progress{
+  margin-top:16px;
+  display:grid;grid-template-columns:1fr 1px 1fr;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);overflow:hidden;
+}
+.p-half{padding:13px 15px 15px}
+.p-div{background:var(--line)}
+.p-lbl{display:block;font-size:10.5px;font-weight:600;letter-spacing:.2em;color:var(--gold-text)}
+.p-val{display:block;font-family:"Hahmlet",serif;font-size:25px;font-weight:600;line-height:1.2;margin-top:3px;letter-spacing:-.02em}
+.p-val small{font-family:"Pretendard",sans-serif;font-size:12px;font-weight:400;color:var(--ink-soft);margin-left:1px;letter-spacing:0}
+.bar{height:4px;border-radius:2px;background:var(--bar-track);margin:8px 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:2px;background:linear-gradient(90deg,#C9A75F,var(--gold));transition:width .55s cubic-bezier(.2,.8,.2,1)}
+.p-meta{display:block;font-size:11px;color:var(--ink-soft);letter-spacing:.01em}
+.p-meta b{font-weight:600;color:var(--ink)}
+
+/* ── panels ─────────────────────────────── */
+main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.panel{padding-top:18px;animation:fade .28s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* day nav */
+.daynav{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.navbtn{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;
+  padding:9px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);
+  font:inherit;font-size:12.5px;color:var(--ink-soft);cursor:pointer;
+}
+.navbtn:disabled{opacity:.32}
+.navbtn:active:not(:disabled){background:var(--paper-2)}
+.daymid{
+  flex:1;min-width:0;text-align:center;background:none;border:0;font:inherit;color:inherit;
+  cursor:pointer;padding:2px 0;display:flex;flex-direction:column;align-items:center;gap:1px;
+}
+.d-num{font-family:"Hahmlet",serif;font-size:16.5px;font-weight:600;letter-spacing:-.01em}
+.d-date{font-size:11.5px;color:var(--gold-text);letter-spacing:.03em}
+.d-hint{font-size:10px;color:var(--ink-soft);opacity:.85;margin-top:1px;display:none}
+.daymid.is-away .d-hint{display:block}
+
+/* reading cards */
+.cards{display:flex;flex-direction:column;gap:11px}
+.readcard{
+  position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:20px;
+  width:100%;min-height:138px;padding:17px 17px 15px;
+  border-radius:var(--radius);border:1px solid transparent;
+  text-align:left;font:inherit;cursor:pointer;
+  transition:transform .18s ease,box-shadow .3s ease,background .3s ease;
+}
+.readcard:active{transform:scale(.986)}
+.readcard.ot{
+  background:linear-gradient(158deg,#15305A 0%,#0E1F3D 58%,#0A1830 100%);
+  color:#F8F3E8;border-color:var(--gold-line);
+  box-shadow:0 20px 34px -24px rgba(14,31,61,.95);
+}
+.readcard.ot::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(115% 85% at 104% -10%,rgba(184,150,76,.26),transparent 62%);
+}
+.readcard.nt{background:var(--card);color:var(--ink);border-color:var(--gold-line);box-shadow:var(--shadow)}
+.rc-top{position:relative;z-index:1;display:flex;align-items:center;gap:8px;padding-right:44px}
+.rc-tag{font-size:10.5px;font-weight:600;letter-spacing:.18em;color:var(--gold)}
+.readcard.nt .rc-tag{color:var(--gold-text)}
+.rc-title{
+  position:relative;z-index:1;font-family:"Hahmlet",serif;font-size:21px;font-weight:600;
+  line-height:1.42;letter-spacing:-.02em;word-break:keep-all;
+}
+.rc-state{
+  position:relative;z-index:1;display:flex;align-items:center;gap:6px;
+  font-size:11px;letter-spacing:.03em;opacity:.7;
+}
+.rc-state::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold);opacity:.9}
+.seal{
+  position:absolute;z-index:2;top:13px;right:13px;width:33px;height:33px;border-radius:50%;
+  display:grid;place-items:center;color:transparent;
+  border:1px dashed var(--gold-line);
+  transition:transform .32s cubic-bezier(.2,.9,.3,1.4),background .25s,border-color .25s,color .25s;
+}
+.seal svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .2s}
+.is-done .seal{border-style:solid;border-color:var(--gold);background:var(--gold);color:var(--navy);transform:rotate(-7deg) scale(1.04)}
+.is-done .seal svg{opacity:1}
+.readcard.nt.is-done{background:linear-gradient(160deg,var(--card),var(--paper-2))}
+
+.ntdone{
+  padding:16px;border-radius:var(--radius);border:1px dashed var(--gold-line);
+  background:var(--card);text-align:center;
+}
+.ntdone b{display:block;font-family:"Hahmlet",serif;font-size:15px;color:var(--gold-text);letter-spacing:.02em}
+.ntdone p{margin:5px 0 0;font-size:12.5px;color:var(--ink-soft)}
+
+.dayfoot{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-top:14px;padding:0 3px;font-size:11.5px;color:var(--ink-soft);letter-spacing:.02em;
+}
+.dayfoot b{color:var(--ink);font-weight:600}
+
+/* ── table ──────────────────────────────── */
+.filters{display:flex;gap:8px;margin:2px 0 0}
+.chip{
+  padding:7px 15px;border-radius:999px;border:1px solid var(--line);background:var(--card);
+  color:var(--ink-soft);font:inherit;font-size:12.5px;cursor:pointer;letter-spacing:.01em;
+}
+.chip.is-on{background:var(--navy);color:#F8F3E8;border-color:var(--navy)}
+.sech{
+  display:flex;align-items:baseline;gap:8px;margin:22px 3px 9px;
+  font-family:"Hahmlet",serif;font-size:14.5px;font-weight:600;color:var(--ink);
+}
+.sech span{font-family:"Pretendard",sans-serif;font-size:11px;font-weight:400;color:var(--ink-soft);letter-spacing:.03em}
+.sech i{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.tablecard{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.row{
+  display:flex;align-items:center;gap:11px;width:100%;padding:11px 13px;
+  background:none;border:0;border-bottom:1px solid var(--line);
+  font:inherit;color:inherit;text-align:left;cursor:pointer;
+}
+.row:last-child{border-bottom:0}
+.row:active{background:var(--paper-2)}
+.r-no{flex:0 0 26px;align-self:flex-start;padding-top:2px;text-align:right;font-family:"Hahmlet",serif;font-size:12.5px;color:var(--ink-soft);letter-spacing:0}
+.r-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.r-lbl{font-size:14px;line-height:1.35;letter-spacing:-.01em;word-break:keep-all}
+.r-sub{font-size:10.5px;color:var(--ink-soft);letter-spacing:.03em}
+.r-mark{position:relative;flex:0 0 21px;height:21px;border-radius:50%;border:1px solid var(--line);transition:.2s}
+.row.is-done .r-mark{background:var(--gold);border-color:var(--gold)}
+.row.is-done .r-mark::after{
+  content:"";position:absolute;left:6.5px;top:3.5px;width:5px;height:9.5px;
+  border-right:2px solid var(--navy);border-bottom:2px solid var(--navy);transform:rotate(41deg);
+}
+.row.is-done .r-lbl{color:var(--ink-soft)}
+.row.is-done .r-no{color:var(--gold-text)}
+.note{margin:0;padding:18px 14px;text-align:center;font-size:12.5px;color:var(--ink-soft)}
+
+/* ── hymn ───────────────────────────────── */
+.listen{
+  display:flex;align-items:center;gap:14px;margin-top:2px;padding:15px 16px;
+  border-radius:var(--radius);text-decoration:none;
+  background:linear-gradient(152deg,#15305A,#0E1F3D 70%,#0A1830);
+  color:#F8F3E8;border:1px solid var(--gold-line);
+  box-shadow:0 20px 34px -24px rgba(14,31,61,.95);
+}
+.listen-ico{
+  flex:0 0 42px;height:42px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid var(--gold-line);font-size:17px;background:rgba(184,150,76,.12);
+}
+.listen-body{flex:1;min-width:0}
+.listen-body b{display:block;font-family:"Hahmlet",serif;font-size:15px;font-weight:600;line-height:1.45;letter-spacing:-.01em}
+.listen-body small{display:block;margin-top:3px;font-size:11px;letter-spacing:.06em;color:rgba(248,243,232,.68)}
+.listen-go{flex:0 0 auto;color:var(--gold);font-size:20px;line-height:1}
+.sect{display:flex;align-items:center;gap:8px;margin:26px 3px 2px}
+.sect h2{margin:0;font-family:"Hahmlet",serif;font-size:14.5px;font-weight:600;letter-spacing:-.01em}
+.sect i{flex:1;height:1px;background:linear-gradient(90deg,var(--gold-line),transparent)}
+.hymn{
+  margin-top:11px;padding:15px 16px 14px;border-radius:14px;
+  background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);
+}
+.h-head{display:flex;align-items:center;gap:9px}
+.h-no{
+  flex:0 0 auto;padding:1px 7px;border-radius:6px;border:1px solid var(--gold-line);
+  font-family:"Hahmlet",serif;font-size:11px;color:var(--gold-text);letter-spacing:.04em;
+}
+.h-head h3{margin:0;font-family:"Hahmlet",serif;font-size:15.5px;font-weight:600;line-height:1.4;letter-spacing:-.01em}
+.h-lyric{
+  margin:10px 0 0;font-family:"Hahmlet",serif;font-size:14.5px;line-height:1.9;
+  color:var(--ink);letter-spacing:-.01em;word-break:keep-all;
+}
+.h-lyric .q{color:var(--gold)}
+.h-note{
+  margin:9px 0 0;padding-left:10px;border-left:2px solid var(--gold-line);
+  font-size:12.5px;line-height:1.75;color:var(--ink-soft);
+}
+.ghost{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  margin-top:18px;padding:13px;border-radius:14px;
+  border:1px dashed var(--gold-line);background:transparent;
+  color:var(--gold-text);text-decoration:none;font-size:13px;letter-spacing:.01em;
+}
+
+/* ── prayer ─────────────────────────────── */
+.pagehead{margin:2px 3px 10px}
+.pagehead h2{margin:0;font-family:"Hahmlet",serif;font-size:18px;font-weight:600;letter-spacing:-.01em}
+.pagehead p{margin:4px 0 0;font-size:11.5px;color:var(--ink-soft);letter-spacing:.02em}
+.prayer{
+  margin-top:13px;padding:17px 17px 16px;border-radius:var(--radius);
+  background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);
+}
+.pr-head{display:flex;align-items:baseline;gap:9px;padding-bottom:11px;border-bottom:1px solid var(--line);margin-bottom:13px}
+.pr-no{font-family:"Hahmlet",serif;font-size:10.5px;letter-spacing:.22em;color:var(--gold-text)}
+.pr-head h3{margin:0;font-family:"Hahmlet",serif;font-size:16.5px;font-weight:600;letter-spacing:-.01em}
+.pr-body p{margin:0 0 10px;font-size:14.5px;line-height:1.95;letter-spacing:-.012em;word-break:keep-all}
+.pr-body p:last-child{margin-bottom:0}
+.pr-body p.lead{color:var(--ink)}
+.amen{color:var(--gold-text);font-weight:600;letter-spacing:0}
+.decl{margin:13px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.decl li{
+  padding:11px 13px 12px;border-radius:12px;background:var(--paper-2);
+  border-left:2px solid var(--gold-line);
+}
+.d-kw{display:flex;align-items:baseline;gap:7px;margin-bottom:2px}
+.d-no{font-family:"Hahmlet",serif;font-size:10.5px;color:var(--gold-text);letter-spacing:.1em}
+.d-kw b{font-family:"Hahmlet",serif;font-size:14.5px;font-weight:600;color:var(--gold-text);letter-spacing:.02em}
+.d-tx{display:block;font-size:14px;line-height:1.85;letter-spacing:-.012em;word-break:keep-all}
+
+/* ── tab bar ────────────────────────────── */
+.tabbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:20;
+  background:var(--bar);border-top:1px solid var(--line);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+}
+.tabs{display:flex;max-width:780px;margin:0 auto;padding:5px 6px calc(3px + env(safe-area-inset-bottom))}
+.tab{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:7px 2px 6px;border:0;border-radius:12px;background:none;
+  font:inherit;font-size:10px;letter-spacing:.01em;color:var(--ink-soft);cursor:pointer;
+}
+.tab svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.tab.is-on{color:var(--gold-text)}
+.tab.is-on svg{stroke:var(--gold)}
+.tab:active{background:var(--paper-2)}
+
+/* ── wide ───────────────────────────────── */
+@media (min-width:640px){
+  header.top{padding-top:32px}
+  h1{font-size:26px}
+  .cards{flex-direction:row;align-items:stretch}
+  .readcard{flex:1;min-height:158px}
+  .rc-title{font-size:22px}
+  .hymn{padding:17px 18px}
+  .pr-body p{font-size:15px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <div class="wrap">
+      <div class="orn" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M3.5 5.6c2.6-1 5 0 8.5 1.9 3.5-1.9 5.9-2.9 8.5-1.9v12.6c-2.6-1-5 0-8.5 1.9-3.5-1.9-5.9-2.9-8.5-1.9V5.6Z"/><path d="M12 7.5v12.6"/></svg>
+        <i></i>
+      </div>
+      <h1>말씀·찬송가 통독방</h1>
+      <p class="sub">창세기 1장부터 185일 · 하루 구약 5장 · 신약 2장</p>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <section class="progress" aria-label="통독 진행률">
+      <div class="p-half">
+        <span class="p-lbl">구약</span>
+        <span class="p-val"><span id="otPct">0.6</span><small>%</small></span>
+        <div class="bar"><i id="otBar"></i></div>
+        <span class="p-meta"><b id="otCh">6</b> / 929장</span>
+      </div>
+      <div class="p-div"></div>
+      <div class="p-half">
+        <span class="p-lbl">신약</span>
+        <span class="p-val"><span id="ntPct">0.0</span><small>%</small></span>
+        <div class="bar"><i id="ntBar"></i></div>
+        <span class="p-meta"><b id="ntCh">0</b> / 260장</span>
+      </div>
+    </section>
+  </div>
+
+  <main class="wrap">
+
+    <!-- 1. 오늘의 말씀 -->
+    <section class="panel" id="panel-today">
+      <div class="daynav">
+        <button class="navbtn" type="button" id="prevDay">‹ 이전</button>
+        <button class="daymid" type="button" id="todayBtn" title="오늘로 돌아가기">
+          <span class="d-num" id="dNum">1일차</span>
+          <span class="d-date" id="dDate">12월 7일 (월)</span>
+          <span class="d-hint" id="dHint">탭하면 오늘로</span>
+        </button>
+        <button class="navbtn" type="button" id="nextDay">다음 ›</button>
+      </div>
+
+      <div class="cards">
+        <button class="readcard ot" type="button" id="cardOT" data-key="ot_1">
+          <span class="rc-top"><span class="rc-tag" id="otTag">구약 · 5장</span></span>
+          <span class="rc-title" id="otTitle">창세기 7~11장</span>
+          <span class="rc-state" id="otState">탭하여 완료 표시</span>
+          <span class="seal" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.6l4.3 4.3L19 7.4"/></svg></span>
+        </button>
+
+        <button class="readcard nt" type="button" id="cardNT" data-key="nt_1">
+          <span class="rc-top"><span class="rc-tag" id="ntTag">신약 · 2장</span></span>
+          <span class="rc-title" id="ntTitle">마태복음 1~2장</span>
+          <span class="rc-state" id="ntState">탭하여 완료 표시</span>
+          <span class="seal" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.6l4.3 4.3L19 7.4"/></svg></span>
+        </button>
+
+        <div class="ntdone" id="ntDone" hidden>
+          <b>신약 260장 완독</b>
+          <p>요한계시록 22장까지 마치셨습니다. 수고하셨어요.</p>
+        </div>
+
+        <div class="ntdone" id="ntWait" hidden>
+          <b>신약은 1일차부터</b>
+          <p>12월 7일(월)부터 마태복음 1장으로 시작합니다.</p>
+        </div>
+      </div>
+
+      <div class="dayfoot">
+        <span id="footAmt">구약 5장 · 신약 2장</span>
+        <span id="footDone">7장 중 0장</span>
+      </div>
+    </section>
+
+    <!-- 2. 전체 통독표 -->
+    <section class="panel" id="panel-table" hidden>
+      <div class="pagehead">
+        <h2>전체 통독표</h2>
+        <p>줄을 탭하면 그날이 읽음으로 표시됩니다.</p>
+      </div>
+      <div class="filters">
+        <button class="chip is-on" type="button" data-filter="all">전체</button>
+        <button class="chip" type="button" data-filter="unread">안 읽은 날</button>
+      </div>
+
+      <div class="sech">구약 <span>0일차 + 185일 · 929장</span><i></i></div>
+      <div class="tablecard">
+        <div id="rowsOT"></div>
+        <p class="note" id="noteOT" hidden>구약은 모두 읽으셨습니다.</p>
+      </div>
+
+      <div class="sech">신약 <span>130일 · 260장</span><i></i></div>
+      <div class="tablecard">
+        <div id="rowsNT"></div>
+        <p class="note" id="noteNT" hidden>신약은 모두 읽으셨습니다.</p>
+      </div>
+    </section>
+
+    <!-- 3. 은혜 찬송가 -->
+    <section class="panel" id="panel-hymn" hidden>
+      <div class="pagehead" style="margin-bottom:12px">
+        <h2>은혜 찬송가</h2>
+        <p>인터넷이 없어도 가사는 그대로 읽을 수 있습니다.</p>
+      </div>
+      <a class="listen" href="https://youtu.be/3zQNJFYOJ-g?si=kpHfs5GQ2ZVDsdfQ">
+        <span class="listen-ico" aria-hidden="true">🎧</span>
+        <span class="listen-body">
+          <b>오직 주만 바라보며 · 찬송가 10곡 듣기</b>
+          <small>유튜브 재생목록 열기</small>
+        </span>
+        <span class="listen-go" aria-hidden="true">›</span>
+      </a>
+
+      <div class="sect"><h2>추천 찬송 4곡</h2><i></i></div>
+      <article class="hymn">
+        <div class="h-head"><span class="h-no">310장</span><h3>아 하나님의 은혜로</h3></div>
+        <p class="h-lyric"><span class="q">“</span>아 하나님의 은혜로 이 쓸데없는 자<br>왜 구속하여 주는지 난 알 수 없도다<span class="q">”</span></p>
+        <p class="h-note">왜인지 다 알지 못해도, 나를 아시는 주님을 아는 것으로 충분합니다.</p>
+      </article>
+
+      <article class="hymn">
+        <div class="h-head"><span class="h-no">370장</span><h3>주 안에 있는 나에게</h3></div>
+        <p class="h-lyric"><span class="q">“</span>주 안에 있는 나에게 딴 근심 있으랴<br>십자가 밑에 나아가 내 짐을 풀었네<span class="q">”</span></p>
+        <p class="h-note">무거운 짐은 십자가 밑에 두고, 오늘도 주님만 따라갑니다.</p>
+      </article>
+
+      <article class="hymn">
+        <div class="h-head"><span class="h-no">545장</span><h3>이 눈에 아무 증거 아니 뵈어도</h3></div>
+        <p class="h-lyric"><span class="q">“</span>이 눈에 아무 증거 아니 뵈어도<br>믿음만을 가지고서 늘 걸으며<span class="q">”</span></p>
+        <p class="h-note">눈에 보이는 성과가 없어도 약속 위에 서서 한 걸음씩 걸어갑니다.</p>
+      </article>
+
+      <article class="hymn">
+        <div class="h-head"><span class="h-no">288장</span><h3>예수를 나의 구주 삼고</h3></div>
+        <p class="h-lyric"><span class="q">“</span>예수를 나의 구주 삼고 성령과 피로써 거듭나니<br>이 세상에서 내 영혼이 하늘의 영광 누리도다<span class="q">”</span></p>
+        <p class="h-note">이것이 나의 간증이요, 이것이 나의 찬송입니다.</p>
+      </article>
+
+    </section>
+
+    <!-- 4. 기도 -->
+    <section class="panel" id="panel-pray" hidden>
+      <div class="pagehead">
+        <h2>나의 기도</h2>
+        <p>통독 전에, 통독 후에 — 어느 날이나 그대로 읽으시면 됩니다.</p>
+      </div>
+
+      <article class="prayer">
+        <div class="pr-head"><span class="pr-no">01</span><h3>통독 전 기도</h3></div>
+        <div class="pr-body">
+          <p>사랑의 하나님 아버지,</p>
+          <p>오늘도 바쁘고 치열한 하루를 잘 지나고, 이렇게 주님의 말씀 앞에 앉게 하시니 감사합니다.</p>
+          <p>지친 마음과 생각은 주님께 잠시 내려놓게 하시고, 말씀을 읽는 이 시간 동안 주님의 평안과 지혜로 채워 주세요. 오늘 읽을 말씀 속에서 주님의 뜻을 밝히 깨닫게 하시고, 모든 만남과 사업과 섬김의 자리마다 주님이 친히 앞서 걸어가며 선한 길로 인도해 주세요.</p>
+          <p>몸과 마음의 피로를 어루만져 주시고, 말씀 안에서 새 힘 얻게 해 주세요.</p>
+          <p class="amen">예수님의 이름으로 기도합니다. 아멘.</p>
+        </div>
+      </article>
+
+      <article class="prayer">
+        <div class="pr-head"><span class="pr-no">02</span><h3>통독 후 · 5대 선포기도</h3></div>
+        <div class="pr-body">
+          <p>사랑의 하나님 아버지,</p>
+          <p>오늘도 바쁜 하루를 마치고 주님의 귀한 말씀 앞에 앉게 하시니 감사합니다.</p>
+          <p>말씀을 읽는 이 시간, 주님의 영으로 내 마음을 밝혀 주셔서 오늘 읽은 말씀이 내 영혼에 깊이 새겨지게 하시고, 주님의 뜻과 지혜를 밝히 깨닫게 해 주세요.</p>
+          <p class="lead">이제 주신 말씀의 약속을 붙들고 예수님의 이름으로 담대히 선포합니다.</p>
+
+          <ol class="decl">
+            <li>
+              <span class="d-kw"><span class="d-no">1</span><b>건강</b></span>
+              <span class="d-tx">내 몸의 모든 피로와 아픔은 주님의 빛 앞에 떠나가고, 주님이 주시는 깊은 잠과 회복으로 날마다 강건함을 누립니다.</span>
+            </li>
+            <li>
+              <span class="d-kw"><span class="d-no">2</span><b>성공</b></span>
+              <span class="d-tx">내가 맡은 모든 사업과 연구, 계약 위에 하나님의 지혜와 형통함이 함께하며, AI 전문가로서 날마다 성장해 잠깐의 어려움을 뚫고 선한 열매를 풍성히 거둡니다.</span>
+            </li>
+            <li>
+              <span class="d-kw"><span class="d-no">3</span><b>관계</b></span>
+              <span class="d-tx">내가 만나는 모든 사람들과의 사이에 신뢰와 화평이 흐르며, 귀한 동역자와 돕는 손길들이 적시에 연결됩니다.</span>
+            </li>
+            <li>
+              <span class="d-kw"><span class="d-no">4</span><b>사랑</b></span>
+              <span class="d-tx">내 안에 하나님의 사랑이 먼저 충만히 채워져서, 나 자신을 아끼고 만나는 이들을 진심으로 축복하며 살아갑니다.</span>
+            </li>
+            <li>
+              <span class="d-kw"><span class="d-no">5</span><b>가족</b></span>
+              <span class="d-tx">우리 가족 모두가 주님의 날개 아래 영육이 강건하고, 평안과 감사와 기쁨이 넘치는 복된 가정을 이룹니다.</span>
+            </li>
+          </ol>
+
+          <p class="amen" style="margin-top:13px">이 말씀이 오늘 나의 쉼과 내일의 모든 발걸음 위에 그대로 이루어짐을 믿으며 예수님의 이름으로 기도합니다. 아멘.</p>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <nav class="tabbar">
+    <div class="tabs">
+      <button class="tab is-on" type="button" data-tab="today">
+        <svg viewBox="0 0 24 24"><path d="M3.6 5.9c2.6-1 5.1 0 8.4 1.9 3.3-1.9 5.8-2.9 8.4-1.9v12.2c-2.6-1-5.1 0-8.4 1.9-3.3-1.9-5.8-2.9-8.4-1.9V5.9Z"/><path d="M12 7.8v12.2"/></svg>
+        <span>오늘의 말씀</span>
+      </button>
+      <button class="tab" type="button" data-tab="table">
+        <svg viewBox="0 0 24 24"><path d="M4 6.5h2.2M4 12h2.2M4 17.5h2.2M9.5 6.5H20M9.5 12H20M9.5 17.5H20"/></svg>
+        <span>통독표</span>
+      </button>
+      <button class="tab" type="button" data-tab="hymn">
+        <svg viewBox="0 0 24 24"><path d="M9.5 18.2V6.6l9-2.2v11.4"/><circle cx="6.9" cy="18.4" r="2.6"/><circle cx="15.9" cy="15.9" r="2.6"/></svg>
+        <span>찬송가</span>
+      </button>
+      <button class="tab" type="button" data-tab="pray">
+        <svg viewBox="0 0 24 24"><path d="M12 3.4c1.3 1.7 1.9 2.8 1.9 3.8a1.9 1.9 0 0 1-3.8 0c0-1 .6-2.1 1.9-3.8Z"/><path d="M8.7 10.4h6.6V20a1 1 0 0 1-1 1H9.7a1 1 0 0 1-1-1v-9.6Z"/><path d="M6 13.6v5.1M18 13.6v5.1"/></svg>
+        <span>기도</span>
+      </button>
+    </div>
+  </nav>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var PLAN = {"ot0":{"label":"창세기 1~6장","n":6},"ot":[{"label":"창세기 7~11장","n":5},{"label":"창세기 12~16장","n":5},{"label":"창세기 17~21장","n":5},{"label":"창세기 22~26장","n":5},{"label":"창세기 27~31장","n":5},{"label":"창세기 32~36장","n":5},{"label":"창세기 37~41장","n":5},{"label":"창세기 42~46장","n":5},{"label":"창세기 47~50장, 출애굽기 1장","n":5},{"label":"출애굽기 2~6장","n":5},{"label":"출애굽기 7~11장","n":5},{"label":"출애굽기 12~16장","n":5},{"label":"출애굽기 17~21장","n":5},{"label":"출애굽기 22~26장","n":5},{"label":"출애굽기 27~31장","n":5},{"label":"출애굽기 32~36장","n":5},{"label":"출애굽기 37~40장, 레위기 1장","n":5},{"label":"레위기 2~6장","n":5},{"label":"레위기 7~11장","n":5},{"label":"레위기 12~16장","n":5},{"label":"레위기 17~21장","n":5},{"label":"레위기 22~26장","n":5},{"label":"레위기 27장, 민수기 1~4장","n":5},{"label":"민수기 5~9장","n":5},{"label":"민수기 10~14장","n":5},{"label":"민수기 15~19장","n":5},{"label":"민수기 20~24장","n":5},{"label":"민수기 25~29장","n":5},{"label":"민수기 30~34장","n":5},{"label":"민수기 35~36장, 신명기 1~3장","n":5},{"label":"신명기 4~8장","n":5},{"label":"신명기 9~13장","n":5},{"label":"신명기 14~18장","n":5},{"label":"신명기 19~23장","n":5},{"label":"신명기 24~28장","n":5},{"label":"신명기 29~33장","n":5},{"label":"신명기 34장, 여호수아 1~4장","n":5},{"label":"여호수아 5~9장","n":5},{"label":"여호수아 10~14장","n":5},{"label":"여호수아 15~19장","n":5},{"label":"여호수아 20~24장","n":5},{"label":"사사기 1~5장","n":5},{"label":"사사기 6~10장","n":5},{"label":"사사기 11~15장","n":5},{"label":"사사기 16~20장","n":5},{"label":"사사기 21장, 룻기 1~4장","n":5},{"label":"사무엘상 1~5장","n":5},{"label":"사무엘상 6~10장","n":5},{"label":"사무엘상 11~15장","n":5},{"label":"사무엘상 16~20장","n":5},{"label":"사무엘상 21~25장","n":5},{"label":"사무엘상 26~30장","n":5},{"label":"사무엘상 31장, 사무엘하 1~4장","n":5},{"label":"사무엘하 5~9장","n":5},{"label":"사무엘하 10~14장","n":5},{"label":"사무엘하 15~19장","n":5},{"label":"사무엘하 20~24장","n":5},{"label":"열왕기상 1~5장","n":5},{"label":"열왕기상 6~10장","n":5},{"label":"열왕기상 11~15장","n":5},{"label":"열왕기상 16~20장","n":5},{"label":"열왕기상 21~22장, 열왕기하 1~3장","n":5},{"label":"열왕기하 4~8장","n":5},{"label":"열왕기하 9~13장","n":5},{"label":"열왕기하 14~18장","n":5},{"label":"열왕기하 19~23장","n":5},{"label":"열왕기하 24~25장, 역대상 1~3장","n":5},{"label":"역대상 4~8장","n":5},{"label":"역대상 9~13장","n":5},{"label":"역대상 14~18장","n":5},{"label":"역대상 19~23장","n":5},{"label":"역대상 24~28장","n":5},{"label":"역대상 29장, 역대하 1~4장","n":5},{"label":"역대하 5~9장","n":5},{"label":"역대하 10~14장","n":5},{"label":"역대하 15~19장","n":5},{"label":"역대하 20~24장","n":5},{"label":"역대하 25~29장","n":5},{"label":"역대하 30~34장","n":5},{"label":"역대하 35~36장, 에스라 1~3장","n":5},{"label":"에스라 4~8장","n":5},{"label":"에스라 9~10장, 느헤미야 1~3장","n":5},{"label":"느헤미야 4~8장","n":5},{"label":"느헤미야 9~13장","n":5},{"label":"에스더 1~5장","n":5},{"label":"에스더 6~10장","n":5},{"label":"욥기 1~5장","n":5},{"label":"욥기 6~10장","n":5},{"label":"욥기 11~15장","n":5},{"label":"욥기 16~20장","n":5},{"label":"욥기 21~25장","n":5},{"label":"욥기 26~30장","n":5},{"label":"욥기 31~35장","n":5},{"label":"욥기 36~40장","n":5},{"label":"욥기 41~42장, 시편 1~3장","n":5},{"label":"시편 4~8장","n":5},{"label":"시편 9~13장","n":5},{"label":"시편 14~18장","n":5},{"label":"시편 19~23장","n":5},{"label":"시편 24~28장","n":5},{"label":"시편 29~33장","n":5},{"label":"시편 34~38장","n":5},{"label":"시편 39~43장","n":5},{"label":"시편 44~48장","n":5},{"label":"시편 49~53장","n":5},{"label":"시편 54~58장","n":5},{"label":"시편 59~63장","n":5},{"label":"시편 64~68장","n":5},{"label":"시편 69~73장","n":5},{"label":"시편 74~78장","n":5},{"label":"시편 79~83장","n":5},{"label":"시편 84~88장","n":5},{"label":"시편 89~93장","n":5},{"label":"시편 94~98장","n":5},{"label":"시편 99~103장","n":5},{"label":"시편 104~108장","n":5},{"label":"시편 109~113장","n":5},{"label":"시편 114~118장","n":5},{"label":"시편 119~123장","n":5},{"label":"시편 124~128장","n":5},{"label":"시편 129~133장","n":5},{"label":"시편 134~138장","n":5},{"label":"시편 139~143장","n":5},{"label":"시편 144~148장","n":5},{"label":"시편 149~150장, 잠언 1~3장","n":5},{"label":"잠언 4~8장","n":5},{"label":"잠언 9~13장","n":5},{"label":"잠언 14~18장","n":5},{"label":"잠언 19~23장","n":5},{"label":"잠언 24~28장","n":5},{"label":"잠언 29~31장, 전도서 1~2장","n":5},{"label":"전도서 3~7장","n":5},{"label":"전도서 8~12장","n":5},{"label":"아가 1~5장","n":5},{"label":"아가 6~8장, 이사야 1~2장","n":5},{"label":"이사야 3~7장","n":5},{"label":"이사야 8~12장","n":5},{"label":"이사야 13~17장","n":5},{"label":"이사야 18~22장","n":5},{"label":"이사야 23~27장","n":5},{"label":"이사야 28~32장","n":5},{"label":"이사야 33~37장","n":5},{"label":"이사야 38~42장","n":5},{"label":"이사야 43~47장","n":5},{"label":"이사야 48~52장","n":5},{"label":"이사야 53~57장","n":5},{"label":"이사야 58~62장","n":5},{"label":"이사야 63~66장, 예레미야 1장","n":5},{"label":"예레미야 2~6장","n":5},{"label":"예레미야 7~11장","n":5},{"label":"예레미야 12~16장","n":5},{"label":"예레미야 17~21장","n":5},{"label":"예레미야 22~26장","n":5},{"label":"예레미야 27~31장","n":5},{"label":"예레미야 32~36장","n":5},{"label":"예레미야 37~41장","n":5},{"label":"예레미야 42~46장","n":5},{"label":"예레미야 47~51장","n":5},{"label":"예레미야 52장, 예레미야애가 1~4장","n":5},{"label":"예레미야애가 5장, 에스겔 1~4장","n":5},{"label":"에스겔 5~9장","n":5},{"label":"에스겔 10~14장","n":5},{"label":"에스겔 15~19장","n":5},{"label":"에스겔 20~24장","n":5},{"label":"에스겔 25~29장","n":5},{"label":"에스겔 30~34장","n":5},{"label":"에스겔 35~39장","n":5},{"label":"에스겔 40~44장","n":5},{"label":"에스겔 45~48장, 다니엘 1장","n":5},{"label":"다니엘 2~6장","n":5},{"label":"다니엘 7~11장","n":5},{"label":"다니엘 12장, 호세아 1~4장","n":5},{"label":"호세아 5~9장","n":5},{"label":"호세아 10~14장","n":5},{"label":"요엘 1~3장, 아모스 1~2장","n":5},{"label":"아모스 3~7장","n":5},{"label":"아모스 8~9장, 오바댜 1장, 요나 1~2장","n":5},{"label":"요나 3~4장, 미가 1~3장","n":5},{"label":"미가 4~7장, 나훔 1장","n":5},{"label":"나훔 2~3장, 하박국 1~3장","n":5},{"label":"스바냐 1~3장, 학개 1~2장","n":5},{"label":"스가랴 1~5장","n":5},{"label":"스가랴 6~10장","n":5},{"label":"스가랴 11~14장, 말라기 1장","n":5},{"label":"말라기 2~4장","n":3}],"nt":[{"label":"마태복음 1~2장","n":2},{"label":"마태복음 3~4장","n":2},{"label":"마태복음 5~6장","n":2},{"label":"마태복음 7~8장","n":2},{"label":"마태복음 9~10장","n":2},{"label":"마태복음 11~12장","n":2},{"label":"마태복음 13~14장","n":2},{"label":"마태복음 15~16장","n":2},{"label":"마태복음 17~18장","n":2},{"label":"마태복음 19~20장","n":2},{"label":"마태복음 21~22장","n":2},{"label":"마태복음 23~24장","n":2},{"label":"마태복음 25~26장","n":2},{"label":"마태복음 27~28장","n":2},{"label":"마가복음 1~2장","n":2},{"label":"마가복음 3~4장","n":2},{"label":"마가복음 5~6장","n":2},{"label":"마가복음 7~8장","n":2},{"label":"마가복음 9~10장","n":2},{"label":"마가복음 11~12장","n":2},{"label":"마가복음 13~14장","n":2},{"label":"마가복음 15~16장","n":2},{"label":"누가복음 1~2장","n":2},{"label":"누가복음 3~4장","n":2},{"label":"누가복음 5~6장","n":2},{"label":"누가복음 7~8장","n":2},{"label":"누가복음 9~10장","n":2},{"label":"누가복음 11~12장","n":2},{"label":"누가복음 13~14장","n":2},{"label":"누가복음 15~16장","n":2},{"label":"누가복음 17~18장","n":2},{"label":"누가복음 19~20장","n":2},{"label":"누가복음 21~22장","n":2},{"label":"누가복음 23~24장","n":2},{"label":"요한복음 1~2장","n":2},{"label":"요한복음 3~4장","n":2},{"label":"요한복음 5~6장","n":2},{"label":"요한복음 7~8장","n":2},{"label":"요한복음 9~10장","n":2},{"label":"요한복음 11~12장","n":2},{"label":"요한복음 13~14장","n":2},{"label":"요한복음 15~16장","n":2},{"label":"요한복음 17~18장","n":2},{"label":"요한복음 19~20장","n":2},{"label":"요한복음 21장, 사도행전 1장","n":2},{"label":"사도행전 2~3장","n":2},{"label":"사도행전 4~5장","n":2},{"label":"사도행전 6~7장","n":2},{"label":"사도행전 8~9장","n":2},{"label":"사도행전 10~11장","n":2},{"label":"사도행전 12~13장","n":2},{"label":"사도행전 14~15장","n":2},{"label":"사도행전 16~17장","n":2},{"label":"사도행전 18~19장","n":2},{"label":"사도행전 20~21장","n":2},{"label":"사도행전 22~23장","n":2},{"label":"사도행전 24~25장","n":2},{"label":"사도행전 26~27장","n":2},{"label":"사도행전 28장, 로마서 1장","n":2},{"label":"로마서 2~3장","n":2},{"label":"로마서 4~5장","n":2},{"label":"로마서 6~7장","n":2},{"label":"로마서 8~9장","n":2},{"label":"로마서 10~11장","n":2},{"label":"로마서 12~13장","n":2},{"label":"로마서 14~15장","n":2},{"label":"로마서 16장, 고린도전서 1장","n":2},{"label":"고린도전서 2~3장","n":2},{"label":"고린도전서 4~5장","n":2},{"label":"고린도전서 6~7장","n":2},{"label":"고린도전서 8~9장","n":2},{"label":"고린도전서 10~11장","n":2},{"label":"고린도전서 12~13장","n":2},{"label":"고린도전서 14~15장","n":2},{"label":"고린도전서 16장, 고린도후서 1장","n":2},{"label":"고린도후서 2~3장","n":2},{"label":"고린도후서 4~5장","n":2},{"label":"고린도후서 6~7장","n":2},{"label":"고린도후서 8~9장","n":2},{"label":"고린도후서 10~11장","n":2},{"label":"고린도후서 12~13장","n":2},{"label":"갈라디아서 1~2장","n":2},{"label":"갈라디아서 3~4장","n":2},{"label":"갈라디아서 5~6장","n":2},{"label":"에베소서 1~2장","n":2},{"label":"에베소서 3~4장","n":2},{"label":"에베소서 5~6장","n":2},{"label":"빌립보서 1~2장","n":2},{"label":"빌립보서 3~4장","n":2},{"label":"골로새서 1~2장","n":2},{"label":"골로새서 3~4장","n":2},{"label":"데살로니가전서 1~2장","n":2},{"label":"데살로니가전서 3~4장","n":2},{"label":"데살로니가전서 5장, 데살로니가후서 1장","n":2},{"label":"데살로니가후서 2~3장","n":2},{"label":"디모데전서 1~2장","n":2},{"label":"디모데전서 3~4장","n":2},{"label":"디모데전서 5~6장","n":2},{"label":"디모데후서 1~2장","n":2},{"label":"디모데후서 3~4장","n":2},{"label":"디도서 1~2장","n":2},{"label":"디도서 3장, 빌레몬서 1장","n":2},{"label":"히브리서 1~2장","n":2},{"label":"히브리서 3~4장","n":2},{"label":"히브리서 5~6장","n":2},{"label":"히브리서 7~8장","n":2},{"label":"히브리서 9~10장","n":2},{"label":"히브리서 11~12장","n":2},{"label":"히브리서 13장, 야고보서 1장","n":2},{"label":"야고보서 2~3장","n":2},{"label":"야고보서 4~5장","n":2},{"label":"베드로전서 1~2장","n":2},{"label":"베드로전서 3~4장","n":2},{"label":"베드로전서 5장, 베드로후서 1장","n":2},{"label":"베드로후서 2~3장","n":2},{"label":"요한일서 1~2장","n":2},{"label":"요한일서 3~4장","n":2},{"label":"요한일서 5장, 요한이서 1장","n":2},{"label":"요한삼서 1장, 유다서 1장","n":2},{"label":"요한계시록 1~2장","n":2},{"label":"요한계시록 3~4장","n":2},{"label":"요한계시록 5~6장","n":2},{"label":"요한계시록 7~8장","n":2},{"label":"요한계시록 9~10장","n":2},{"label":"요한계시록 11~12장","n":2},{"label":"요한계시록 13~14장","n":2},{"label":"요한계시록 15~16장","n":2},{"label":"요한계시록 17~18장","n":2},{"label":"요한계시록 19~20장","n":2},{"label":"요한계시록 21~22장","n":2}]};
+
+  var START = [2026, 12, 7];   // 1일차 = 2026-12-07 / 0일차 = 2026-12-06
+  var OT_TOTAL = 929, NT_TOTAL = 260;
+  var OT_DAYS = PLAN.ot.length, NT_DAYS = PLAN.nt.length;
+  var DAY0 = PLAN.ot0;                        // 0일차: 창세기 1~6장 (이미 읽은 분량)
+  var DEFAULTS = { "ot_0": "1" };             // 키가 아직 없을 때만 0일차는 완료로 보임
+  function otDay(n){ return n === 0 ? DAY0 : PLAN.ot[n - 1]; }
+  function ntDay(n){ return (n >= 1 && n <= NT_DAYS) ? PLAN.nt[n - 1] : null; }
+  var WD = "일월화수목금토";
+
+  /* ---- 저장값 (키 하나에 하루씩) ---- */
+  var fallback = {};
+  function getVal(k){
+    try {
+      var v = localStorage.getItem(k);
+      return v === null ? (fallback[k] || null) : v;
+    } catch (e) { return fallback[k] || null; }
+  }
+  function setVal(k, v){
+    if (v === null) delete fallback[k]; else fallback[k] = v;
+    try {
+      if (v === null) localStorage.removeItem(k);
+      else localStorage.setItem(k, v);
+    } catch (e) {}
+  }
+  function keyOn(k){
+    var i = k.lastIndexOf('_'), v = getVal(k);
+    if (v === null) return DEFAULTS[k] === "1";
+    return v === "1";
+  }
+  function isOn(type, n){ return keyOn(type + '_' + n); }
+
+  /* ---- 날짜 ---- */
+  function kstNow(){
+    var n = new Date();
+    return new Date(n.getTime() + (n.getTimezoneOffset() + 540) * 60000);
+  }
+  function startUTC(){ return Date.UTC(START[0], START[1] - 1, START[2]); }
+  function todayDay(){
+    var n = kstNow();
+    var t = Date.UTC(n.getFullYear(), n.getMonth(), n.getDate());
+    var d = Math.floor((t - startUTC()) / 864e5) + 1;
+    return Math.min(OT_DAYS, Math.max(0, d));
+  }
+  function dateOf(n){
+    var dt = new Date(startUTC() + (n - 1) * 864e5);
+    return { m: dt.getUTCMonth() + 1, d: dt.getUTCDate(), wd: WD[dt.getUTCDay()] };
+  }
+  function dLong(n){
+    var x = dateOf(n);
+    return x.m + "월 " + x.d + "일 (" + x.wd + ")";
+  }
+  function dShort(n){
+    var x = dateOf(n);
+    return (x.m < 10 ? "0" + x.m : x.m) + "/" + (x.d < 10 ? "0" + x.d : x.d);
+  }
+
+  function $(id){ return document.getElementById(id); }
+
+  /* ---- 진행률 ---- */
+  function chapters(){
+    var ot = 0, nt = 0, i;
+    for (i = 0; i <= OT_DAYS; i++) if (isOn("ot", i)) ot += otDay(i).n;
+    for (i = 1; i <= NT_DAYS; i++) if (isOn("nt", i)) nt += PLAN.nt[i - 1].n;
+    return { ot: ot, nt: nt };
+  }
+
+  /* ---- 통독표 만들기 ---- */
+  function makeRow(type, n, d){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "row";
+    b.setAttribute("data-key", type + "_" + n);
+    b.setAttribute("data-type", type);
+    b.innerHTML =
+      '<span class="r-no">' + n + "</span>" +
+      '<span class="r-body"><span class="r-lbl">' + d.label + "</span>" +
+      '<span class="r-sub">' + dShort(n) + " · " + d.n + "장</span></span>" +
+      '<span class="r-mark" aria-hidden="true"></span>';
+    b.addEventListener("click", function(){ toggle(type, n); });
+    return b;
+  }
+  function buildTable(){
+    var otBox = $("rowsOT"), ntBox = $("rowsNT"), i, frag;
+    frag = document.createDocumentFragment();
+    for (i = 0; i <= OT_DAYS; i++) frag.appendChild(makeRow("ot", i, otDay(i)));
+    otBox.appendChild(frag);
+    frag = document.createDocumentFragment();
+    for (i = 1; i <= NT_DAYS; i++) frag.appendChild(makeRow("nt", i, PLAN.nt[i - 1]));
+    ntBox.appendChild(frag);
+  }
+
+  /* ---- 상태 반영 ---- */
+  function sync(){
+    var c = chapters();
+    var op = c.ot / OT_TOTAL * 100, np = c.nt / NT_TOTAL * 100;
+    $("otPct").textContent = op.toFixed(1);
+    $("ntPct").textContent = np.toFixed(1);
+    $("otBar").style.width = Math.min(100, op) + "%";
+    $("ntBar").style.width = Math.min(100, np) + "%";
+    $("otCh").textContent = c.ot;
+    $("ntCh").textContent = c.nt;
+
+    var nodes = document.querySelectorAll("[data-key]"), i, el, on;
+    for (i = 0; i < nodes.length; i++){
+      el = nodes[i];
+      on = keyOn(el.getAttribute("data-key"));
+      el.classList.toggle("is-done", on);
+      var st = el.querySelector(".rc-state");
+      if (st) st.textContent = on ? "완료 · 다시 탭하면 취소" : "탭하여 완료 표시";
+    }
+
+    var otOn = isOn("ot", curDay) ? otDay(curDay).n : 0;
+    var ntOn = (ntDay(curDay) && isOn("nt", curDay)) ? ntDay(curDay).n : 0;
+    var total = otDay(curDay).n + (ntDay(curDay) ? ntDay(curDay).n : 0);
+    $("footDone").textContent = total + "장 중 " + (otOn + ntOn) + "장";
+
+    applyFilter();
+  }
+
+  /* ---- 오늘 화면 ---- */
+  var curDay = todayDay();
+
+  function renderDay(n){
+    curDay = Math.min(OT_DAYS, Math.max(0, n));
+    var ot = otDay(curDay);
+    var nt = ntDay(curDay);
+
+    $("dNum").textContent = curDay + "일차";
+    $("dDate").textContent = dLong(curDay);
+    $("todayBtn").classList.toggle("is-away", curDay !== todayDay());
+    $("prevDay").disabled = curDay <= 0;
+    $("nextDay").disabled = curDay >= OT_DAYS;
+
+    var cOT = $("cardOT");
+    cOT.setAttribute("data-key", "ot_" + curDay);
+    $("otTag").textContent = "구약 · " + ot.n + "장";
+    $("otTitle").textContent = ot.label;
+
+    var cNT = $("cardNT"), ntDone = $("ntDone"), ntWait = $("ntWait");
+    if (nt){
+      cNT.hidden = false;
+      ntDone.hidden = true;
+      ntWait.hidden = true;
+      cNT.setAttribute("data-key", "nt_" + curDay);
+      $("ntTag").textContent = "신약 · " + nt.n + "장";
+      $("ntTitle").textContent = nt.label;
+      $("footAmt").textContent = "구약 " + ot.n + "장 · 신약 " + nt.n + "장";
+    } else if (curDay === 0){
+      cNT.hidden = true;
+      ntDone.hidden = true;
+      ntWait.hidden = false;
+      $("footAmt").textContent = "오늘까지 읽은 말씀 · 창세기 1~6장";
+    } else {
+      cNT.hidden = true;
+      ntDone.hidden = false;
+      ntWait.hidden = true;
+      $("footAmt").textContent = "구약 " + ot.n + "장";
+    }
+    sync();
+  }
+
+  function toggle(type, n){
+    setVal(type + "_" + n, isOn(type, n) ? "0" : "1");
+    sync();
+  }
+
+  /* ---- 필터 ---- */
+  var filter = "all";
+  function applyFilter(){
+    var map = [["ot", "rowsOT"], ["nt", "rowsNT"]], k, box, rows, shown, i, on, hide;
+    for (k = 0; k < map.length; k++){
+      box = $(map[k][1]);
+      rows = box.children;
+      shown = 0;
+      for (i = 0; i < rows.length; i++){
+        if (!rows[i].getAttribute || !rows[i].classList.contains("row")) continue;
+        on = keyOn(rows[i].getAttribute("data-key"));
+        hide = (filter === "unread") && on;
+        rows[i].hidden = hide;
+        if (!hide) shown++;
+      }
+      $(map[k][0] === "ot" ? "noteOT" : "noteNT").hidden = !(filter === "unread" && shown === 0);
+    }
+  }
+
+  /* ---- 이벤트 ---- */
+  $("prevDay").addEventListener("click", function(){ renderDay(curDay - 1); });
+  $("nextDay").addEventListener("click", function(){ renderDay(curDay + 1); });
+  $("todayBtn").addEventListener("click", function(){ renderDay(todayDay()); });
+  $("cardOT").addEventListener("click", function(){ toggle("ot", curDay); });
+  $("cardNT").addEventListener("click", function(){ if (curDay >= 1 && curDay <= NT_DAYS) toggle("nt", curDay); });
+
+  var chips = document.querySelectorAll(".chip");
+  for (var ci = 0; ci < chips.length; ci++){
+    chips[ci].addEventListener("click", function(){
+      for (var j = 0; j < chips.length; j++) chips[j].classList.toggle("is-on", chips[j] === this);
+      filter = this.getAttribute("data-filter");
+      applyFilter();
+    });
+  }
+
+  var tabs = document.querySelectorAll(".tab");
+  for (var ti = 0; ti < tabs.length; ti++){
+    tabs[ti].addEventListener("click", function(){
+      var name = this.getAttribute("data-tab"), j;
+      for (j = 0; j < tabs.length; j++) tabs[j].classList.toggle("is-on", tabs[j] === this);
+      var names = ["today", "table", "hymn", "pray"];
+      for (j = 0; j < names.length; j++) $("panel-" + names[j]).hidden = (names[j] !== name);
+      window.scrollTo(0, 0);
+    });
+  }
+
+  /* ---- 시작 ---- */
+  buildTable();
+  renderDay(curDay);
+  requestAnimationFrame(function(){ sync(); });
+})();
+</script>
+</body>
+</html>
